@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رتّلها · مصحف التجويد التفاعلي v109</title>
+    <title>رتّلها · مصحف التجويد التفاعلي v110</title>
     <script>try{var t=localStorage.getItem('quranSuTheme');if(t&&t!=='green')document.documentElement.setAttribute('data-su-theme',t)}catch(e){}</script>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#064e3b">
@@ -342,6 +342,18 @@
         #suTour .dots { display:flex; justify-content:center; gap:6px; }
         #suTour .dots i { width:8px; height:8px; border-radius:99px; background:var(--su-line); }
         #suTour .dots i.on { width:22px; background:var(--su-pri); }
+        /* v110: مشغّل التلاوة وتبويب الانتقال */
+        .su-pl-pre { margin:4px 0 10px; }
+        .su-pl-pre button { font-size:13px; }
+        .su-pl-box { background:var(--su-card); border:1px solid var(--su-line); border-radius:20px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; margin-bottom:8px; }
+        .su-pl-ln { display:flex; align-items:center; gap:8px; min-width:0; }
+        .su-pl-ln b { flex:0 0 46px; font-size:14px; color:var(--su-muted); }
+        .su-pl-ln select, .su-pl-ln input { flex:1; min-width:0; min-height:46px; border-radius:12px; padding:0 10px; font-size:15px; font-weight:700; background:var(--su-card2); color:var(--su-text); border:1px solid var(--su-line); }
+        .su-pl-ln select.a { flex:0 0 84px; }
+        .su-pl-ln input { text-align:center; }
+        .su-pl-ln .su-note { flex:0 0 auto; }
+        .su-go { display:flex; flex-direction:column; gap:12px; max-width:560px; margin:0 auto; }
+        .su-go .su-card { gap:10px; }
         /* v94: الفهرس */
         #suIndex { display:none; }
         body.simple-ui #suIndex.on { display:flex; position:fixed; inset:0; z-index:13000; background:var(--su-bg); flex-direction:column; }
@@ -1359,7 +1371,7 @@
             schema: 'quranSchemaVersion',
             mastery: 'quranMastery'
         };
-        const APP_VERSION = 109;
+        const APP_VERSION = 110;
 
         const DEFAULT_SETTINGS = {
             reciter: '6', speed: 1, multiDefault: false, multiReciters: ['6', '7'],
@@ -4772,6 +4784,7 @@
         function openPolicy() { openInfoModal('📜 السياسة العامة للواجهات', POLICY_HTML); }
 
         const CHANGELOG = [
+            ['v110', '2026-12-01', ['🎧 مشغّل التلاوة الجديد (من ☰ أو من قائمة أي آية): تختار القارئ، ومن سورة وآية إلى سورة وآية، وتكرار كل آية من 1 إلى 15 مرة، وتكرار المقطع كله من 1 إلى 11 مرة أو بلا حد، ومؤقّت إيقاف. وأزرار سريعة: الصفحة، والسورة كاملة، وإلى آخر السورة.', 'يقلّب المشغّل الصفحات وحده، ويعرض في شريط «يُتلى الآن» رقم الآية في المقطع ورقم التكرار، وزر 🎛 يعيدك إلى إعداداته.', '⬇️ تنزيل المقطع المختار بصوت القارئ للاستماع دون إنترنت.', '📑 تبويب «انتقال» في الفهرس: اكتب رقم الصفحة، أو اختر السورة والآية من القائمتين، ثم «اذهب» أو «🎧 شغّل من هنا».']],
             ['v109', '2026-11-28', ['«مختبر التلاوة» في ☰: ثلاث أدوات جديدة.', '🎯 صيد الأحكام: لعبة تطلب منك أن تجد في صفحتك كلمات فيها حكم معيّن (الإخفاء، القلقلة، المد المتصل…) والأحكام مخفية، مع تلميح ونقاط وأفضل وقت.', '⏱ ميزان المدّ: تسمع إيقاع الحركات لكل نوع مدّ، ثم تنقر معه فيقيس عدد نقراتك وانتظامها. ويظهر زر «ميزان المد» في بطاقة أي كلمة فيها مد.', '🪞 مرآة التلاوة: سجّل تلاوتك لأي آية واسمعها، وقارنها بصوت القارئ. ووضع «اختبار الحفظ» يخفي الآية وأنت تسجّل. التسجيلات تبقى على جهازك فقط.', '🎙 مقياس المدّ الصوتي: امدد حرف المد في الميكروفون، فيقيس زمن مدّك بالحركات ويقارنه بالمطلوب.', '🛡 حارس المتشابهات: في الحفظ تظهر علامة 🔀 عند الآيات التي يكثر فيها الخلط، تكشف لك موضع الفرق قبل أن تقع فيه، و«فخاخي» تجمع المواضع التي أخطأت فيها لتراجعها.', 'لون شريط الهاتف العلوي يتبع لون الواجهة والوضع الداكن، وإصلاح نبض نقطة «يُتلى الآن».']],
             ['v108', '2026-11-27', ['الدليل التفاعلي صار دورة كاملة من 7 فصول تجرّب فيها كل قدرات التطبيق بنفسك: تثبيته على جهازك واختصاراته، والأساسيات، والمصحف والاستماع، والنطق، والتجويد، والحفظ، ويومي والأدوات.', 'يظهر الدليل على شاشة البداية لمن يفتح التطبيق أول مرة، مع زر دائم «تعلّم التطبيق خطوة بخطوة»، ويُكمل فصلاً بعد فصل، ويعيدك إلى واجهتك في النهاية.', 'قائمة «الدليل التفاعلي» في ☰ تعرض الفصول وعلامة ✓ لما أتممته، فتعيد أي فصل متى شئت.']],
             ['v107', '2026-11-27', ['دليل تفاعلي لأول مرة: يُبرز الأزرار الحقيقية على الشاشة ويطلب منك تجربتها بنفسك (اضغط كلمة، اضغط رقم آية، انتقل إلى الصفحة التالية). ويعاد من ☰ › الدليل التفاعلي.', 'شعار التطبيق: «اقرأ، واسمع، وأتقن».', 'تشغيل الصفحة كاملة يتوقف عند انقطاع الصوت.', 'البسملة في الصفحة الأولى لم تعد تخرج عن حافة الصفحة على الجوال.']],
@@ -7227,6 +7240,166 @@
             const _am = applyMode; applyMode = function () { const r = _am.apply(this, arguments); setTimeout(suTrapDecorate, 400); return r; };
             const _om = suOpenMore;
             suOpenMore = function () { const r = _om.apply(this, arguments); const g = [...document.querySelectorAll('#suSheetPanel .su-tile')].find(t => t.textContent.includes('مرآة التلاوة')); if (g) g.insertAdjacentHTML('afterend', suTile('🪤', 'فخاخي', 'suTrapList()')); return r; };
+        })();
+        // v110: مشغّل التلاوة (من/إلى، تكرار الآية، تكرار المقطع، القارئ، التنزيل)
+        let suPlR = null;
+        function suPlPref() {
+            const d = { fs: 1, fa: 1, ts: 1, ta: 7, each: 1, loops: 1, min: 0 };
+            try { return Object.assign(d, JSON.parse(localStorage.getItem('quranSuPlayer') || '{}')); } catch (e) { return d; }
+        }
+        function suPlSave(p) { try { localStorage.setItem('quranSuPlayer', JSON.stringify(p)); } catch (e) {} }
+        function suPlCount(s) { return ayahCounts[String(s)] || 1; }
+        function suPlSurOpts(sel) { let h = ''; for (let n = 1; n <= 114; n++) h += `<option value="${n}"${n === sel ? ' selected' : ''}>${n}. ${escapeHtml(getSurahName(n))}</option>`; return h; }
+        function suPlAyOpts(s, sel) { let h = ''; const c = suPlCount(s); for (let a = 1; a <= c; a++) h += `<option value="${a}"${a === sel ? ' selected' : ''}>${a}</option>`; return h; }
+        function suPlNumOpts(max, sel, inf) { let h = ''; for (let i = 1; i <= max; i++) h += `<option value="${i}"${i === sel ? ' selected' : ''}>${i}</option>`; if (inf) h += `<option value="0"${sel === 0 ? ' selected' : ''}>∞</option>`; return h; }
+        function suPlSur(which) { const s = parseInt($(`suPl${which}S`).value, 10); const a = $(`suPl${which}A`); a.innerHTML = suPlAyOpts(s, which === 'T' ? suPlCount(s) : 1); if (which === 'F') { const t = $('suPlTS'); if (parseInt(t.value, 10) < s) { t.value = s; suPlSur('T'); } } }
+        function suPlRead() {
+            const v = id => parseInt($(id).value, 10);
+            const p = Object.assign(suPlPref(), { fs: v('suPlFS'), fa: v('suPlFA'), ts: v('suPlTS'), ta: v('suPlTA'), each: v('suPlEach'), loops: v('suPlLoops'), min: v('suPlMin') });
+            if (p.ts < p.fs || (p.ts === p.fs && p.ta < p.fa)) { [p.fs, p.fa, p.ts, p.ta] = [p.ts, p.ta, p.fs, p.fa]; }
+            return p;
+        }
+        function suPlPreset(kind) {
+            const set = (fs, fa, ts, ta) => { $('suPlFS').value = fs; suPlSur('F'); $('suPlFA').value = fa; $('suPlTS').value = ts; suPlSur('T'); $('suPlTA').value = ta; };
+            if (kind === 'page') {
+                const ks = visibleAyahKeys(); if (!ks.length) return;
+                const [a, b] = ks[0].split(':').map(Number), [c, d] = ks[ks.length - 1].split(':').map(Number); set(a, b, c, d);
+            } else if (kind === 'surah') { const s = parseInt($('suPlFS').value, 10); set(s, 1, s, suPlCount(s)); }
+            else if (kind === 'rest') { const s = parseInt($('suPlFS').value, 10), a = parseInt($('suPlFA').value, 10); set(s, a, s, suPlCount(s)); }
+            $('suPlSheet').querySelectorAll('.su-pl-pre button').forEach(b => b.classList.toggle('on', b.dataset.k === kind));
+        }
+        async function suPlayer(fromKey, toKey) {
+            try { await loadWords(); } catch (e) {}
+            const p = suPlPref();
+            if (fromKey) {
+                const [s, a] = fromKey.split(':').map(Number); p.fs = s; p.fa = a;
+                if (toKey) [p.ts, p.ta] = toKey.split(':').map(Number); else { p.ts = s; p.ta = suPlCount(s); }
+            } else if (!localStorage.getItem('quranSuPlayer')) {
+                const k = currentAyahKey || (currentPageAyahKeys || [])[0];
+                if (k) { const [s, a] = k.split(':').map(Number); p.fs = s; p.fa = a; p.ts = s; p.ta = suPlCount(s); }
+            }
+            const recOpts = $('reciterSelect') ? $('reciterSelect').innerHTML : '';
+            const mins = [[0, 'بلا'], [10, '10 دقائق'], [20, '20 دقيقة'], [30, '30 دقيقة'], [60, 'ساعة']];
+            suOpenSheet(`<div id="suPlSheet"><h2>🎧 مشغّل التلاوة</h2>
+                <div class="su-row su-pl-rec"><span class="i">🎙️</span>القارئ<select id="suPlRec" onchange="setReciter(this.value)">${recOpts}</select></div>
+                <div class="su-pl-pre su-seg3"><button data-k="page" onclick="suPlPreset('page')">الصفحة</button><button data-k="surah" onclick="suPlPreset('surah')">السورة كاملة</button><button data-k="rest" onclick="suPlPreset('rest')">إلى آخر السورة</button></div>
+                <div class="su-pl-box">
+                    <div class="su-pl-ln"><b>من</b><select id="suPlFS" onchange="suPlSur('F')" aria-label="سورة البداية">${suPlSurOpts(p.fs)}</select><select id="suPlFA" class="a" aria-label="آية البداية">${suPlAyOpts(p.fs, p.fa)}</select></div>
+                    <div class="su-pl-ln"><b>إلى</b><select id="suPlTS" onchange="suPlSur('T')" aria-label="سورة النهاية">${suPlSurOpts(p.ts)}</select><select id="suPlTA" class="a" aria-label="آية النهاية">${suPlAyOpts(p.ts, p.ta)}</select></div>
+                </div>
+                <div class="su-row" style="cursor:default"><span class="i">🔂</span>تكرار كل آية<select id="suPlEach" aria-label="تكرار كل آية">${suPlNumOpts(15, p.each)}</select></div>
+                <div class="su-row" style="cursor:default"><span class="i">🔁</span>تكرار المقطع كله<select id="suPlLoops" aria-label="تكرار المقطع">${suPlNumOpts(11, p.loops, true)}</select></div>
+                <div class="su-row" style="cursor:default"><span class="i">⏲</span>مؤقّت الإيقاف<select id="suPlMin" aria-label="مؤقت الإيقاف">${mins.map(([v, l]) => `<option value="${v}"${p.min === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+                <button class="su-btn pri" style="margin-top:12px" onclick="suPlGo()">▶ تشغيل</button>
+                <button class="su-btn out" style="margin-top:8px" onclick="suPlDownload()">⬇️ تنزيل هذا المقطع للاستماع دون إنترنت</button>
+                <div id="suPlDl" class="su-note" style="margin-top:6px"></div></div>`);
+            const r = $('suPlRec'); if (r && $('reciterSelect')) r.value = $('reciterSelect').value;
+        }
+        function suPlKeys(p) {
+            const keys = [];
+            for (let s = p.fs; s <= p.ts; s++) {
+                const a0 = s === p.fs ? p.fa : 1, a1 = s === p.ts ? p.ta : suPlCount(s);
+                for (let a = a0; a <= a1; a++) keys.push(`${s}:${a}`);
+            }
+            return keys;
+        }
+        function suPlGo() { const p = suPlRead(); suPlSave(p); suCloseSheet(); suPlRun(p); }
+        function suPlStop(msg) { const r = suPlR; if (!r) return; suPlR = null; clearTimeout(r.timer); if (msg) showToast(msg, 'success'); suPlayUi(); }
+        async function suPlRun(p) {
+            try { await loadWords(); } catch (e) {}
+            const keys = suPlKeys(p);
+            if (!keys.length) return showToast('اختر مقطعاً صحيحاً.', 'error');
+            suLs = null;
+            const run = { loops: p.loops, l: 1, n: keys.length, i: 0, each: p.each, endAt: p.min ? Date.now() + p.min * 60000 : 0 };
+            suPlR = run;
+            if (run.endAt) run.timer = setTimeout(() => { if (suPlR === run) { suPlStop(); stopAllAudio(); showToast('⏲ انتهى مؤقّت الإيقاف', 'info'); } }, run.endAt - Date.now());
+            let s = null;
+            for (; run.loops === 0 || run.l <= run.loops; run.l++) {
+                for (run.i = 0; run.i < keys.length; run.i++) {
+                    const k = keys[run.i];
+                    const pg = pageOfVerse(...k.split(':').map(Number));
+                    if (pg && pg !== currentPageNumber) { if (s) endSession(s); s = null; await loadPage(pg); if (suPlR !== run) return; }
+                    if (!s || s.cancelled) { if (s) return suPlStop(); s = startSession(); }
+                    const ok = await playAyahInSession(s, k, run.each, settings.ayahDelay);
+                    if (!ok || suPlR !== run) return suPlStop();
+                    if (s.lastFail) { run.fails = (run.fails || 0) + 1; if (run.fails >= 2) { suPlStop(); stopAllAudio(); return showToast('توقف التشغيل: تعذّر تحميل الصوت. تحقق من الاتصال.', 'error'); } } else run.fails = 0;
+                    await waitInSession(s, settings.ayahDelay);
+                    if (s.cancelled || suPlR !== run) return suPlStop();
+                }
+            }
+            if (s) endSession(s);
+            suPlStop('✓ انتهى المقطع');
+        }
+        async function suPlDownload() {
+            const p = suPlRead(), st = $('suPlDl'); suPlSave(p);
+            const keys = suPlKeys(p), urls = [];
+            for (let i = 0; i < keys.length; i++) { try { const m = await fetchAyahAudio(currentReciter, keys[i]); if (m) urls.push(m.audioUrl); } catch (e) {} if (st) st.textContent = `⏳ تجهيز ${i + 1} من ${keys.length}`; }
+            if (!urls.length) { if (st) st.textContent = 'تعذّر الوصول إلى الصوت. تحقق من الاتصال.'; return; }
+            const r = await cacheUrls('quran-audio-v1', urls, (i, n) => { if (st) st.textContent = `⏳ تنزيل ${i} من ${n}`; }, { cors: true });
+            if (st) st.textContent = `✅ نُزّل صوت ${keys.length} آية بصوت ${reciterName(currentReciter)}${r.fail ? ` — تعذّر ${r.fail}` : ''}`;
+        }
+
+        // v110: الفهرس — تبويب «انتقال» (صفحة، أو سورة وآية)
+        function suIdxGoRender() {
+            const box = $('suIdxList'); if (!box) return;
+            const ck = String(currentAyahKey || '').split(':').map(Number);
+            const cs = ck[0] || suCurSurah() || 1, ca = ck[0] === cs && ck[1] ? ck[1] : 1;
+            box.innerHTML = `<div class="su-go">
+                <div class="su-card"><div class="k">📄 اذهب إلى صفحة</div>
+                    <div class="su-pl-ln"><input id="suGoPg" type="number" inputmode="numeric" min="1" max="${MAX_PAGE}" value="${currentPageNumber}" dir="ltr" aria-label="رقم الصفحة" onkeydown="if(event.key==='Enter')suIdxGoPg()"><span class="su-note">من ${MAX_PAGE}</span><button class="su-btn pri" style="width:auto" onclick="suIdxGoPg()">اذهب</button></div></div>
+                <div class="su-card"><div class="k">📖 اذهب إلى آية</div>
+                    <div class="su-pl-ln"><b>السورة</b><select id="suGoS" onchange="$('suGoA').innerHTML=suPlAyOpts(+this.value,1)" aria-label="السورة">${suPlSurOpts(cs)}</select></div>
+                    <div class="su-pl-ln"><b>الآية</b><select id="suGoA" class="a" aria-label="الآية">${suPlAyOpts(cs, ca)}</select></div>
+                    <div class="su-grid2" style="margin-top:10px"><button class="su-btn pri" onclick="suIdxGoAyah()">📍 اذهب</button><button class="su-btn out" onclick="suIdxPlayFrom()">🎧 شغّل من هنا</button></div></div>
+            </div>`;
+        }
+        async function suIdxGoPg() { const p = parseInt($('suGoPg').value, 10); if (!(p >= 1 && p <= MAX_PAGE)) return showToast(`اكتب رقماً من 1 إلى ${MAX_PAGE}`, 'error'); suCloseIndex(); await loadPage(p); suIdxAfter(); }
+        async function suIdxGoAyah() { const s = +$('suGoS').value, a = +$('suGoA').value; suCloseIndex(); await goToVerse(s, a); suIdxAfter(); }
+        async function suIdxPlayFrom() { const s = +$('suGoS').value, a = +$('suGoA').value; suCloseIndex(); suIdxAfter(); await suPlayer(`${s}:${a}`); }
+
+        (function suInstall110() {
+            // تبويب ثالث في الفهرس
+            const seg = $('suIdxTS') && $('suIdxTS').parentElement;
+            if (seg) { seg.classList.add('su-seg3'); seg.classList.remove('su-seg2'); seg.insertAdjacentHTML('beforeend', '<button id="suIdxTG" onclick="suIdxTab(\'g\')">انتقال</button>'); }
+            const _tab = suIdxTab;
+            suIdxTab = function (t) { const r = _tab.apply(this, arguments); const g = $('suIdxTG'); if (g) g.classList.toggle('on', t === 'g'); return r; };
+            const _ir = suIdxRender;
+            suIdxRender = function () { if (suIdxT === 'g') { try { loadWords().then(() => { if (suIdxT === 'g' && !$('suGoS')) suIdxGoRender(); }); } catch (e) {} return suIdxGoRender(); } return _ir.apply(this, arguments); };
+            // حالة المشغّل في شريط «يُتلى الآن»
+            const _ui = suPlayUi;
+            suPlayUi = function () {
+                _ui.apply(this, arguments);
+                const r = suPlR, now = $('suNow');
+                if (r && now && now.classList.contains('on')) {
+                    const parts = [`${r.i + 1}/${r.n}`];
+                    if (r.loops !== 1) parts.push(`🔁 ${r.l}/${r.loops || '∞'}`);
+                    if (r.endAt) parts.push(`⏲ ${Math.max(0, Math.ceil((r.endAt - Date.now()) / 60000))} د`);
+                    $('suNowTx').textContent += ' · ' + parts.join(' · ');
+                }
+            };
+            setInterval(() => { if (suPlR && suPlR.endAt) suPlayUi(); }, 20000);
+            // الاستماع المتواصل يُلغي المشغّل
+            const _lr = suListenRun;
+            suListenRun = function () { suPlStop(); return _lr.apply(this, arguments); };
+            // المزيد: «مشغّل التلاوة» بدل «استماع متواصل»
+            const _om = suOpenMore;
+            suOpenMore = function () {
+                const r = _om.apply(this, arguments);
+                const t = [...document.querySelectorAll('#suSheetPanel .su-tile')].find(x => x.textContent.includes('استماع متواصل'));
+                if (t) t.outerHTML = suTile('🎧', 'مشغّل التلاوة', 'suPlayer()');
+                return r;
+            };
+            // قائمة الآية: «متواصل» تفتح المشغّل من هذه الآية
+            const _as = suAyahSheet;
+            suAyahSheet = async function (key) {
+                const r = await _as.apply(this, arguments);
+                const t = [...document.querySelectorAll('#suSheetPanel .su-tile')].find(x => x.textContent.includes('متواصل'));
+                if (t) t.outerHTML = suTile('🎧', 'شغّل من هنا', `suPlayer('${key}')`);
+                return r;
+            };
+            // زر ⏹ في شريط «يُتلى الآن» يوقف المشغّل أيضاً، وزر 🎛 يفتح إعداداته
+            const nb = $('suNow') && $('suNow').querySelector('button');
+            if (nb) nb.insertAdjacentHTML('beforebegin', '<button onclick="suPlayer()" aria-label="مشغّل التلاوة" title="مشغّل التلاوة">🎛</button>');
         })();
         window.addEventListener('beforeunload', () => {
             localStorage.setItem('quranLastPage', String(currentPageNumber));
