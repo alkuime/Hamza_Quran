@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رتّلها · مصحف التجويد التفاعلي v111</title>
+    <title>رتّلها · مصحف التجويد التفاعلي v112</title>
     <script>try{var t=localStorage.getItem('quranSuTheme');if(t&&t!=='green')document.documentElement.setAttribute('data-su-theme',t)}catch(e){}</script>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#064e3b">
@@ -659,6 +659,13 @@
         .su-wctl select { flex:1; min-width:0; min-height:40px; background:transparent; color:var(--su-text); font-weight:700; font-size:14px; border:0; }
         .su-mir-w { text-align:center; font-size:48px; line-height:1.6; color:var(--su-text); }
         html.dark .su-mir-w { filter:invert(1) hue-rotate(180deg); }
+        /* v112: الدروس وخط المصحف */
+        .lesson-ai { align-self:stretch; min-height:46px; border-radius:14px; background:#F3E8FF; color:#6B21A8; font-weight:700; font-size:15px; border:1px solid #E9D5FF; }
+        html.dark .lesson-ai { background:#3B0764; color:#F3E8FF; border-color:#6B21A8; }
+        .lesson-link { display:block; text-align:right; min-height:44px; line-height:44px; padding:0 14px; border-radius:12px; background:#fff; border:1px solid #BAE6FD; color:#075985; font-weight:700; font-size:14px; text-decoration:none; }
+        html.dark .lesson-link { background:#0C4A6E; color:#E0F2FE; border-color:#075985; }
+        .lesson-scope { margin:2px 0; }
+        body.su-textfont #wordsGridContainer .quran-text-span { line-height:1.5 !important; }
     </style>
 </head>
 <body data-mode="mushaf" class="bg-stone-100 p-4 md:p-8 font-sans text-stone-800 transition-colors duration-300 relative">
@@ -1395,7 +1402,7 @@
             schema: 'quranSchemaVersion',
             mastery: 'quranMastery'
         };
-        const APP_VERSION = 111;
+        const APP_VERSION = 112;
 
         const DEFAULT_SETTINGS = {
             reciter: '6', speed: 1, multiDefault: false, multiReciters: ['6', '7'],
@@ -3075,7 +3082,7 @@
         const lessonPool = { code: null, words: [], pagesScanned: new Set() };
         function wordEase(w) { return (w.ruleCodes || []).length * 10 + String(w.plainText || '').replace(/[ً-ٰٟۖ-ۭـ\s]/g, '').length; }
         function ensureLessonPool(code) {
-            if (lessonPool.code !== code) { lessonPool.code = code; lessonPool.words = []; lessonPool.pagesScanned = new Set(); }
+            if (lessonPool.code !== code) { lessonPool.code = code; lessonPool.words = []; lessonPool.pagesScanned = new Set(); lessonPool.shown = []; }
             if (!lessonPool.pagesScanned.has(currentPageNumber)) {
                 lessonPool.pagesScanned.add(currentPageNumber);
                 (currentPageAllWords || []).filter(w => !w.isAyahEnd && (w.ruleCodes || []).includes(code)).forEach(w => {
@@ -3109,7 +3116,7 @@
             const tabs = `<div class="flex flex-wrap gap-1 bg-stone-100 rounded-xl p-1">${stages.map(([k, n]) => `<button onclick="lessonStage='${k}'; openLearnRule('${code}', {keep:true})" class="flex-1 min-w-[100px] px-2 py-2 rounded-lg text-sm font-bold ${lessonStage === k ? 'bg-white shadow text-emerald-800' : 'text-stone-500 hover:text-stone-800'}">${n}</button>`).join('')}</div>`;
             const sec = (icon, h, b, cls) => b ? `<div class="rounded-xl p-3 ${cls}"><div class="font-bold text-stone-500 text-sm mb-1">${icon} ${h}</div><div class="text-stone-800 leading-8">${b}</div></div>` : '';
             const scanned = lessonPool.pagesScanned.size;
-            const more = `<button id="lessonMoreBtn" onclick="lessonMorePages(10)" class="bg-stone-100 hover:bg-stone-200 text-stone-700 text-sm font-bold rounded-lg px-3 py-2">🔎 ابحث في 10 صفحات تالية</button>`;
+            const more = `<button id="lessonMoreBtn" onclick="lessonMore5('${code}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-sm font-bold rounded-lg px-3 py-2">➕ 5 أمثلة أخرى</button>`;
             let body = '';
             if (lessonStage === 'explain') {
                 body = rule ? sec('📖', 'ما الحكم', escapeHtml(rule.d), 'bg-stone-50') + sec('👄', 'كيف يُؤدّى', escapeHtml(rule.h), 'bg-emerald-50')
@@ -3122,7 +3129,8 @@
             } else if (lessonStage === 'examples') {
                 const seenTxt = new Set();
                 const uniq = words.filter(w => { const k = String(exampleText(w, code)).replace(/[ً-ٰٟۖ-ۭـ]/g, ''); if (seenTxt.has(k)) return false; seenTxt.add(k); return true; });
-                const rows = uniq.slice(0, 40).map(w => {
+                const shownW = lessonShownWords(code, uniq);
+                const rows = shownW.map(w => {
                     const m = masteryOf(w.location, code);
                     const mark = m && m.s === 'mastered' ? '✅' : m && m.s === 'again' ? '🔄' : '';
                     return `<div class="flex items-center gap-2 bg-white border border-stone-200 rounded-xl px-3 py-2">
@@ -3132,7 +3140,7 @@
                         <button onclick="openLessonWord('${w.location}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 rounded-lg px-2 py-1 text-xs font-bold">درس الكلمة</button>
                     </div>`;
                 }).join('');
-                body = `<div class="text-sm text-stone-500">أمثلة الصفحات المعتمدة أولاً، ثم من الأسهل (كلمة قصيرة فيها حكم واحد) إلى الأصعب. بُحث في ${scanned} ${scanned > 2 ? 'صفحات' : 'صفحة'}.${CROSS_ALWAYS.has(code) || CROSS_IF_END[code] ? ' الكلمة التالية تظهر باهتة حين يكون الحكم بين كلمتين.' : ''}</div>
+                body = `<div class="text-sm text-stone-500">خمسة أمثلة في كل مرة من الأسهل إلى الأصعب، من ${lessonScopeName()}. تُعرض ${shownW.length} من ${uniq.length} وُجدت حتى الآن.</div>${lessonScopeHtml(code)}<div class="text-sm text-stone-500">${CROSS_ALWAYS.has(code) || CROSS_IF_END[code] ? ' الكلمة التالية تظهر باهتة حين يكون الحكم بين كلمتين.' : ''}</div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${rows || '<span class="text-stone-400 text-sm">لا يوجد في الصفحات التي بُحث فيها.</span>'}</div>
                     <div class="flex gap-2 flex-wrap">${more}${words.length ? `<button onclick="highlightRuleInMushaf('${code}')" class="bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold rounded-lg px-3 py-2">🖍️ تمييز مواضعه في الصفحة الحالية</button>` : ''}
                     <button onclick="lessonStage='drill'; openLearnRule('${code}', {keep:true})" class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold rounded-lg px-4 py-2">التالي: تمرين الاستماع ⬅</button></div>`;
@@ -4808,6 +4816,7 @@
         function openPolicy() { openInfoModal('📜 السياسة العامة للواجهات', POLICY_HTML); }
 
         const CHANGELOG = [
+            ['v112', '2026-12-02', ['📚 الدروس: مستوى جديد «الكل» يعرض كل أحكام التجويد في قائمة واحدة.', '✍️ الأمثلة خمسة خمسة من كل القرآن، من الأسهل إلى الأصعب، وزر «➕ 5 أمثلة أخرى». وتختار النطاق: كل القرآن، أو جزء عمّ، أو السورة الحالية.', '🤖 «اسأل الذكاء الاصطناعي عن هذا الدرس» في كل درس: أسئلة جاهزة (شرح مفصّل، 10 أمثلة، الفرق بينه وبين ما يشبهه، الأخطاء الشائعة، اختبرني، اشرحه لطفل) أو سؤالك أنت.', '📚 «تعلّم أكثر» في شرح كل درس: دروس مرئية قصيرة وشروح على الإنترنت.', '🖋 خط المصحف من الإعدادات: مصحف المدينة الملوّن، أو أميري قرآن، أو أميري، أو شهرزاد، أو نوتو نسخ.']],
             ['v111', '2026-12-01', ['👆 بطاقة الكلمة تظهر الآن في وسط الشاشة فوق الصفحة، وتُغلق بالضغط في أي مكان خارجها. وكذلك كل القوائم والنوافذ.', '🧩 مقاطع الكلمة داخل البطاقة: اضغط أي مقطع لتسمعه وحده ببطء، أو ▶▶ لتسمعها متتابعة.', '🎙 «سجّل صوتك وقارنه بالشيخ» في بطاقة كل كلمة: تسجّل نطقك، ثم تسمع الشيخ ثم صوتك لترى موضع الخطأ. وتسجيلات الكلمات تظهر في «مرآة التلاوة».', '🔁 في البطاقة أيضاً: اختيار القارئ، وتكرار الكلمة من 1 إلى 15 مرة.']],
             ['v110', '2026-12-01', ['🎧 مشغّل التلاوة الجديد (من ☰ أو من قائمة أي آية): تختار القارئ، ومن سورة وآية إلى سورة وآية، وتكرار كل آية من 1 إلى 15 مرة، وتكرار المقطع كله من 1 إلى 11 مرة أو بلا حد، ومؤقّت إيقاف. وأزرار سريعة: الصفحة، والسورة كاملة، وإلى آخر السورة.', 'يقلّب المشغّل الصفحات وحده، ويعرض في شريط «يُتلى الآن» رقم الآية في المقطع ورقم التكرار، وزر 🎛 يعيدك إلى إعداداته.', '⬇️ تنزيل المقطع المختار بصوت القارئ للاستماع دون إنترنت.', '📑 تبويب «انتقال» في الفهرس: اكتب رقم الصفحة، أو اختر السورة والآية من القائمتين، ثم «اذهب» أو «🎧 شغّل من هنا».']],
             ['v109', '2026-11-28', ['«مختبر التلاوة» في ☰: ثلاث أدوات جديدة.', '🎯 صيد الأحكام: لعبة تطلب منك أن تجد في صفحتك كلمات فيها حكم معيّن (الإخفاء، القلقلة، المد المتصل…) والأحكام مخفية، مع تلميح ونقاط وأفضل وقت.', '⏱ ميزان المدّ: تسمع إيقاع الحركات لكل نوع مدّ، ثم تنقر معه فيقيس عدد نقراتك وانتظامها. ويظهر زر «ميزان المد» في بطاقة أي كلمة فيها مد.', '🪞 مرآة التلاوة: سجّل تلاوتك لأي آية واسمعها، وقارنها بصوت القارئ. ووضع «اختبار الحفظ» يخفي الآية وأنت تسجّل. التسجيلات تبقى على جهازك فقط.', '🎙 مقياس المدّ الصوتي: امدد حرف المد في الميكروفون، فيقيس زمن مدّك بالحركات ويقارنه بالمطلوب.', '🛡 حارس المتشابهات: في الحفظ تظهر علامة 🔀 عند الآيات التي يكثر فيها الخلط، تكشف لك موضع الفرق قبل أن تقع فيه، و«فخاخي» تجمع المواضع التي أخطأت فيها لتراجعها.', 'لون شريط الهاتف العلوي يتبع لون الواجهة والوضع الداكن، وإصلاح نبض نقطة «يُتلى الآن».']],
@@ -5953,7 +5962,7 @@
                 if (!document.body.classList.contains('simple-ui')) return r;
                 const L = learnerLevel(); if (suLearnLv === null) suLearnLv = Math.min(L, 3);
                 const counts = pageRuleCounts();
-                const rules = Object.values(RULE_CANON).filter(c => c.code !== 'review' && Math.min(Number(c.level), 3) === suLearnLv).sort((a, b) => a.cat === b.cat ? 0 : (a.cat < b.cat ? -1 : 1));
+                const rules = Object.values(RULE_CANON).filter(c => c.code !== 'review' && (suLearnLv === 4 || Math.min(Number(c.level), 3) === suLearnLv)).sort((a, b) => (suLearnLv === 4 ? Math.min(Number(a.level), 3) - Math.min(Number(b.level), 3) : 0) || (a.cat === b.cat ? 0 : (a.cat < b.cat ? -1 : 1)));
                 const done = rules.filter(c => { const q = ruleMasteryStats(c.code).quizBest; return q !== null && q >= 4; }).length;
                 const pct = rules.length ? Math.round(done * 100 / rules.length) : 0;
                 const rows = rules.map((c, i) => {
@@ -5965,7 +5974,7 @@
                         <div style="display:flex;align-items:center;gap:8px"><div style="flex:1"><div class="k">📚 الدروس</div><div class="v" style="font-size:20px">أتممت ${done} من ${rules.length}</div></div><button class="su-btn out" style="width:auto;min-height:44px;font-size:14px" onclick="startDailyChallenge()">🏆 التحدي</button></div>
                         <div class="su-bar"><i style="width:${Math.max(pct, done ? 3 : 0)}%"></i></div>
                         <div class="su-seg4">${LEVEL_INFO.map((x, i) => `<button class="${suLearnLv === i ? 'on' : ''}" onclick="suLearnSetLv(${i})">${x.n}${i > L ? ' 🔒' : ''}</button>`).join('')}</div>
-                        <div style="color:var(--su-muted);font-size:13px;line-height:1.8">${escapeHtml(LEVEL_INFO[suLearnLv].d)}</div>
+                        <div style="color:var(--su-muted);font-size:13px;line-height:1.8">${escapeHtml(suLearnLv === 4 ? 'كل أحكام التجويد في قائمة واحدة، مرتبة من التأسيس إلى المتقدم.' : LEVEL_INFO[suLearnLv].d)}</div>
                     </div>
                     ${learnOpenCode ? `<button class="su-btn out" style="min-height:48px" onclick="suLearnBack()">→ رجوع إلى الدروس</button>` : ''}
                     <div id="learnDetail"></div>
@@ -6319,7 +6328,7 @@
             'mushaf:mushaf': ['المصحف', ['قلّب الصفحات بالسحب يميناً ويساراً، أو بزرّي ← →.', 'اضغط رقم الآية ﴿ ﴾ لتسمعها أو تكرّرها أو تقرأ تفسيرها.', 'اضغط اسم السورة أعلى الشاشة لفتح فهرس السور والأجزاء.']],
             'train:train': ['النطق', ['اضغط أي كلمة لتظهر بطاقتها في وسط الشاشة، والمس خارجها لإغلاقها.', 'اختر 🔊 استمع، أو 🐢 ببطء لتسمعها مقطعاً مقطعاً.', 'اضغط ⭐ صعبة لتحفظها في كلماتك الصعبة وتراجعها لاحقاً.']],
             'tajweed:mushaf': ['التجويد', ['الكلمات ملوّنة بحسب أحكام التجويد، واسم الحكم تحت كل كلمة.', 'اضغط الكلمة لترى أحكامها، ثم 📘 شرح الحكم لقراءة الشرح والأمثلة.', 'اضغط رقم الآية ﴿ ﴾ للاستماع والتكرار والتفسير.']],
-            'learn': ['الدروس', ['اختر مستواك من الأعلى: تأسيس أو مبتدئ أو متوسط أو متقدم.', 'افتح الدرس واقرأ الشرح، واستمع إلى أمثلته من المصحف.', 'أجب عن الاختبار القصير (4 من 5) ليُحسب الدرس مُنجزاً ✓.']],
+            'learn': ['الدروس', ['اختر مستواك من الأعلى، أو «الكل» لترى كل الأحكام.', 'افتح الدرس واقرأ الشرح، وخذ أمثلته خمسة خمسة من كل القرآن، واسأل الذكاء الاصطناعي إن احتجت.', 'أجب عن الاختبار القصير (4 من 5) ليُحسب الدرس مُنجزاً ✓.']],
             'makharij': ['المخارج', ['اختر حرفاً من شبكة الحروف.', 'تظهر بطاقة فيها مخرج الحرف وصفاته ومثال من المصحف.', 'استمع إلى المثال عادياً أو ببطء، وقلّده بصوتك.']],
             'progress': ['تقدّمي', ['يعرض صفحات قراءتك في آخر سبعة أيام، وأيامك المتتالية.', 'وتحته: صفحات الحفظ، والدروس المجتازة.', 'غيّر هدفك اليومي من شاشة «يومي» 🏠.']],
             'review': ['المراجعة', ['هذا القسم للمراجِع المعتمِد: يعرض كلمات الصفحة الحالية مع نطقها وأحكامها.', 'استعمل التصفية لعرض الكلمات المولّدة آلياً أو التي عليها ملاحظات.', 'اكتب ملاحظتك على أي كلمة، ثم حدّد حالة الصفحة.']],
@@ -7535,6 +7544,180 @@
                 if (!String(key).startsWith('w:')) return _rm.apply(this, arguments);
                 await suRecDel(key); showToast('حُذف التسجيل', 'success'); if (suMirWord) suWordMirror(suMirWord);
             };
+        })();
+        // v112: الدروس — مستوى «الكل»، وأمثلة خمسة خمسة من كل القرآن، واسأل الذكاء الاصطناعي، وتعلّم أكثر
+        const LESSON_SCOPES = [['all', 'كل القرآن'], ['amma', 'جزء عمّ'], ['surah', 'السورة الحالية']];
+        function lessonScope() { try { const v = localStorage.getItem('quranLessonScope'); return LESSON_SCOPES.some(x => x[0] === v) ? v : 'all'; } catch (e) { return 'all'; } }
+        function lessonScopeName() { const s = lessonScope(); return s === 'surah' ? `سورة ${getSurahName(suCurSurah() || 1)}` : (LESSON_SCOPES.find(x => x[0] === s) || [])[1]; }
+        function lessonScopeHtml(code) { const s = lessonScope(); return `<div class="su-seg3 lesson-scope">${LESSON_SCOPES.map(([v, l]) => `<button class="${s === v ? 'on' : ''}" onclick="lessonSetScope('${v}','${code}')">${l}</button>`).join('')}</div>`; }
+        function lessonScopePages() {
+            const s = lessonScope(), out = [];
+            if (s === 'amma') { for (let p = JUZ_START[29]; p <= MAX_PAGE; p++) out.push(p); }
+            else if (s === 'surah') { const n = suCurSurah() || 1, a = SU_SURAH_PAGE[n - 1], b = n < 114 ? Math.max(a, SU_SURAH_PAGE[n]) : MAX_PAGE; for (let p = a; p <= b; p++) out.push(p); }
+            else for (let p = 1; p <= MAX_PAGE; p++) out.push(p);
+            return out;
+        }
+        function lessonInScope(p) { return lessonScopePages().includes(p); }
+        function lessonUniq(code) {
+            const seen = new Set();
+            return lessonPool.words.filter(w => { if (lessonScope() !== 'all' && !lessonInScope(w.pageNumber)) return false; const k = String(exampleText(w, code)).replace(/[ً-ٰٟۖ-ۭـ]/g, ''); if (seen.has(k)) return false; seen.add(k); return true; });
+        }
+        let lessonFilling = false;
+        async function lessonFill(code, target) {
+            if (lessonFilling) return; lessonFilling = true;
+            try {
+                const pages = shuffle(lessonScopePages().filter(p => !lessonPool.pagesScanned.has(p)));
+                let n = 0;
+                while (lessonPool.code === code && lessonPick(code, target, true).length < target && pages.length && n < 40) {
+                    const p = pages.pop(); n++;
+                    lessonPool.pagesScanned.add(p);
+                    try { (await getPageWords(p)).filter(w => !w.isAyahEnd && (w.ruleCodes || []).includes(code)).forEach(w => { if (!lessonPool.words.some(x => x.location === w.location)) lessonPool.words.push(w); }); } catch (e) {}
+                }
+                sortLessonWords(lessonPool.words);
+            } finally { lessonFilling = false; }
+        }
+        // دفعة من الأمثلة غير المعروضة: من الأسهل، وكل مثال من صفحة مختلفة
+        function lessonPick(code, n, strict) {
+            const shown = new Set(lessonPool.shown || []), all = lessonUniq(code);
+            const usedPages = new Set(all.filter(w => shown.has(w.location)).map(w => w.pageNumber));
+            const pages = new Set(), out = [];
+            for (const w of all) { if (out.length >= n) break; if (shown.has(w.location) || pages.has(w.pageNumber) || usedPages.has(w.pageNumber)) continue; pages.add(w.pageNumber); out.push(w); }
+            if (strict) return out;
+            for (const w of all) { if (out.length >= n) break; if (shown.has(w.location) || out.includes(w)) continue; out.push(w); }
+            return out;
+        }
+        function lessonShownWords(code, uniq) {
+            uniq = lessonUniq(code);
+            const by = new Map(uniq.map(w => [w.location, w]));
+            lessonPool.shown = (lessonPool.shown || []).filter(l => by.has(l));
+            if (!lessonPool.shown.length) lessonPool.shown = lessonPick(code, 5, true).map(w => w.location);
+            if (lessonPool.shown.length < 5 && !lessonFilling && !lessonPool.autoFilled) {
+                lessonPool.autoFilled = true;
+                lessonFill(code, 5 - lessonPool.shown.length).then(() => { if (lessonPool.code !== code || lessonStage !== 'examples') return; lessonPick(code, 5 - lessonPool.shown.length).forEach(w => lessonPool.shown.push(w.location)); openLearnRule(code, { keep: true }); });
+            }
+            return lessonPool.shown.map(l => by.get(l)).filter(Boolean);
+        }
+        async function lessonMore5(code) {
+            const btn = $('lessonMoreBtn'); if (btn) { btn.disabled = true; btn.textContent = '⏳ أبحث في القرآن…'; }
+            const have = (lessonPool.shown || []).length;
+            await lessonFill(code, 5);
+            const add = lessonPick(code, 5);
+            add.forEach(w => lessonPool.shown.push(w.location));
+            if (!add.length) showToast('لا توجد أمثلة أخرى في هذا النطاق. جرّب «كل القرآن».', 'info');
+            openLearnRule(code, { keep: true });
+            const rows = document.querySelectorAll('#learnDetail .grid > div'); if (rows[have]) rows[have].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function lessonSetScope(v, code) {
+            try { localStorage.setItem('quranLessonScope', v); } catch (e) {}
+            lessonPool.shown = []; lessonPool.autoFilled = false;
+            if (!lessonInScope(currentPageNumber)) lessonPool.pagesScanned.add(currentPageNumber);
+            openLearnRule(code, { keep: true });
+        }
+
+        // اسأل الذكاء الاصطناعي عن الدرس
+        const LESSON_AI_Q = [
+            ['📖', 'اشرحه لي بالتفصيل', 'اشرح لي هذا الحكم بالتفصيل: تعريفه لغة واصطلاحاً، وحروفه، وسببه، وكيفية أدائه خطوة بخطوة، ومقداره بالحركات إن كان له مقدار، وأقسامه إن كانت له أقسام.'],
+            ['✍️', '10 أمثلة متدرجة', 'أعطني عشرة أمثلة متنوعة من القرآن على هذا الحكم، من الأسهل إلى الأصعب، مع ذكر السورة والآية، وبيان موضع الحكم في كل مثال وسببه.'],
+            ['⚖️', 'الفرق بينه وبين ما يشبهه', 'ما الأحكام التي تشبه هذا الحكم أو يخلط الطلاب بينها وبينه؟ وما الفرق بينها بمثال لكل منها؟'],
+            ['⚠️', 'الأخطاء الشائعة', 'ما الأخطاء الشائعة في أداء هذا الحكم، وكيف أكتشفها في تلاوتي، وما التمارين التي تساعدني على تجنبها؟'],
+            ['❓', 'اختبرني', 'اختبرني بخمسة أسئلة متدرجة عن هذا الحكم، سؤالاً سؤالاً، ولا تعطني الإجابة حتى أجيب، ثم صحّح إجابتي واشرح الخطأ.'],
+            ['🧒', 'اشرحه لطفل', 'اشرح لي هذا الحكم كما تشرحه لطفل في العاشرة، بجمل قصيرة وتشبيه بسيط ومثالين.']
+        ];
+        function lessonAiPrompt(code, q) {
+            const c = RULE_CANON[code] || {}, r = explainForCode(code) || {};
+            return [`أتعلم أحكام التجويد برواية حفص عن عاصم من طريق الشاطبية، ومرجعي كتاب «المنير في أحكام التجويد».`,
+                `الدرس: «${c.name || code}».`, r.d ? `ما أعرفه عنه: ${r.d}` : '', '', q, '', 'أجب بلغة عربية مبسطة، واكتب الأمثلة القرآنية مشكولة مع ذكر السورة والآية.'].filter(x => x !== null).join('\n').replace(/\n{3,}/g, '\n\n');
+        }
+        function lessonAi(code) {
+            suOpenSheet(`<h2>🤖 اسأل الذكاء الاصطناعي</h2><div class="su-note" style="text-align:right;margin-bottom:8px">عن درس «${escapeHtml((RULE_CANON[code] || {}).name || '')}». اختر سؤالاً جاهزاً أو اكتب سؤالك، ثم اختر التطبيق.</div>
+                ${LESSON_AI_Q.map(([i, t], k) => `<button class="su-row" onclick="suCloseSheet(); lessonAiOpen('${code}', ${k})"><span class="i">${i}</span>${t}</button>`).join('')}
+                <textarea id="lessonAiOwn" rows="3" placeholder="أو اكتب سؤالك هنا…" style="width:100%;border-radius:16px;padding:12px;margin-top:6px;background:var(--su-card);border:1px solid var(--su-line);color:var(--su-text);font-size:15px"></textarea>
+                <button class="su-btn pri" style="margin-top:8px" onclick="const q=$('lessonAiOwn').value.trim(); if(!q) return showToast('اكتب سؤالك أولاً','info'); suCloseSheet(); lessonAiOpen('${code}', -1, q)">إرسال سؤالي</button>`);
+        }
+        function lessonAiOpen(code, k, own) {
+            const q = k >= 0 ? LESSON_AI_Q[k][2] : own;
+            $('aiModal').classList.remove('hidden');
+            const def = settings.aiTarget || 'gemini';
+            const order = [def, ...Object.keys(AI_TARGETS).filter(x => x !== def)];
+            $('aiTargetButtons').innerHTML = order.map(x => { const t = AI_TARGETS[x]; return `<button onclick="sendToAi('${x}')" class="${t.color} text-white font-bold py-3 rounded-xl text-sm ${x === def ? 'ring-4 ring-violet-300' : ''}">${x === 'copy' ? '📋 ' : '↗ '}${escapeHtml(t.name)}${x === def ? ' ★' : ''}</button>`; }).join('');
+            $('aiPromptText').value = lessonAiPrompt(code, q);
+        }
+        function lessonLinks(code) {
+            const n = (RULE_CANON[code] || {}).name || '';
+            const q = encodeURIComponent(`شرح ${n} أحكام التجويد`);
+            return [['▶️', 'دروس مرئية قصيرة على يوتيوب', `https://www.youtube.com/results?search_query=${q}&sp=EgIYAQ%253D%253D`],
+                ['🔎', 'مقالات وشروح على الإنترنت', `https://www.google.com/search?q=${q}`]];
+        }
+
+        // خط المصحف
+        const SU_FONTS = [['page', 'مصحف المدينة الملوّن', ''], ['amiriq', 'أميري قرآن', "'Amiri Quran','Amiri',serif"], ['amiri', 'أميري', "'Amiri',serif"], ['sch', 'شهرزاد', "'Scheherazade New','Amiri',serif"], ['noto', 'نوتو نسخ', "'Noto Naskh Arabic','Amiri',serif"]];
+        function suFontPref() { try { const v = localStorage.getItem('quranSuFont'); return SU_FONTS.some(x => x[0] === v) ? v : 'page'; } catch (e) { return 'page'; } }
+        let suFontLinked = false;
+        function suFontLoad() {
+            if (suFontLinked) return; suFontLinked = true;
+            const l = document.createElement('link'); l.rel = 'stylesheet';
+            l.href = 'https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;700&display=swap';
+            document.head.appendChild(l);
+        }
+        function suFontApply() {
+            const f = SU_FONTS.find(x => x[0] === suFontPref());
+            document.body.classList.toggle('su-textfont', f[0] !== 'page');
+            if (f[0] === 'page') return;
+            suFontLoad();
+            const by = new Map((currentPageAllWords || []).map(w => [w.location, w]));
+            document.querySelectorAll('#wordsGridContainer .word-box').forEach(b => {
+                const w = by.get(b.dataset.location), sp = b.querySelector('.quran-text-span');
+                if (!w || !sp || !w.plainText || sp.dataset.tf === f[0]) return;
+                sp.textContent = w.plainText; sp.style.fontFamily = f[2]; sp.dataset.tf = f[0];
+            });
+        }
+        function suFontSet(v) {
+            try { localStorage.setItem('quranSuFont', v); } catch (e) {}
+            if (v === 'page') { try { filterAndRenderWords(); } catch (e) {} document.body.classList.remove('su-textfont'); }
+            else suFontApply();
+        }
+
+        (function suInstall112() {
+            // مستوى «الكل»
+            const _rls = renderLearnSection;
+            renderLearnSection = function () {
+                const r = _rls.apply(this, arguments);
+                const seg = document.querySelector('#learnSection .su-seg4');
+                if (seg && document.body.classList.contains('simple-ui')) {
+                    seg.classList.replace('su-seg4', 'su-seg5');
+                    seg.insertAdjacentHTML('beforeend', `<button class="${suLearnLv === 4 ? 'on' : ''}" onclick="suLearnSetLv(4)">الكل</button>`);
+                }
+                return r;
+            };
+            // زر الذكاء الاصطناعي و«تعلّم أكثر» في كل درس
+            const _olr = openLearnRule;
+            openLearnRule = function (code) {
+                const r = _olr.apply(this, arguments);
+                const box = $('learnDetail'), card = box && box.firstElementChild;
+                if (card && learnOpenCode === code && !card.querySelector('.lesson-ai')) {
+                    const head = card.firstElementChild;
+                    if (head) head.insertAdjacentHTML('afterend', `<button class="lesson-ai" onclick="lessonAi('${code}')">🤖 اسأل الذكاء الاصطناعي عن هذا الدرس</button>`);
+                    if (lessonStage === 'explain') {
+                        const next = [...card.querySelectorAll('button')].find(b => b.textContent.includes('التالي: الأمثلة'));
+                        const html = `<div class="rounded-xl p-3 bg-sky-50 lesson-more"><div class="font-bold text-stone-500 text-sm mb-2">📚 تعلّم أكثر</div><div class="flex flex-col gap-2">${lessonLinks(code).map(([i, t, u]) => `<a href="${u}" target="_blank" rel="noopener" class="lesson-link">${i} ${t} ↗</a>`).join('')}<button class="lesson-link" onclick="lessonAiOpen('${code}', 0)">🤖 اطلب شرحاً مفصّلاً من الذكاء الاصطناعي</button></div></div>`;
+                        if (next) next.insertAdjacentHTML('beforebegin', html);
+                    }
+                }
+                return r;
+            };
+            // خط المصحف: بعد كل رسم للصفحة، وفي الإعدادات
+            const _far = filterAndRenderWords;
+            filterAndRenderWords = function () { const r = _far.apply(this, arguments); if (suFontPref() !== 'page') { if (r && typeof r.then === 'function') r.then(suFontApply); else suFontApply(); } return r; };
+            const _so = suOpenSettings;
+            suOpenSettings = function () {
+                const r = _so.apply(this, arguments);
+                const rows = [...document.querySelectorAll('#suSheetPanel .su-row')], fs = rows.find(x => x.textContent.includes('حجم الخط'));
+                const cur = suFontPref();
+                const html = `<div class="su-row" style="cursor:default"><span class="i">🖋</span>خط المصحف<select onchange="suFontSet(this.value)" aria-label="خط المصحف">${SU_FONTS.map(([v, n]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${n}</option>`).join('')}</select></div>`;
+                if (fs) fs.insertAdjacentHTML('afterend', html); else $('suSheetPanel').insertAdjacentHTML('beforeend', html);
+                return r;
+            };
+            const m = $('aiModal'); if (m) m.addEventListener('click', e => { if (e.target === m) closeAiModal(); });
         })();
         window.addEventListener('beforeunload', () => {
             localStorage.setItem('quranLastPage', String(currentPageNumber));
