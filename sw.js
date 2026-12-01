@@ -1,5 +1,5 @@
 // عامل الخدمة لمصحف التجويد التفاعلي — العمل دون إنترنت (v79)
-const SHELL = 'quran-shell-v109', DATA = 'quran-data-v1', AUDIO = 'quran-audio-v1', CDN = 'quran-cdn-v1', API = 'quran-api-v1';
+const SHELL = 'quran-shell-v111', DATA = 'quran-data-v1', AUDIO = 'quran-audio-v1', CDN = 'quran-cdn-v1', API = 'quran-api-v1';
 const SHELL_FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 const CDN_HOSTS = ['cdn.tailwindcss.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
 const AUDIO_HOSTS = ['audio.qurancdn.com', 'verses.quran.com', 'download.quranicaudio.com', 'everyayah.com', 'mirrors.quranicaudio.com'];
@@ -8,8 +8,9 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => Promise.all(SHELL_FILES.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
+  // لا يحذف إلا ذاكرته القديمة (quran-…)، فتبقى ذاكرة تطبيقات العائلة على النطاق نفسه (بيان وميزان والمثاني)
   const keep = [SHELL, DATA, AUDIO, CDN, API];
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !keep.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('quran-') && !keep.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 async function fromAnyCache(req) { return caches.match(req, { ignoreSearch: false }); }
