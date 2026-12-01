@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رتّلها · مصحف التجويد التفاعلي v110</title>
+    <title>رتّلها · مصحف التجويد التفاعلي v111</title>
     <script>try{var t=localStorage.getItem('quranSuTheme');if(t&&t!=='green')document.documentElement.setAttribute('data-su-theme',t)}catch(e){}</script>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#064e3b">
@@ -635,6 +635,30 @@
         html.dark .su-switch::after { background:#E5E7EB; }
         html.dark .su-letters button.on { color:var(--su-on-pri); background:var(--su-pri); }
         html.dark #suWordCard .chip { color:var(--su-text); }
+        /* v111: النوافذ في وسط الشاشة، وبطاقة الكلمة فوق الصفحة */
+        #suWordBg { display:none; }
+        body.simple-ui.su-word-open #suWordBg { display:block; position:fixed; inset:0; z-index:12600; background:rgba(0,0,0,.28); }
+        body.simple-ui #suWordCard.on, body.simple-ui.su-word-open #suWordCard.on { position:fixed !important; z-index:12700; left:50% !important; right:auto !important; top:50% !important; bottom:auto !important; transform:translate(-50%,-50%); width:min(calc(100vw - 24px), 480px) !important; max-height:calc(100vh - 24px); overflow-y:auto; margin:0 !important; padding:14px 16px 16px !important; animation:suPop .18s ease-out; }
+        body.simple-ui.su-word-open #wordsGridContainer, body.simple-ui.su-word-open #interactiveOutputPanel, body.simple-ui.su-word-open #trainIntro { margin-left:0 !important; }
+        body.simple-ui.su-word-open #suPager { display:none !important; }
+        @keyframes suPop { from { opacity:.4; transform:translate(-50%,-46%) scale(.97); } to { opacity:1; transform:translate(-50%,-50%); } }
+        body.simple-ui #suSheet .panel { top:50%; bottom:auto; left:12px; right:12px; transform:translateY(-50%); border-radius:24px; max-height:min(88vh, calc(100vh - 24px)); padding-bottom:20px; box-shadow:0 18px 48px rgba(0,0,0,.25); }
+        body.simple-ui #suSheet .grab { display:none; }
+        @media (max-width: 640px) {
+            body.simple-ui #infoModal, body.simple-ui #tajweedModal, body.simple-ui #bookmarksModal, body.simple-ui #booksModal { align-items:center !important; padding:12px !important; }
+            body.simple-ui #infoModal > div, body.simple-ui #tajweedModal > div, body.simple-ui #bookmarksModal > div, body.simple-ui #booksModal > div { border-radius:24px !important; max-height:88vh !important; }
+        }
+        .su-syls { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:2px 0 2px; direction:rtl; }
+        .su-syl { min-height:44px; min-width:44px; padding:4px 12px; border-radius:14px; background:var(--su-card2); border:2px solid var(--su-line); color:var(--su-text); font-family:'Amiri',serif; font-size:24px; line-height:1.4; }
+        .su-syl.on { border-color:var(--su-pri); background:var(--su-pri-soft); color:var(--su-pri); }
+        .su-syl.all { font-family:inherit; font-size:13px; font-weight:700; color:var(--su-pri); }
+        .su-syl-tip { text-align:center; font-size:12px; color:var(--su-muted); margin-bottom:6px; }
+        #suWordCard .su-wrec { width:100%; margin-top:8px; min-height:46px; }
+        .su-wctl { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:8px; }
+        .su-wctl label { display:flex; align-items:center; gap:6px; min-width:0; background:var(--su-card2); border-radius:12px; padding:0 8px; }
+        .su-wctl select { flex:1; min-width:0; min-height:40px; background:transparent; color:var(--su-text); font-weight:700; font-size:14px; border:0; }
+        .su-mir-w { text-align:center; font-size:48px; line-height:1.6; color:var(--su-text); }
+        html.dark .su-mir-w { filter:invert(1) hue-rotate(180deg); }
     </style>
 </head>
 <body data-mode="mushaf" class="bg-stone-100 p-4 md:p-8 font-sans text-stone-800 transition-colors duration-300 relative">
@@ -1371,7 +1395,7 @@
             schema: 'quranSchemaVersion',
             mastery: 'quranMastery'
         };
-        const APP_VERSION = 110;
+        const APP_VERSION = 111;
 
         const DEFAULT_SETTINGS = {
             reciter: '6', speed: 1, multiDefault: false, multiReciters: ['6', '7'],
@@ -4784,6 +4808,7 @@
         function openPolicy() { openInfoModal('📜 السياسة العامة للواجهات', POLICY_HTML); }
 
         const CHANGELOG = [
+            ['v111', '2026-12-01', ['👆 بطاقة الكلمة تظهر الآن في وسط الشاشة فوق الصفحة، وتُغلق بالضغط في أي مكان خارجها. وكذلك كل القوائم والنوافذ.', '🧩 مقاطع الكلمة داخل البطاقة: اضغط أي مقطع لتسمعه وحده ببطء، أو ▶▶ لتسمعها متتابعة.', '🎙 «سجّل صوتك وقارنه بالشيخ» في بطاقة كل كلمة: تسجّل نطقك، ثم تسمع الشيخ ثم صوتك لترى موضع الخطأ. وتسجيلات الكلمات تظهر في «مرآة التلاوة».', '🔁 في البطاقة أيضاً: اختيار القارئ، وتكرار الكلمة من 1 إلى 15 مرة.']],
             ['v110', '2026-12-01', ['🎧 مشغّل التلاوة الجديد (من ☰ أو من قائمة أي آية): تختار القارئ، ومن سورة وآية إلى سورة وآية، وتكرار كل آية من 1 إلى 15 مرة، وتكرار المقطع كله من 1 إلى 11 مرة أو بلا حد، ومؤقّت إيقاف. وأزرار سريعة: الصفحة، والسورة كاملة، وإلى آخر السورة.', 'يقلّب المشغّل الصفحات وحده، ويعرض في شريط «يُتلى الآن» رقم الآية في المقطع ورقم التكرار، وزر 🎛 يعيدك إلى إعداداته.', '⬇️ تنزيل المقطع المختار بصوت القارئ للاستماع دون إنترنت.', '📑 تبويب «انتقال» في الفهرس: اكتب رقم الصفحة، أو اختر السورة والآية من القائمتين، ثم «اذهب» أو «🎧 شغّل من هنا».']],
             ['v109', '2026-11-28', ['«مختبر التلاوة» في ☰: ثلاث أدوات جديدة.', '🎯 صيد الأحكام: لعبة تطلب منك أن تجد في صفحتك كلمات فيها حكم معيّن (الإخفاء، القلقلة، المد المتصل…) والأحكام مخفية، مع تلميح ونقاط وأفضل وقت.', '⏱ ميزان المدّ: تسمع إيقاع الحركات لكل نوع مدّ، ثم تنقر معه فيقيس عدد نقراتك وانتظامها. ويظهر زر «ميزان المد» في بطاقة أي كلمة فيها مد.', '🪞 مرآة التلاوة: سجّل تلاوتك لأي آية واسمعها، وقارنها بصوت القارئ. ووضع «اختبار الحفظ» يخفي الآية وأنت تسجّل. التسجيلات تبقى على جهازك فقط.', '🎙 مقياس المدّ الصوتي: امدد حرف المد في الميكروفون، فيقيس زمن مدّك بالحركات ويقارنه بالمطلوب.', '🛡 حارس المتشابهات: في الحفظ تظهر علامة 🔀 عند الآيات التي يكثر فيها الخلط، تكشف لك موضع الفرق قبل أن تقع فيه، و«فخاخي» تجمع المواضع التي أخطأت فيها لتراجعها.', 'لون شريط الهاتف العلوي يتبع لون الواجهة والوضع الداكن، وإصلاح نبض نقطة «يُتلى الآن».']],
             ['v108', '2026-11-27', ['الدليل التفاعلي صار دورة كاملة من 7 فصول تجرّب فيها كل قدرات التطبيق بنفسك: تثبيته على جهازك واختصاراته، والأساسيات، والمصحف والاستماع، والنطق، والتجويد، والحفظ، ويومي والأدوات.', 'يظهر الدليل على شاشة البداية لمن يفتح التطبيق أول مرة، مع زر دائم «تعلّم التطبيق خطوة بخطوة»، ويُكمل فصلاً بعد فصل، ويعيدك إلى واجهتك في النهاية.', 'قائمة «الدليل التفاعلي» في ☰ تعرض الفصول وعلامة ✓ لما أتممته، فتعيد أي فصل متى شئت.']],
@@ -5667,7 +5692,7 @@
             updateInteractivePanel = function (word) {
                 const r = _uip.apply(this, arguments);
                 if (document.body.classList.contains('simple-ui') && appMode !== 'mushaf' && appMode !== 'hifz') {
-                    $('interactiveOutputPanel').innerHTML = '<div class="text-center">💡 بطاقة الكلمة في أسفل الشاشة. اضغط أي كلمة أخرى لتغييرها.</div>';
+                    $('interactiveOutputPanel').innerHTML = '<div class="text-center">💡 اضغط أي كلمة لتظهر بطاقتها في وسط الشاشة.</div>';
                     suShowWord(word);
                 }
                 return r;
@@ -6292,7 +6317,7 @@
         // v100: التبسيط
         const SU_GUIDE = {
             'mushaf:mushaf': ['المصحف', ['قلّب الصفحات بالسحب يميناً ويساراً، أو بزرّي ← →.', 'اضغط رقم الآية ﴿ ﴾ لتسمعها أو تكرّرها أو تقرأ تفسيرها.', 'اضغط اسم السورة أعلى الشاشة لفتح فهرس السور والأجزاء.']],
-            'train:train': ['النطق', ['اضغط أي كلمة لتظهر بطاقتها في أسفل الشاشة.', 'اختر 🔊 استمع، أو 🐢 ببطء لتسمعها مقطعاً مقطعاً.', 'اضغط ⭐ صعبة لتحفظها في كلماتك الصعبة وتراجعها لاحقاً.']],
+            'train:train': ['النطق', ['اضغط أي كلمة لتظهر بطاقتها في وسط الشاشة، والمس خارجها لإغلاقها.', 'اختر 🔊 استمع، أو 🐢 ببطء لتسمعها مقطعاً مقطعاً.', 'اضغط ⭐ صعبة لتحفظها في كلماتك الصعبة وتراجعها لاحقاً.']],
             'tajweed:mushaf': ['التجويد', ['الكلمات ملوّنة بحسب أحكام التجويد، واسم الحكم تحت كل كلمة.', 'اضغط الكلمة لترى أحكامها، ثم 📘 شرح الحكم لقراءة الشرح والأمثلة.', 'اضغط رقم الآية ﴿ ﴾ للاستماع والتكرار والتفسير.']],
             'learn': ['الدروس', ['اختر مستواك من الأعلى: تأسيس أو مبتدئ أو متوسط أو متقدم.', 'افتح الدرس واقرأ الشرح، واستمع إلى أمثلته من المصحف.', 'أجب عن الاختبار القصير (4 من 5) ليُحسب الدرس مُنجزاً ✓.']],
             'makharij': ['المخارج', ['اختر حرفاً من شبكة الحروف.', 'تظهر بطاقة فيها مخرج الحرف وصفاته ومثال من المصحف.', 'استمع إلى المثال عادياً أو ببطء، وقلّده بصوتك.']],
@@ -6558,6 +6583,7 @@
             let pushed = false, ignorePop = false;
             const sync = () => {
                 if (!document.body.classList.contains('simple-ui')) return;
+                if (ignorePop) return setTimeout(sync, 60);
                 const open = anyOpen();
                 if (open && !pushed) { try { history.pushState({ suOv: 1 }, ''); pushed = true; } catch (e) {} }
                 else if (!open && pushed) { pushed = false; ignorePop = true; try { history.back(); } catch (e) { ignorePop = false; } }
@@ -7108,7 +7134,7 @@
             suOpenSheet(`<h2>🪞 مرآة التلاوة</h2><div class="su-note" style="text-align:right;margin-bottom:10px">سجّل تلاوتك لأي آية ثم قارنها بالقارئ. افتحها من زر الآية الحالية، أو من قائمة أي آية (اضغط رقمها).</div>
                 <button class="su-btn pri" style="margin-bottom:10px" onclick="suMirror(currentAyahKey)">● سجّل الآية الحالية (${escapeHtml(verseLabel(currentAyahKey))})</button>
                 <div class="su-lbl">تسجيلاتي (${all.length})</div>
-                ${all.length ? all.map(r => `<div class="su-row" style="cursor:default"><span class="i">🎙️</span><span style="flex:1">${escapeHtml(verseLabel(r.k))}<small style="display:block;color:var(--su-muted);font-size:12px">${Math.round(r.d)} ث · ${new Date(r.t).toLocaleDateString('ar')}</small></span><button class="su-mini" onclick="suRecPlay('${r.k}')" aria-label="تشغيل">▶</button><button class="su-mini" onclick="suCloseSheet(); goToVerse(${r.k.split(':')[0]}, ${r.k.split(':')[1]}).then(()=>suMirror('${r.k}'))" aria-label="فتح">↩</button></div>`).join('') : '<div class="su-note">لا تسجيلات بعد.</div>'}`);
+                ${all.length ? all.map(r => `<div class="su-row" style="cursor:default"><span class="i">🎙️</span><span style="flex:1">${escapeHtml(suRecLabel(r.k))}<small style="display:block;color:var(--su-muted);font-size:12px">${Math.round(r.d)} ث · ${new Date(r.t).toLocaleDateString('ar')}</small></span><button class="su-mini" onclick="suRecPlay('${r.k}')" aria-label="تشغيل">▶</button><button class="su-mini" onclick="suRecOpenRec('${r.k}')" aria-label="فتح">↩</button></div>`).join('') : '<div class="su-note">لا تسجيلات بعد.</div>'}`);
         }
         (function suInstall109() {
             const _as = suAyahSheet;
@@ -7400,6 +7426,115 @@
             // زر ⏹ في شريط «يُتلى الآن» يوقف المشغّل أيضاً، وزر 🎛 يفتح إعداداته
             const nb = $('suNow') && $('suNow').querySelector('button');
             if (nb) nb.insertAdjacentHTML('beforebegin', '<button onclick="suPlayer()" aria-label="مشغّل التلاوة" title="مشغّل التلاوة">🎛</button>');
+        })();
+        // v111: بطاقة الكلمة في وسط الشاشة، ومقاطعها تُسمع بالضغط، وتسجيل صوتك للكلمة ومقارنته بالقارئ
+        function suWordRep() { try { return Math.max(1, parseInt(localStorage.getItem('quranSuWordRep') || '1', 10) || 1); } catch (e) { return 1; } }
+        function suWordRepSet(v) { try { localStorage.setItem('quranSuWordRep', String(v)); } catch (e) {} }
+        function suWordKey(w) { return `w:${w.surah}:${w.ayah}:${w.position}`; }
+        function suWordSyl(i) {
+            if (!suWord) return;
+            sylWord = { ...suWord };
+            document.querySelectorAll('#suWordCard .su-syl').forEach((b, k) => b.classList.toggle('on', k === i));
+            playSyllable(i);
+        }
+        async function suWordSylAll() {
+            if (!suWord) return;
+            sylWord = { ...suWord };
+            const s = startSession(), n = splitSyllables(sylWord.phoneticText).length;
+            for (let i = 0; i < n; i++) {
+                if (s.cancelled) break;
+                document.querySelectorAll('#suWordCard .su-syl').forEach((b, k) => b.classList.toggle('on', k === i));
+                await playSyllable(i, s);
+                if (s.cancelled) break;
+                await waitInSession(s, 500);
+            }
+            document.querySelectorAll('#suWordCard .su-syl').forEach(b => b.classList.remove('on'));
+            endSession(s);
+        }
+        function suWordListen() { if (!suWord) return; playWordAction(`${suWord.surah}:${suWord.ayah}`, suWord.position, suWordRep()); }
+        function suRecLabel(k) {
+            if (String(k).startsWith('w:')) {
+                const [, s, a, p] = k.split(':');
+                const w = (wordsById || []).find(x => x && String(x.surah) === s && String(x.ayah) === a && String(x.position) === p);
+                return `كلمة «${w ? w.plainText || w.text : p}» · ${verseLabel(`${s}:${a}`)}`;
+            }
+            return verseLabel(k);
+        }
+        async function suRecOpenRec(k) {
+            suCloseSheet();
+            if (String(k).startsWith('w:')) {
+                const [, s, a, p] = k.split(':').map(Number);
+                await goToVerse(s, a);
+                const w = (wordsById || []).find(x => x && +x.surah === s && +x.ayah === a && +x.position === p);
+                if (w) return suWordMirror({ ...w, pageNumber: w.pageNumber || currentPageNumber });
+                return;
+            }
+            const [s, a] = k.split(':').map(Number);
+            await goToVerse(s, a); suMirror(k);
+        }
+        let suMirWord = null;
+        async function suWordMirror(word) {
+            word = word || suWord; if (!word) return;
+            suMirWord = { ...word };
+            const key = suWordKey(word);
+            suCloseWord(); suRecStop(true);
+            let has = null; try { has = await suRecGet(key); } catch (e) {}
+            let font = 'Amiri'; try { font = ensureFontLoaded(word.pageNumber || currentPageNumber); } catch (e) {}
+            const syls = splitSyllables(word.phoneticText);
+            suOpenSheet(`<h2>🎙 سجّل الكلمة وقارنها</h2>
+                <div class="su-mir-w" style="font-family:'${font}','Amiri',serif">${escapeHtml(word.text || '')}</div>
+                ${syls.length ? `<div class="su-syls">${syls.map((x, i) => `<button class="su-syl" onclick="suWord=suMirWord; suWordSyl(${i})">${escapeHtml(x)}</button>`).join('')}</div>` : ''}
+                <button class="su-rec" id="suRecBtn" onclick="suRecToggle('${key}')" aria-label="تسجيل">●</button>
+                <div class="su-note" id="suRecTx">${has ? `تسجيلك محفوظ (${Math.round(has.d)} ث). سجّل من جديد ليحلّ محله.` : 'اسمع الشيخ أولاً، ثم اضغط الزر الأحمر وانطق الكلمة، ثم اضغطه للإيقاف.'}</div>
+                <div class="su-level" style="margin:6px 0 10px"><i id="suRecLv"></i></div>
+                <div class="su-grid2" style="margin-bottom:8px"><button class="su-btn out" onclick="suWord=suMirWord; suWordListen()">🔊 الشيخ</button><button class="su-btn out" onclick="playWordSlow(suMirWord)">🐢 الشيخ ببطء</button></div>
+                <div class="su-grid2" style="margin-bottom:8px"><button class="su-btn pri" onclick="suRecPlay('${key}')" ${has ? '' : 'disabled style="opacity:.5"'} id="suRecMine">▶ صوتي</button><button class="su-btn out" onclick="suRecCompare('${key}')" ${has ? '' : 'disabled style="opacity:.5"'} id="suRecCmp">⇄ الشيخ ثم أنا</button></div>
+                <button class="su-btn out" onclick="suRecRemove('${key}')" ${has ? '' : 'disabled style="opacity:.5"'} id="suRecDel" style="width:100%">🗑 حذف تسجيلي</button>
+                <div class="su-note" style="margin-top:8px">قارن: هل مددت بقدر الشيخ؟ هل أظهرت الغنة أو أخفيتها؟ هل سكّنت الساكن؟ 🔒 التسجيل يبقى على جهازك فقط.</div>`);
+        }
+        (function suInstall111() {
+            // خلفية بطاقة الكلمة: الضغط في أي مكان يغلقها
+            document.body.insertAdjacentHTML('beforeend', '<div id="suWordBg" aria-hidden="true"></div>');
+            $('suWordBg').addEventListener('click', e => { e.stopPropagation(); suCloseWord(); });
+            // النوافذ القديمة تُغلق بالضغط خارجها أيضاً
+            [['booksModal', 'closeBooksModal'], ['bookmarksModal', 'closeBookmarksModal']].forEach(([id, fn]) => { const m = $(id); if (m) m.addEventListener('click', e => { if (e.target === m && typeof window[fn] === 'function') window[fn](); }); });
+            const _sw = suShowWord;
+            suShowWord = function (word) {
+                const r = _sw.apply(this, arguments);
+                const c = $('suWordCard');
+                if (!c || !c.classList.contains('on') || !suWord) return r;
+                const syls = splitSyllables(suWord.phoneticText), ph = c.querySelector('.ph');
+                const sylHtml = `<div class="su-syls" role="group" aria-label="مقاطع الكلمة">${syls.map((x, i) => `<button class="su-syl" onclick="suWordSyl(${i})" aria-label="المقطع ${i + 1}">${escapeHtml(x)}</button>`).join('')}<button class="su-syl all" onclick="suWordSylAll()" aria-label="المقاطع متتابعة">▶▶</button></div><div class="su-syl-tip">اضغط أي مقطع لتسمعه وحده</div>`;
+                if (syls.length) { if (ph) ph.outerHTML = sylHtml; else { const w = c.querySelector('.w'); if (w) w.insertAdjacentHTML('afterend', sylHtml); } }
+                const g = c.querySelector('.grid2');
+                if (g) {
+                    const b0 = g.querySelector('button'); if (b0) b0.setAttribute('onclick', 'suWordListen()');
+                    const after = c.querySelector('.su-madd-row') || g;
+                    const recOpts = $('reciterSelect') ? $('reciterSelect').innerHTML : '';
+                    const rep = suWordRep();
+                    after.insertAdjacentHTML('afterend', `<button class="su-btn out su-wrec" onclick="suWordMirror()">🎙 سجّل صوتك وقارنه بالشيخ</button>
+                        <div class="su-wctl"><label>🎙️<select aria-label="القارئ" onchange="setReciter(this.value)">${recOpts}</select></label><label>🔁<select aria-label="تكرار الكلمة" onchange="suWordRepSet(this.value)">${[1, 2, 3, 5, 7, 10, 15].map(n => `<option value="${n}"${n === rep ? ' selected' : ''}>×${n}</option>`).join('')}</select></label></div>`);
+                    const sel = c.querySelector('.su-wctl select'); if (sel && $('reciterSelect')) sel.value = $('reciterSelect').value;
+                }
+                return r;
+            };
+            // النوافذ الأخرى تحل محل البطاقة بدل أن تظهر تحتها
+            ['openTajweedDetail', 'openSyllableSheet', 'openContextMenu', 'showContextMenu'].forEach(fn => { if (typeof window[fn] !== 'function') return; const f = window[fn]; window[fn] = function () { try { suCloseWord(); } catch (e) {} return f.apply(this, arguments); }; });
+            // تسجيل الكلمة: المقارنة والحذف
+            const _cmp = suRecCompare;
+            suRecCompare = async function (key) {
+                if (!String(key).startsWith('w:')) return _cmp.apply(this, arguments);
+                const [, s, a, p] = key.split(':');
+                showToast('🔊 الشيخ أولاً، ثم صوتك', 'info');
+                const ss = startSession(); const ok = await playClip(`${s}:${a}`, Number(p), currentReciter); endSession(ss);
+                if (!ok) showToast('صوت الشيخ غير متاح الآن، فأشغّل صوتك وحده', 'info');
+                await new Promise(r => setTimeout(r, 400)); suRecPlay(key);
+            };
+            const _rm = suRecRemove;
+            suRecRemove = async function (key) {
+                if (!String(key).startsWith('w:')) return _rm.apply(this, arguments);
+                await suRecDel(key); showToast('حُذف التسجيل', 'success'); if (suMirWord) suWordMirror(suMirWord);
+            };
         })();
         window.addEventListener('beforeunload', () => {
             localStorage.setItem('quranLastPage', String(currentPageNumber));
