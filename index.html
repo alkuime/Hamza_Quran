@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رتّلها · مصحف التجويد التفاعلي v114</title>
+    <title>رتّلها · مصحف التجويد التفاعلي v115</title>
     <script>try{var t=localStorage.getItem('quranSuTheme');if(t&&t!=='green')document.documentElement.setAttribute('data-su-theme',t)}catch(e){}</script>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#064e3b">
@@ -715,6 +715,43 @@
         html.dark .su-apw .cz { text-decoration-color:#d6d3d1; }
         html.dark .su-hk i { background:#44403c; }
         html.dark .su-ap-card .pick span[data-i]:hover { background:#451a03; }
+        /* v115: رسم المخارج */
+        #makharijSection { overflow-x:clip; }
+        .mk-fig { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; background:#fafaf9; border:1px solid #e7e5e4; border-radius:16px; padding:10px; }
+        @media (min-width:700px) { .mk-fig { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:center; } }
+        .mk-svg { width:100%; max-width:420px; margin:0 auto; display:block; --skin:#f3d9c6; --skin2:#e5bfa5; --bone:#efe6d6; --tongue:#e88a8f; --velum:#e9a3a6; --nose:#ede9fe; --wall:#f1cfc0; --lb:#57534e; }
+        .mk-svg .mk-skin { fill:var(--skin); stroke:var(--skin2); stroke-width:1; }
+        .mk-svg .mk-nose { fill:var(--nose); }
+        .mk-svg .mk-bone { fill:var(--bone); stroke:#d6c8b0; stroke-width:.8; }
+        .mk-svg .mk-wall { fill:var(--wall); }
+        .mk-svg .mk-velum { fill:var(--velum); stroke:#d07c80; stroke-width:.8; }
+        .mk-svg .mk-tooth { fill:#fff; stroke:#cbd5e1; stroke-width:.8; }
+        .mk-svg .mk-tongue { fill:var(--tongue); stroke:#c2626a; stroke-width:1; }
+        .mk-svg .mk-epi { fill:#e9a3a6; }
+        .mk-svg .mk-tube { stroke:#c2626a; stroke-width:1.5; fill:none; }
+        .mk-svg .mk-air { fill:none; stroke:#0ea5e9; stroke-width:2.4; stroke-linecap:round; stroke-dasharray:5 7; animation:mkFlow 1s linear infinite; opacity:.9; }
+        .mk-svg .mk-air.nasal { stroke:#8b5cf6; }
+        .mk-svg .mk-air.stop { animation:mkFlow 1s linear infinite, mkStop 1.6s ease-in-out infinite; }
+        @keyframes mkFlow { to { stroke-dashoffset:-24; } }
+        @keyframes mkStop { 0%,45% { opacity:.25; } 55%,100% { opacity:.95; } }
+        .mk-svg .mk-dot { fill:#dc2626; stroke:#fff; stroke-width:1.5; }
+        .mk-svg #mkGlowC { animation:mkPulse 1.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+        @keyframes mkPulse { 50% { transform:scale(1.5); opacity:.4; } }
+        .mk-svg .mk-lb text { font-size:8.5px; fill:var(--lb); font-family:Tajawal,sans-serif; text-anchor:middle; paint-order:stroke; stroke:rgba(255,255,255,.75); stroke-width:2.5px; }
+        .mk-svg.nolb .mk-lb { display:none; }
+        .mk-side { display:flex; flex-direction:column; gap:8px; }
+        .mk-big { font-family:'Amiri',serif; font-size:44px; line-height:1.2; color:#064e3b; font-weight:700; }
+        .mk-d { font-size:14px; line-height:1.9; color:#44403c; }
+        .mk-legend { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; color:#57534e; }
+        .mk-legend i { display:inline-block; width:12px; height:12px; border-radius:50%; margin-left:4px; vertical-align:-2px; }
+        .mk-legend i.dt { background:#dc2626; } .mk-legend i.ar { background:#0ea5e9; border-radius:2px; height:4px; vertical-align:2px; }
+        .mk-btns { display:flex; flex-wrap:wrap; gap:6px; }
+        .mk-btns button { background:#064e3b; color:#fff; font-weight:700; font-size:14px; border-radius:10px; padding:8px 12px; min-height:40px; }
+        .mk-btns button + button { background:#f5f5f4; color:#292524; }
+        html.dark .mk-fig { background:#1c1917; border-color:#44403c; }
+        html.dark .mk-svg { background:#f5f5f4; border-radius:12px; }
+        html.dark .mk-big { color:#6ee7b7; } html.dark .mk-d, html.dark .mk-legend { color:#d6d3d1; }
+        html.dark .mk-btns button + button { background:#292524; color:#e7e5e4; }
     </style>
 </head>
 <body data-mode="mushaf" class="bg-stone-100 p-4 md:p-8 font-sans text-stone-800 transition-colors duration-300 relative">
@@ -1451,7 +1488,7 @@
             schema: 'quranSchemaVersion',
             mastery: 'quranMastery'
         };
-        const APP_VERSION = 114;
+        const APP_VERSION = 115;
 
         const DEFAULT_SETTINGS = {
             reciter: '6', speed: 1, multiDefault: false, multiReciters: ['6', '7'],
@@ -4869,6 +4906,7 @@
         function openPolicy() { openInfoModal('📜 السياسة العامة للواجهات', POLICY_HTML); }
 
         const CHANGELOG = [
+            ['v115', '2026-12-02', ['👄 رسم متحرك لمخارج الحروف في صفحة المخارج: مقطع جانبي للرأس والفم فيه الشفتان والأسنان واللثة والحنك واللهاة واللسان والحلق والخيشوم.', '▶ اختر أي حرف فيتحرك اللسان والشفتان واللهاة إلى موضع نطقه، وتظهر نقطة المخرج ومسار الهواء: من الفم، أو من الأنف في الغنة، مع الانحباس ثم الانطلاق في الحروف الشديدة، والإطباق في «صضطظ».', '🔤 الواو والياء: زر للتبديل بين المدية (الجوف) وغير المدية.']],
             ['v114', '2026-12-02', ['🧭 «كيف أطبّقه» و«الرسم في المصحف» صارا في دروس النون الساكنة والتنوين، والميم الساكنة، والغنة، والقلقلة، واللام الشمسية والقمرية، وهمزة الوصل، ولام لفظ الجلالة، والتفخيم، والراء، وإدغام المتماثلين والمتجانسين والمتقاربين.', '✍️ في كل درس: موضع الحكم ملوّن وسببه مسطّر، وجدول الحالات، وعلامته في مصحف المدينة، ولونه في مصحف التجويد، وتمرين «جرّب بنفسك»: اضغط موضع الحكم ثم اختر اسمه.', '🔧 عادت روابط «تعلّم أكثر» (يوتيوب وشروح الإنترنت) في صفحة الشرح بعد أن اختفت في v113، وزر «اسأل الذكاء الاصطناعي» في كل تبويبات الدرس.', '🔎 التبويبان يبحثان في القرآن عن أمثلة إذا لم تكفِ أمثلة الصفحة الحالية.']],
             ['v113', '2026-12-02', ['🧭 في دروس المدود تبويبان جديدان: «كيف أطبّقه» يريك كيف تعرف المد بعينك في الكلمة، بكلمات محلولة حرف المد فيها ملوّن وسببه مسطّر، وجدول الحالات المختلفة، ومقدار المد بالحركات، وتمرين «جرّب بنفسك».', '📖 «الرسم في المصحف»: الكلمة نفسها في مصحف المدينة بلا ألوان وفي مصحف التجويد الملوّن، وعلامات كل مد في مصحف المدينة.', '🎨 مفتاح ألوان مصحف التجويد (دار المعرفة) في «المزيد»، وأسماء الأحكام تحت الكلمات بألوانها.', '🖋 خط جديد «مصحف المدينة (بلا ألوان)» من الخط نفسه، والوضع الداكن يستعمل لوحة الخط الداكنة فتبقى الألوان صحيحة.']],
             ['v112', '2026-12-02', ['📚 الدروس: مستوى جديد «الكل» يعرض كل أحكام التجويد في قائمة واحدة.', '✍️ الأمثلة خمسة خمسة من كل القرآن، من الأسهل إلى الأصعب، وزر «➕ 5 أمثلة أخرى». وتختار النطاق: كل القرآن، أو جزء عمّ، أو السورة الحالية.', '🤖 «اسأل الذكاء الاصطناعي عن هذا الدرس» في كل درس: أسئلة جاهزة (شرح مفصّل، 10 أمثلة، الفرق بينه وبين ما يشبهه، الأخطاء الشائعة، اختبرني، اشرحه لطفل) أو سؤالك أنت.', '📚 «تعلّم أكثر» في شرح كل درس: دروس مرئية قصيرة وشروح على الإنترنت.', '🖋 خط المصحف من الإعدادات: مصحف المدينة الملوّن، أو أميري قرآن، أو أميري، أو شهرزاد، أو نوتو نسخ.']],
@@ -8121,6 +8159,182 @@
                 + `<div class="opts" style="margin-top:8px"><button onclick="playWordAction('${w.surah}:${w.ayah}', ${w.position}, 1)">🔊 استمع</button><button onclick="suApNew('${suAp.code}')">كلمة أخرى ←</button></div>`;
             suAp.step = 3;
         }
+        // v115: مقطع جانبي متحرك للرأس والفم يبيّن مخرج كل حرف ووضع اللسان والشفتين واللهاة ومسار الهواء
+        const MK_REST = { root: [214, 242], back: [207, 198], db: [185, 170], dm: [146, 162], blade: [108, 168], tip: [87, 180], jaw: 3, lips: 'open', velum: 'up' };
+        const MK_ITBAQ = 'صضطظ', MK_ISTI = 'خغق';
+        const MK_POSE = {
+            'ق': { back: [212, 172], db: [203, 148], dm: [168, 160], t: [205, 147], air: 'stop', d: 'أقصى اللسان يرتفع حتى يلتصق بالحنك اللين واللهاة، فينحبس الهواء ثم ينطلق.' },
+            'ك': { back: [208, 182], db: [186, 136], dm: [152, 148], t: [184, 132], air: 'stop', d: 'أقصى اللسان أقرب إلى الفم قليلاً من القاف، يلتصق بالحنك اللين ثم ينفصل مع جريان النفَس.' },
+            'ج': { db: [180, 142], dm: [146, 127], blade: [112, 146], tip: [90, 166], t: [146, 124], air: 'stop', d: 'وسط اللسان يلتصق بوسط الحنك الأعلى.' },
+            'ش': { db: [180, 144], dm: [146, 131], blade: [112, 148], tip: [90, 166], t: [146, 126], d: 'وسط اللسان يقترب من وسط الحنك الأعلى، ويتفشى الهواء في الفم.' },
+            'ي': { db: [180, 144], dm: [146, 131], blade: [112, 150], tip: [90, 168], t: [146, 127], d: 'وسط اللسان يقترب من وسط الحنك الأعلى (الياء غير المدية).' },
+            'ض': { db: [182, 146], dm: [150, 134], blade: [110, 148], tip: [88, 162], t: [142, 132], d: 'حافة اللسان (من الجانب) تلتصق بالأضراس العليا، ويمتد الصوت حتى طرف اللسان (الاستطالة). المخرج على جانب الفم، فالنقطة هنا تقريبية.' },
+            'ل': { dm: [140, 162], blade: [98, 150], tip: [83, 144], t: [83, 142], d: 'حافتا اللسان إلى طرفه تلتصق باللثة العليا، ويخرج الهواء من جانبي اللسان.' },
+            'ن': { dm: [142, 162], blade: [96, 150], tip: [82, 146], velum: 'down', t: [82, 144], air: 'nasal', d: 'طرف اللسان يلتصق باللثة العليا تحت مخرج اللام قليلاً، واللهاة تنخفض فيخرج الصوت من الأنف (الغنة).' },
+            'ر': { dm: [140, 158], blade: [104, 150], tip: [90, 143], t: [90, 141], d: 'طرف اللسان مع ظهره يقترب من اللثة العليا، ويرتعد ارتعاداً خفيفاً (التكرير، ويُخفى ولا يُظهر).' },
+            'ت': { blade: [92, 152], tip: [78, 149], t: [78, 147], air: 'stop', d: 'طرف اللسان يلتصق بأصول الثنايا العليا.' },
+            'د': { blade: [92, 152], tip: [78, 149], t: [78, 147], air: 'stop', d: 'طرف اللسان يلتصق بأصول الثنايا العليا.' },
+            'ط': { blade: [92, 150], tip: [78, 149], t: [78, 147], air: 'stop', d: 'طرف اللسان بأصول الثنايا العليا، وظهر اللسان يرتفع وينطبق على الحنك (الإطباق).' },
+            'س': { blade: [95, 157], tip: [79, 167], t: [77, 165], d: 'طرف اللسان قريب من الثنايا السفلى، ويخرج الهواء من فرجة ضيقة بين الأسنان (الصفير).' },
+            'ز': { blade: [95, 157], tip: [79, 167], t: [77, 165], d: 'طرف اللسان قريب من الثنايا السفلى، والهواء يصفر من فرجة ضيقة.' },
+            'ص': { blade: [95, 155], tip: [79, 167], t: [77, 165], d: 'كالسين مخرجاً، مع إطباق ظهر اللسان على الحنك.' },
+            'ث': { blade: [86, 160], tip: [65, 160], t: [67, 159], jaw: 5, d: 'طرف اللسان يخرج قليلاً بين أطراف الثنايا العليا والسفلى.' },
+            'ذ': { blade: [86, 160], tip: [65, 160], t: [67, 159], jaw: 5, d: 'طرف اللسان مع أطراف الثنايا العليا.' },
+            'ظ': { blade: [86, 158], tip: [65, 160], t: [67, 159], jaw: 5, d: 'طرف اللسان مع أطراف الثنايا العليا، مع إطباق ظهر اللسان.' },
+            'ف': { lips: 'labio', jaw: 2, t: [63, 156], d: 'باطن الشفة السفلى يلامس أطراف الثنايا العليا، ويجري الهواء بينهما.' },
+            'ب': { lips: 'closed', jaw: 1, t: [44, 162], air: 'stop', d: 'الشفتان تنطبقان فينحبس الهواء ثم ينطلق.' },
+            'م': { lips: 'closed', jaw: 1, velum: 'down', t: [44, 162], air: 'nasal', d: 'الشفتان تنطبقان، واللهاة تنخفض فيخرج الصوت من الأنف (الغنة).' },
+            'و': { lips: 'round', db: [192, 150], t: [44, 162], d: 'الشفتان تنضمان وتستديران مع انفتاح قليل (الواو غير المدية).' },
+            'ء': { t: [226, 257], air: 'stop', d: 'أقصى الحلق: الوتران الصوتيان ينطبقان ثم ينفتحان فجأة.' },
+            'ه': { t: [226, 252], d: 'أقصى الحلق: يجري النفَس من بين الوترين الصوتيين.' },
+            'ع': { root: [225, 234], back: [223, 205], t: [232, 212], d: 'وسط الحلق: يتضيق الحلق بتراجع جذر اللسان نحو جداره.' },
+            'ح': { root: [225, 234], back: [223, 205], t: [232, 212], d: 'وسط الحلق: يتضيق الحلق ويجري النفَس بقوة.' },
+            'غ': { back: [216, 176], db: [205, 152], dm: [168, 160], t: [214, 162], d: 'أدنى الحلق (أقربه إلى الفم): أقصى اللسان يقترب من اللهاة.' },
+            'خ': { back: [216, 176], db: [205, 152], dm: [168, 160], t: [214, 162], d: 'أدنى الحلق: أقصى اللسان يقترب من اللهاة، ويجري الهواء باحتكاك.' },
+            'ا': { jaw: 11, dm: [150, 178], db: [188, 182], blade: [110, 182], tip: [88, 190], t: [150, 150], air: 'madd', d: 'الجوف: الفم مفتوح واللسان منخفض، والصوت يمتد في تجويف الحلق والفم دون أن يعترضه شيء.' },
+            'ومد': { lips: 'round', jaw: 4, db: [192, 152], t: [150, 150], air: 'madd', d: 'الجوف: الشفتان مستديرتان، والصوت يمتد في الجوف.' },
+            'يمد': { jaw: 4, dm: [146, 136], db: [182, 148], t: [150, 150], air: 'madd', d: 'الجوف: وسط اللسان مرتفع قليلاً، والصوت يمتد في الجوف.' }
+        };
+        function mkPoseOf(L) {
+            const p = { ...MK_REST, ...(MK_POSE[L] || {}) };
+            if (MK_ITBAQ.includes(L)) { p.dm = [p.dm[0], Math.min(p.dm[1], 134)]; p.db = [p.db[0], Math.min(p.db[1], 144)]; }
+            else if (MK_ISTI.includes(L)) { p.dm = [p.dm[0], Math.min(p.dm[1], 152)]; }
+            if (p.lips === 'closed' || p.lips === 'labio') p.jaw = Math.min(p.jaw, 2);
+            return p;
+        }
+        // منحنى ناعم يمر بالنقاط (كاتمل-روم)
+        function mkCurve(pts, closed) {
+            const P = closed ? [pts[pts.length - 1], ...pts, pts[0], pts[1]] : [pts[0], ...pts, pts[pts.length - 1]];
+            let d = `M${P[1][0].toFixed(1)},${P[1][1].toFixed(1)}`;
+            for (let i = 1; i < P.length - 2; i++) {
+                const [a, b, c, e] = [P[i - 1], P[i], P[i + 1], P[i + 2]];
+                d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)},${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)},${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c[0].toFixed(1)},${c[1].toFixed(1)}`;
+            }
+            return d + (closed ? 'Z' : '');
+        }
+        function mkTonguePath(p) {
+            const j = p.jaw;
+            const pts = [p.root, p.back, p.db, p.dm, p.blade, p.tip, [p.tip[0] + 7, Math.max(p.tip[1] + 12, 186 + j)], [118, 206 + j], [172, 222 + j], [206, 252]];
+            return mkCurve(pts, true);
+        }
+        function mkVelumPath(down) {
+            return down ? 'M184,123 C198,128 210,140 214,158 C216,166 210,168 206,162 C200,148 192,138 180,133 Z'
+                : 'M184,123 C200,124 216,124 230,128 C233,131 230,136 224,136 C210,137 196,136 180,133 Z';
+        }
+        function mkLipPaths(lips, j) {
+            const up = lips === 'round' ? 'M42,122 C34,132 30,146 36,156 C40,160 48,160 54,157 L58,141 Z' : 'M42,122 C36,134 34,148 40,157 C44,160 52,160 58,158 L62,141 Z';
+            let lo;
+            if (lips === 'closed') lo = `M40,159 C44,158 52,158 58,159 L62,178 C56,186 46,186 40,180 C36,172 36,164 40,159 Z`;
+            else if (lips === 'labio') lo = `M50,155 C56,152 64,152 68,156 L66,176 C58,184 48,184 44,178 C42,168 44,160 50,155 Z`;
+            else if (lips === 'round') lo = `M36,${165 + j} C42,${162 + j} 50,${162 + j} 56,${165 + j} L60,${182 + j} C54,${190 + j} 44,${190 + j} 38,${184 + j} C32,${178 + j} 32,${170 + j} 36,${165 + j} Z`;
+            else lo = `M40,${166 + j} C46,${164 + j} 54,${164 + j} 60,${166 + j} L64,${184 + j} C58,${192 + j} 46,${192 + j} 40,${186 + j} C36,${178 + j} 36,${172 + j} 40,${166 + j} Z`;
+            return [up, lo];
+        }
+        function mkAirPath(p) {
+            const g = [226, 266], t = p.t;
+            if (p.air === 'nasal') return mkCurve([g, [227, 200], [228, 140], [214, 110], [150, 100], [80, 104], [30, 112]]);
+            if (t[0] > 215) return mkCurve([g, [t[0] - 1, (g[1] + t[1]) / 2], t, [222, 175], [190, 158], [120, 156], [30, 162]]);
+            return mkCurve([g, [226, 210], [218, 172], ...(t[0] < 170 ? [[186, 158]] : []), t, [24, 162]]);
+        }
+        function mkSvg() {
+            return `<svg class="mk-svg" viewBox="0 0 300 300" role="img" aria-label="مقطع جانبي للرأس يبيّن مخرج الحرف">
+                <defs><radialGradient id="mkGlow"><stop offset="0" stop-color="#ef4444" stop-opacity=".9"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></radialGradient></defs>
+                <path class="mk-skin" d="M70,4 C58,24 50,46 48,64 C44,74 38,84 30,96 C22,104 20,110 28,114 C34,117 40,118 42,122 L62,141 L184,123 L230,126 L242,112 L246,4 Z"/>
+                <path class="mk-nose" d="M44,114 C70,96 120,88 170,92 C200,94 222,100 236,116 L230,126 C210,116 190,112 170,112 C130,110 90,112 60,122 Z"/>
+                <path class="mk-bone" d="M62,140 C90,130 130,120 184,122 L184,131 C140,130 100,136 74,146 Z"/>
+                <path class="mk-wall" d="M238,112 C242,150 242,210 240,300 L300,300 L300,100 Z"/>
+                <path class="mk-velum" id="mkVelum" d="${mkVelumPath(false)}"/>
+                <path class="mk-tooth" d="M70,141 L80,141 C81,150 80,158 76,163 C73,162 70,156 70,141 Z"/>
+                <g id="mkJaw">
+                    <path class="mk-skin" d="M62,176 C56,190 46,198 42,212 C44,228 58,238 80,244 C96,250 108,262 114,300 L214,300 L214,262 L208,254 C196,236 186,228 172,226 C150,222 132,216 118,210 C104,204 92,200 84,197 C80,190 78,182 80,176 Z"/>
+                    <path class="mk-tooth" d="M74,170 L82,170 C83,178 82,186 81,194 L76,194 C74,186 73,178 74,170 Z"/>
+                    <path class="mk-bone" d="M78,198 C110,216 150,228 196,238 L196,246 C150,238 106,226 76,206 Z"/>
+                </g>
+                <path class="mk-tongue" id="mkTongue" d="${mkTonguePath(MK_REST)}"/>
+                <path class="mk-skin" id="mkLipU" d=""/><path class="mk-skin" id="mkLipL" d=""/>
+                <path class="mk-epi" d="M222,236 C216,228 212,220 214,214 C218,218 222,226 226,234 Z"/>
+                <path class="mk-tube" d="M214,262 L238,262 M214,268 L238,268"/>
+                <path class="mk-air" id="mkAir" d=""/>
+                <circle id="mkGlowC" r="16" fill="url(#mkGlow)" cx="-50" cy="-50"/><circle id="mkDot" class="mk-dot" r="4.5" cx="-50" cy="-50"/>
+                <g class="mk-lb" id="mkLabels">
+                    <text x="112" y="102">التجويف الأنفي</text><text x="118" y="120">الحنك الصلب</text><text x="196" y="117">اللين</text>
+                    <text x="220" y="173">اللهاة</text><text x="132" y="190">اللسان</text><text x="262" y="200">الحلق</text>
+                    <text x="262" y="262">الحنجرة</text><text x="62" y="134">اللثة</text><text x="20" y="200">الشفتان</text><text x="96" y="214">الفك</text>
+                </g>
+            </svg>`;
+        }
+        let mkCur = null, mkAnim = 0;
+        function mkApply(p) {
+            const s = (id, d) => { const e = $(id); if (e) e.setAttribute('d', d); };
+            s('mkTongue', mkTonguePath(p));
+            const [u, l] = mkLipPaths(p.lips, p.jaw); s('mkLipU', u); s('mkLipL', l);
+            const jw = $('mkJaw'); if (jw) jw.setAttribute('transform', `translate(0,${p.jaw - 3})`);
+            s('mkVelum', mkVelumPath(p.velum === 'down'));
+        }
+        function mkLerp(a, b, k) {
+            const o = { ...b };
+            ['root', 'back', 'db', 'dm', 'blade', 'tip'].forEach(n => o[n] = [a[n][0] + (b[n][0] - a[n][0]) * k, a[n][1] + (b[n][1] - a[n][1]) * k]);
+            o.jaw = a.jaw + (b.jaw - a.jaw) * k; o.lips = k < .5 ? a.lips : b.lips; o.velum = k < .5 ? a.velum : b.velum;
+            return o;
+        }
+        function mkGo(to, ms = 450) {
+            return new Promise(res => {
+                const from = mkCur || MK_REST, t0 = performance.now(), id = ++mkAnim;
+                const step = now => {
+                    if (id !== mkAnim) return res();
+                    const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                    mkApply(mkLerp(from, to, e));
+                    if (k < 1) requestAnimationFrame(step); else { mkCur = to; res(); }
+                };
+                requestAnimationFrame(step);
+            });
+        }
+        function mkMark(p) {
+            const set = (id, a) => { const e = $(id); if (e) Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); };
+            if (!p || !p.t) { set('mkDot', { cx: -50, cy: -50 }); set('mkGlowC', { cx: -50, cy: -50 }); set('mkAir', { d: '' }); return; }
+            set('mkDot', { cx: p.t[0], cy: p.t[1] }); set('mkGlowC', { cx: p.t[0], cy: p.t[1] });
+            const a = $('mkAir'); if (a) { a.setAttribute('d', mkAirPath(p)); a.classList.toggle('stop', p.air === 'stop'); a.classList.toggle('nasal', p.air === 'nasal'); a.style.animation = 'none'; void a.getBoundingClientRect(); a.style.animation = ''; }
+        }
+        function mkKey(L, madd) { return madd && (L === 'و' || L === 'ي') ? L + 'مد' : L; }
+        async function mkShow(L, madd) {
+            const p = mkPoseOf(mkKey(L, madd));
+            mkMark(null); await mkGo(p); mkMark(p);
+        }
+        async function mkPlayMotion(L, madd) {
+            const p = mkPoseOf(mkKey(L, madd));
+            mkMark(null); await mkGo({ ...MK_REST, jaw: 8, lips: 'open' }, 350);
+            await new Promise(r => setTimeout(r, 250));
+            await mkGo(p, 500); mkMark(p);
+            if (p.air === 'stop') { await new Promise(r => setTimeout(r, 700)); await mkGo({ ...MK_REST, jaw: 7 }, 300); mkGo(p, 400); }
+        }
+        function mkFigHtml(L) {
+            const key = L ? mkKey(L, mkMaddMode) : null, p = key ? mkPoseOf(key) : null;
+            const canMadd = L === 'و' || L === 'ي';
+            return `<div class="mk-fig">
+                ${mkSvg()}
+                <div class="mk-side">
+                    ${L ? `<div class="mk-big">${L}</div><div class="mk-d">${escapeHtml((MK_POSE[key] || {}).d || '')}</div>
+                    <div class="mk-legend"><span><i class="dt"></i>المخرج</span><span><i class="ar"${p && p.air === 'nasal' ? ' style="background:#8b5cf6"' : ''}></i>مسار الهواء${p && p.air === 'nasal' ? ' (من الأنف)' : ''}</span>${p && p.air === 'stop' ? '<span>⏸ انحباس ثم انطلاق</span>' : ''}${MK_ITBAQ.includes(L) ? '<span>⬆ إطباق</span>' : MK_ISTI.includes(L) ? '<span>⬆ استعلاء</span>' : ''}</div>
+                    <div class="mk-btns"><button onclick="mkPlayMotion('${L}', mkMaddMode)">▶ حرّك النطق</button>${canMadd ? `<button onclick="mkMaddMode=!mkMaddMode; renderMakharij()">${mkMaddMode ? 'غير المدية' : 'المدية (الجوف)'}</button>` : ''}<button onclick="document.querySelector('.mk-svg').classList.toggle('nolb')">🏷 الأسماء</button></div>`
+                    : `<div class="mk-d">اختر حرفاً لترى أين يخرج: يتحرك اللسان والشفتان واللهاة إلى موضع النطق، وتظهر نقطة المخرج ومسار الهواء.</div>`}
+                </div>
+            </div>`;
+        }
+        let mkMaddMode = false;
+        (function suInstall115() {
+            const _rm = renderMakharij;
+            renderMakharij = async function () {
+                const L0 = mkLetter;
+                if (L0 !== 'و' && L0 !== 'ي') mkMaddMode = false;
+                const r = await _rm.apply(this, arguments);
+                const el = $('makharijSection'), path = el && el.querySelector('.mk-path');
+                if (!path) return r;
+                path.insertAdjacentHTML('afterend', mkFigHtml(mkLetter));
+                mkCur = null; mkApply(MK_REST);
+                if (mkLetter) { const p = mkPoseOf(mkKey(mkLetter, mkMaddMode)); mkCur = MK_REST; requestAnimationFrame(() => mkShow(mkLetter, mkMaddMode)); }
+                return r;
+            };
+        })();
         window.addEventListener('beforeunload', () => {
             localStorage.setItem('quranLastPage', String(currentPageNumber));
             collectExportSettings(); saveSettingsNow();
