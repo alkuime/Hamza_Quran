@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رتّلها · مصحف التجويد التفاعلي v116</title>
+    <title>رتّلها · مصحف التجويد التفاعلي v117</title>
     <script>try{var t=localStorage.getItem('quranSuTheme');if(t&&t!=='green')document.documentElement.setAttribute('data-su-theme',t)}catch(e){}</script>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#064e3b">
@@ -764,6 +764,16 @@
         html.dark .mk3-box { background:radial-gradient(circle at 50% 40%, #44403c, #1c1917); }
         html.dark .mk3-views button { background:rgba(41,37,36,.9); color:#e7e5e4; border-color:#57534e; }
         html.dark .mk3-load, html.dark .mk3-hint { color:#d6d3d1; }
+        /* v117: كيف يُنطق، وأزرار الدرس في نوافذ الكلمة */
+        .su-art { background:#fff; }
+        .su-art-cap { font-size:14px; font-weight:700; color:#0c4a6e; background:#e0f2fe; border-radius:10px; padding:6px 10px; min-height:34px; }
+        #suArtHk i.on { background:#CE9E00; }
+        .su-rl { display:flex; flex-wrap:wrap; gap:6px; }
+        .su-rl button, .su-rl a { display:inline-flex; align-items:center; min-height:36px; padding:6px 10px; border-radius:10px; font-size:13px; font-weight:700; background:#f5f5f4; color:#292524; border:1px solid #e7e5e4; text-decoration:none; }
+        .su-rl button:first-child { background:#064e3b; color:#fff; border-color:#064e3b; }
+        html.dark .su-art { background:#1c1917; } html.dark .su-art-cap { background:#0c4a6e; color:#e0f2fe; }
+        html.dark .su-rl button, html.dark .su-rl a { background:#292524; color:#e7e5e4; border-color:#44403c; }
+        html.dark .su-rl button:first-child { background:#065f46; }
     </style>
 </head>
 <body data-mode="mushaf" class="bg-stone-100 p-4 md:p-8 font-sans text-stone-800 transition-colors duration-300 relative">
@@ -1500,7 +1510,7 @@
             schema: 'quranSchemaVersion',
             mastery: 'quranMastery'
         };
-        const APP_VERSION = 116;
+        const APP_VERSION = 117;
 
         const DEFAULT_SETTINGS = {
             reciter: '6', speed: 1, multiDefault: false, multiReciters: ['6', '7'],
@@ -4918,6 +4928,7 @@
         function openPolicy() { openInfoModal('📜 السياسة العامة للواجهات', POLICY_HTML); }
 
         const CHANGELOG = [
+            ['v117', '2026-12-02', ['👄 «كيف يُنطق» داخل تبويب «كيف أطبّقه» لكل حكم: رسم متحرك (جانبي أو ثلاثي الأبعاد) يبيّن حركة اللسان والشفتين واللهاة خطوة خطوة: الغنة من الأنف في الإخفاء والإدغام والإقلاب، والقلقلة، والتفخيم، واللام الشمسية، وامتداد الصوت في المدود بالحركات.', '📚 في نافذة أحكام الكلمة: أزرار «الدرس كاملاً» و«كيف أطبّقه» و«الرسم في المصحف» و«اسأل الذكاء الاصطناعي» وشروح يوتيوب والإنترنت.']],
             ['v116', '2026-12-02', ['🧊 عرض ثلاثي الأبعاد للمخارج: رأس مقطوع نصفين فيه الحنك والأسنان والشفتان واللسان واللهاة والحلق والأنف، تديره بإصبعك، ومعه أزرار للمنظر المائل والجانبي والأمامي والعلوي.', '👅 يتحرك اللسان والشفتان واللهاة والفك لكل حرف، وتجري جزيئات الهواء من الحنجرة إلى الفم أو الأنف. وفي الضاد ترتفع حافتا اللسان إلى الأضراس، وتظهر النقطة على الجانبين.']],
             ['v115', '2026-12-02', ['👄 رسم متحرك لمخارج الحروف في صفحة المخارج: مقطع جانبي للرأس والفم فيه الشفتان والأسنان واللثة والحنك واللهاة واللسان والحلق والخيشوم.', '▶ اختر أي حرف فيتحرك اللسان والشفتان واللهاة إلى موضع نطقه، وتظهر نقطة المخرج ومسار الهواء: من الفم، أو من الأنف في الغنة، مع الانحباس ثم الانطلاق في الحروف الشديدة، والإطباق في «صضطظ».', '🔤 الواو والياء: زر للتبديل بين المدية (الجوف) وغير المدية.']],
             ['v114', '2026-12-02', ['🧭 «كيف أطبّقه» و«الرسم في المصحف» صارا في دروس النون الساكنة والتنوين، والميم الساكنة، والغنة، والقلقلة، واللام الشمسية والقمرية، وهمزة الوصل، ولام لفظ الجلالة، والتفخيم، والراء، وإدغام المتماثلين والمتجانسين والمتقاربين.', '✍️ في كل درس: موضع الحكم ملوّن وسببه مسطّر، وجدول الحالات، وعلامته في مصحف المدينة، ولونه في مصحف التجويد، وتمرين «جرّب بنفسك»: اضغط موضع الحكم ثم اختر اسمه.', '🔧 عادت روابط «تعلّم أكثر» (يوتيوب وشروح الإنترنت) في صفحة الشرح بعد أن اختفت في v113، وزر «اسأل الذكاء الاصطناعي» في كل تبويبات الدرس.', '🔎 التبويبان يبحثان في القرآن عن أمثلة إذا لم تكفِ أمثلة الصفحة الحالية.']],
@@ -8550,6 +8561,98 @@
             };
             const _rm = renderMakharij;
             renderMakharij = async function () { const r = await _rm.apply(this, arguments); if (mk3On) mk3Show(true); return r; };
+        })();
+        // v117: «كيف يُنطق» بالرسم الجانبي والثلاثي الأبعاد داخل دروس الأحكام، وأزرار الدرس والشروح في نوافذ الكلمة
+        const RA = (L, o = {}) => ({ ...mkPoseOf(L), ...o });
+        const RULE_ART = {
+            izhar_halqi: { d: 'النون تُنطق واضحة بطرف اللسان، ثم ينتقل الصوت إلى الحلق دون غنة زائدة.', s: [['ن', 'النون واضحة', { velum: 'up', air: 'oral' }], ['ء', 'ثم حرف الحلق مباشرة']] },
+            idgham_ghunna: { d: 'لا يلمس اللسانُ موضعَ النون، بل يدخل مباشرة في الحرف التالي، واللهاة منخفضة طوال الغنة.', s: [['ي', 'الغنة: اللهاة منخفضة والصوت من الأنف', { velum: 'down', air: 'nasal' }, 1100], ['ي', 'ثم الياء']] },
+            idgham_no_ghunna: { d: 'تسقط النون تماماً، وينتقل اللسان إلى اللام أو الراء بلا غنة.', s: [['ل', 'اللسان إلى اللام مباشرة، واللهاة مرفوعة', { velum: 'up' }, 900]] },
+            iqlab: { d: 'تُقلب النون ميماً: تنطبق الشفتان انطباقاً خفيفاً مع غنة من الأنف، ثم الباء.', s: [['م', 'ميم مخفاة بغنة: الشفتان منطبقتان والهواء من الأنف', {}, 1200], ['ب', 'ثم الباء']] },
+            ikhfa: { d: 'اللسان يقترب من مخرج الحرف التالي دون أن يلمس موضع النون، والصوت يخرج من الأنف (غنة) حركتين.', s: [['ت', 'اللسان قريب من مخرج التاء ولا يلمسه، والغنة من الأنف', { velum: 'down', air: 'nasal', tip: [80, 155], blade: [94, 156] }, 1200], ['ت', 'ثم التاء']] },
+            ikhfa_shafawi: { d: 'الشفتان تنطبقان انطباقاً خفيفاً على الميم مع غنة، ثم الباء.', s: [['م', 'ميم مخفاة: انطباق خفيف وغنة', {}, 1200], ['ب', 'ثم الباء']] },
+            idgham_shafawi: { d: 'ميمان: الأولى تدخل في الثانية، والشفتان منطبقتان مع غنة حركتين.', s: [['م', 'ميم مشددة بغنة', {}, 1400], ['ا', 'ثم ينفتح الفم']] },
+            izhar_shafawi: { d: 'الميم تُنطق واضحة بانطباق الشفتين، ثم تنفتحان للحرف التالي بلا غنة زائدة.', s: [['م', 'ميم واضحة', { velum: 'up', air: 'stop' }], ['ت', 'ثم الحرف التالي']] },
+            ghunna: { d: 'النون أو الميم المشددة: الصوت يخرج من الأنف حركتين كاملتين.', s: [['ن', 'غنة كاملة من الأنف: حركتان', {}, 1500]] },
+            qalqala_sughra: { d: 'الحرف ساكن: يلتصق المخرج ثم ينفصل بنبرة قوية خفيفة، كأن الصوت يقلقل.', s: [['ق', 'التصاق وانحباس'], ['ا', 'ثم انفصال سريع: قلقلة', { jaw: 6, t: [205, 150] }, 400]] },
+            qalqala_wusta: { d: 'عند الوقف على الحرف: التصاق ثم انفصال أوضح من الصغرى.', s: [['د', 'التصاق'], ['ا', 'ثم انفصال واضح', { jaw: 7, t: [78, 150] }, 500]] },
+            qalqala_kubra: { d: 'الحرف مشدد وموقوف عليه: التصاق أطول ثم انفصال أقوى.', s: [['ق', 'التصاق طويل (مشدد)', {}, 1200], ['ا', 'ثم انفصال قوي', { jaw: 8, t: [205, 150] }, 500]] },
+            lam_shamsiya: { d: 'اللام لا تُنطق: ينتقل اللسان من الهمزة مباشرة إلى الحرف المشدد بعدها.', s: [['ا', 'الهمزة المفتوحة'], ['ش', 'ثم الحرف الشمسي مباشرة، بلا لام', {}, 900]] },
+            lam_qamariya: { d: 'اللام تُنطق واضحة بطرف اللسان، ثم الحرف القمري.', s: [['ا', 'الهمزة'], ['ل', 'اللام واضحة'], ['ق', 'ثم الحرف القمري']] },
+            hamzat_wasl: { d: 'عند البدء: همزة من أقصى الحلق، وعند الوصل تسقط ولا تُنطق.', s: [['ء', 'عند البدء: همزة'], ['ل', 'ثم ما بعدها']] },
+            jalala_tafkheem: { d: 'لام لفظ الجلالة بعد فتح أو ضم: يرتفع أقصى اللسان قليلاً فتمتلئ اللام (تفخيم).', s: [['ل', 'لام مفخمة: أقصى اللسان مرتفع', { db: [188, 146], dm: [150, 150] }, 1100]] },
+            jalala_tarqeeq: { d: 'لام لفظ الجلالة بعد كسر: اللسان منخفض الظهر واللام رقيقة.', s: [['ل', 'لام مرققة', {}, 1000]] },
+            tafkheem: { d: 'حروف الاستعلاء: يرتفع أقصى اللسان نحو الحنك فيمتلئ الصوت.', s: [['ص', 'إطباق واستعلاء', {}, 1100], ['ق', 'استعلاء']] },
+            ra_tafkheem: { d: 'الراء المفخمة: يرتفع ظهر اللسان نحو الحنك الأعلى.', s: [['ر', 'راء مفخمة', { db: [188, 146], dm: [150, 146] }, 1100]] },
+            ra_tarqeeq: { d: 'الراء المرققة: ظهر اللسان منخفض، وطرفه قرب اللثة.', s: [['ر', 'راء مرققة', { dm: [146, 166] }, 1100]] },
+            idgham_mithlayn: { d: 'الحرفان المتماثلان يصيران حرفاً واحداً مشدداً: التصاق واحد طويل.', s: [['ل', 'التصاق واحد طويل', {}, 1400]] },
+            idgham_mutajanisayn: { d: 'الحرف الأول يدخل في الثاني لأنهما من مخرج واحد: يبقى اللسان في موضعه.', s: [['ت', 'الحرف الأول'], ['ط', 'يدخل في الثاني دون أن ينفصل اللسان', {}, 1000]] },
+            idgham_mutaqaribayn: { d: 'اللام تدخل في الراء: ينتقل طرف اللسان مباشرة إلى مخرج الراء.', s: [['ر', 'راء مشددة مباشرة', {}, 1200]] }
+        };
+        // المدود: يُفتح الفم ويمتد الصوت بقدر الحركات
+        ['madd_tabii', 'madd_muttasil', 'madd_munfasil', 'madd_aarid', 'madd_badal', 'madd_iwad', 'madd_sila_sughra', 'madd_sila_kubra', 'madd_leen', 'madd_lazim_kalimi', 'madd_lazim_harfi'].forEach(c => {
+            const n = Math.max(...(suApplyCount(c) || [2]));
+            RULE_ART[c] = { d: 'حرف المد يخرج من الجوف: الفم مفتوح واللسان منخفض، والصوت يمتد بقدر الحركات دون أن يعترضه شيء.', s: [['ا', `امتداد الصوت ${n === 2 ? 'حركتين' : n + ' حركات'}`, {}, 380 * n]], madd: n };
+        });
+        let suArtRun = 0;
+        function suArtHtml(code) {
+            const A = RULE_ART[code]; if (!A) return '';
+            return `<div class="rounded-xl p-3 bg-sky-50"><div class="font-bold text-stone-500 text-sm mb-2">👄 كيف يُنطق</div>
+                <div class="mk-fig su-art">${mkSvg()}<div class="mk-side"><div class="mk-d">${escapeHtml(A.d)}</div><div class="su-art-cap" id="suArtCap">اضغط «شغّل» لترى الحركة خطوة خطوة.</div>${A.madd ? `<div class="su-hk" id="suArtHk">${Array.from({ length: 6 }, () => '<i></i>').join('')}</div>` : ''}
+                <div class="mk-btns"><button onclick="suArtPlay('${code}')">▶ شغّل الحركة</button><button onclick="document.querySelector('.su-art .mk-svg').classList.toggle('nolb')">🏷 الأسماء</button><button class="mk3-tg" onclick="mk3Show(!mk3On); this.textContent = mk3On ? '🖼 الرسم الجانبي' : '🧊 ثلاثي الأبعاد'">${mk3On ? '🖼 الرسم الجانبي' : '🧊 ثلاثي الأبعاد'}</button></div></div></div></div>`;
+        }
+        async function suArtPlay(code) {
+            const A = RULE_ART[code]; if (!A) return;
+            const id = ++suArtRun, cap = t => { const e = $('suArtCap'); if (e) e.textContent = t; };
+            const wait = ms => new Promise(r => setTimeout(r, ms));
+            mkMark(null); await mkGo({ ...MK_REST }, 300);
+            for (let i = 0; i < A.s.length; i++) {
+                if (id !== suArtRun) return;
+                const [L, t, o, hold] = A.s[i], p = RA(L, o || {});
+                mkLetter = L; cap(`${i + 1}) ${t}`);
+                await mkGo(p, 450); mkMark(p);
+                if (A.madd) { const hk = $('suArtHk'); if (hk) { const bars = hk.querySelectorAll('i'); bars.forEach(b => b.classList.remove('on')); for (let k = 0; k < A.madd && id === suArtRun; k++) { bars[k].classList.add('on'); await wait(380); } } }
+                else await wait(hold || 800);
+            }
+            if (id === suArtRun) cap('انتهت الحركة. أعدها، أو قارن بصوت الشيخ في الأمثلة.');
+        }
+        function suArtMount(code) {
+            const box = document.querySelector('#learnDetail .su-art'); if (!box) return;
+            document.querySelectorAll('.mk-fig').forEach(f => { if (f !== box) f.remove(); });
+            mkCur = null; mkApply(MK_REST);
+            const A = RULE_ART[code], first = A && A.s[0];
+            if (first) { const p = RA(first[0], first[2] || {}); mkLetter = first[0]; mkCur = MK_REST; requestAnimationFrame(() => mkGo(p).then(() => mkMark(p))); }
+            if (mk3On) mk3Show(true);
+        }
+        // أزرار الدرس والشروح لحكم معيّن
+        function suRuleLinksHtml(code) {
+            if (!RULE_CANON[code] || code === 'review') return '';
+            const L = typeof lessonLinks === 'function' ? lessonLinks(code) : [];
+            return `<div class="su-rl"><button onclick="suOpenLesson('${code}','explain')">📚 الدرس كاملاً</button>${SU_APPLY[code] ? `<button onclick="suOpenLesson('${code}','apply')">🧭 كيف أطبّقه</button><button onclick="suOpenLesson('${code}','script')">📖 الرسم في المصحف</button>` : ''}${typeof lessonAi === 'function' ? `<button onclick="lessonAi('${code}')">🤖 اسأل الذكاء الاصطناعي</button>` : ''}${L.map(([i, t, u]) => `<a href="${u}" target="_blank" rel="noopener">${i} ${escapeHtml(t)}</a>`).join('')}</div>`;
+        }
+        function suOpenLesson(code, stage) {
+            try { closeRuleSheet(); } catch (e) {} try { closeTajweedModal && closeTajweedModal(); } catch (e) {} try { $('tajweedModal').classList.add('hidden'); } catch (e) {} try { suCloseSheet(); } catch (e) {}
+            showSection('learn'); learnOpenCode = null; openLearnRule(code);
+            if (stage !== 'explain') { lessonStage = stage; openLearnRule(code, { keep: true }); }
+            setTimeout(() => { const d = $('learnDetail'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+        }
+        (function suInstall117() {
+            const _la = lessonApplyHtml;
+            lessonApplyHtml = function (code) { const h = _la.apply(this, arguments); const art = suArtHtml(code); return art ? h.replace('<div class="font-bold text-stone-500 text-sm">🔀 الحالات المختلفة</div>', art + '<div class="font-bold text-stone-500 text-sm">🔀 الحالات المختلفة</div>') : h; };
+            const _olr = openLearnRule;
+            openLearnRule = function (code) { const r = _olr.apply(this, arguments); if (lessonStage === 'apply' && learnOpenCode === code) suArtMount(code); return r; };
+            const _rm = renderMakharij;
+            renderMakharij = async function () { document.querySelectorAll('#learnDetail .mk-fig').forEach(f => f.remove()); return _rm.apply(this, arguments); };
+            // نافذة أحكام الكلمة
+            const _rtb = renderTajweedBody;
+            renderTajweedBody = function () { const r = _rtb.apply(this, arguments); const b = $('tjBody'); if (b && tjSel && !b.querySelector('.su-rl')) b.insertAdjacentHTML('beforeend', `<div class="bg-white rounded-2xl p-3"><div class="font-bold text-stone-500 text-sm mb-2">📚 تعلّم «${escapeHtml(ruleName(tjSel))}»</div>${suRuleLinksHtml(tjSel)}</div>`); return r; };
+            const _ors = openRuleSheet;
+            openRuleSheet = function (word) {
+                const r = _ors.apply(this, arguments); const b = $('sheetRules');
+                const codes = [...new Set((word && (word.ruleCodes || wordRuleCodes(word))) || [])].filter(c => RULE_CANON[c] && c !== 'review').slice(0, 3);
+                if (b && codes.length) b.insertAdjacentHTML('beforeend', codes.map(c => `<div class="border border-stone-200 rounded-xl p-3"><div class="font-bold text-stone-600 text-sm mb-2">📚 ${escapeHtml(ruleName(c))}</div>${suRuleLinksHtml(c)}</div>`).join(''));
+                return r;
+            };
         })();
         window.addEventListener('beforeunload', () => {
             localStorage.setItem('quranLastPage', String(currentPageNumber));
