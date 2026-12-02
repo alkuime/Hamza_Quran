@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رتّلها · مصحف التجويد التفاعلي v113</title>
+    <title>رتّلها · مصحف التجويد التفاعلي v114</title>
     <script>try{var t=localStorage.getItem('quranSuTheme');if(t&&t!=='green')document.documentElement.setAttribute('data-su-theme',t)}catch(e){}</script>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#064e3b">
@@ -1451,7 +1451,7 @@
             schema: 'quranSchemaVersion',
             mastery: 'quranMastery'
         };
-        const APP_VERSION = 113;
+        const APP_VERSION = 114;
 
         const DEFAULT_SETTINGS = {
             reciter: '6', speed: 1, multiDefault: false, multiReciters: ['6', '7'],
@@ -4869,6 +4869,7 @@
         function openPolicy() { openInfoModal('📜 السياسة العامة للواجهات', POLICY_HTML); }
 
         const CHANGELOG = [
+            ['v114', '2026-12-02', ['🧭 «كيف أطبّقه» و«الرسم في المصحف» صارا في دروس النون الساكنة والتنوين، والميم الساكنة، والغنة، والقلقلة، واللام الشمسية والقمرية، وهمزة الوصل، ولام لفظ الجلالة، والتفخيم، والراء، وإدغام المتماثلين والمتجانسين والمتقاربين.', '✍️ في كل درس: موضع الحكم ملوّن وسببه مسطّر، وجدول الحالات، وعلامته في مصحف المدينة، ولونه في مصحف التجويد، وتمرين «جرّب بنفسك»: اضغط موضع الحكم ثم اختر اسمه.', '🔧 عادت روابط «تعلّم أكثر» (يوتيوب وشروح الإنترنت) في صفحة الشرح بعد أن اختفت في v113، وزر «اسأل الذكاء الاصطناعي» في كل تبويبات الدرس.', '🔎 التبويبان يبحثان في القرآن عن أمثلة إذا لم تكفِ أمثلة الصفحة الحالية.']],
             ['v113', '2026-12-02', ['🧭 في دروس المدود تبويبان جديدان: «كيف أطبّقه» يريك كيف تعرف المد بعينك في الكلمة، بكلمات محلولة حرف المد فيها ملوّن وسببه مسطّر، وجدول الحالات المختلفة، ومقدار المد بالحركات، وتمرين «جرّب بنفسك».', '📖 «الرسم في المصحف»: الكلمة نفسها في مصحف المدينة بلا ألوان وفي مصحف التجويد الملوّن، وعلامات كل مد في مصحف المدينة.', '🎨 مفتاح ألوان مصحف التجويد (دار المعرفة) في «المزيد»، وأسماء الأحكام تحت الكلمات بألوانها.', '🖋 خط جديد «مصحف المدينة (بلا ألوان)» من الخط نفسه، والوضع الداكن يستعمل لوحة الخط الداكنة فتبقى الألوان صحيحة.']],
             ['v112', '2026-12-02', ['📚 الدروس: مستوى جديد «الكل» يعرض كل أحكام التجويد في قائمة واحدة.', '✍️ الأمثلة خمسة خمسة من كل القرآن، من الأسهل إلى الأصعب، وزر «➕ 5 أمثلة أخرى». وتختار النطاق: كل القرآن، أو جزء عمّ، أو السورة الحالية.', '🤖 «اسأل الذكاء الاصطناعي عن هذا الدرس» في كل درس: أسئلة جاهزة (شرح مفصّل، 10 أمثلة، الفرق بينه وبين ما يشبهه، الأخطاء الشائعة، اختبرني، اشرحه لطفل) أو سؤالك أنت.', '📚 «تعلّم أكثر» في شرح كل درس: دروس مرئية قصيرة وشروح على الإنترنت.', '🖋 خط المصحف من الإعدادات: مصحف المدينة الملوّن، أو أميري قرآن، أو أميري، أو شهرزاد، أو نوتو نسخ.']],
             ['v111', '2026-12-01', ['👆 بطاقة الكلمة تظهر الآن في وسط الشاشة فوق الصفحة، وتُغلق بالضغط في أي مكان خارجها. وكذلك كل القوائم والنوافذ.', '🧩 مقاطع الكلمة داخل البطاقة: اضغط أي مقطع لتسمعه وحده ببطء، أو ▶▶ لتسمعها متتابعة.', '🎙 «سجّل صوتك وقارنه بالشيخ» في بطاقة كل كلمة: تسجّل نطقك، ثم تسمع الشيخ ثم صوتك لترى موضع الخطأ. وتسجيلات الكلمات تظهر في «مرآة التلاوة».', '🔁 في البطاقة أيضاً: اختيار القارئ، وتكرار الكلمة من 1 إلى 15 مرة.']],
@@ -7752,9 +7753,9 @@
                     const head = card.firstElementChild;
                     if (head) head.insertAdjacentHTML('afterend', `<button class="lesson-ai" onclick="lessonAi('${code}')">🤖 اسأل الذكاء الاصطناعي عن هذا الدرس</button>`);
                     if (lessonStage === 'explain') {
-                        const next = [...card.querySelectorAll('button')].find(b => b.textContent.includes('التالي: الأمثلة'));
+                        const next = [...card.querySelectorAll('button')].find(b => b.textContent.includes('التالي:'));
                         const html = `<div class="rounded-xl p-3 bg-sky-50 lesson-more"><div class="font-bold text-stone-500 text-sm mb-2">📚 تعلّم أكثر</div><div class="flex flex-col gap-2">${lessonLinks(code).map(([i, t, u]) => `<a href="${u}" target="_blank" rel="noopener" class="lesson-link">${i} ${t} ↗</a>`).join('')}<button class="lesson-link" onclick="lessonAiOpen('${code}', 0)">🤖 اطلب شرحاً مفصّلاً من الذكاء الاصطناعي</button></div></div>`;
-                        if (next) next.insertAdjacentHTML('beforebegin', html);
+                        if (next) next.insertAdjacentHTML('beforebegin', html); else card.insertAdjacentHTML('beforeend', html);
                     }
                 }
                 return r;
@@ -7848,7 +7849,7 @@
             return { cl, m, c, cn };
         }
         function suMaddWordHtml(w, code, opt = {}) {
-            const { cl, m, c } = suMaddParse(w, code), col = suRuleColor(code) || '#CE9E00';
+            const { cl, m, c } = suMaddParse(w, code), col = suHiCol(code);
             const span = cl.map((x, i) => `<span${opt.pick ? ` data-i="${i}" onclick="suApTry(${i})"` : ''} class="${i === m && !opt.pick ? 'mz' : ''}${i === c && !opt.pick ? ' cz' : ''}" style="${i === m && !opt.pick ? `color:${col}` : ''}">${escapeHtml(x)}</span>`).join('');
             const nx = isCrossWord(w, code) || c === 'next' ? ` <span class="nx">${escapeHtml(w.nextPlain || '')}</span>` : '';
             return `<span class="su-apw">${span}${nx}</span>`;
@@ -7874,24 +7875,24 @@
         function suApWords(code, n) { const seen = new Set(); return (lessonPool.words || []).filter(w => { if (seen.has(w.plainText)) return false; seen.add(w.plainText); const p = suMaddParse(w, code); return p.m != null; }).slice(0, n); }
         let suAp = null;
         function lessonApplyHtml(code) {
-            const A = SU_APPLY[code]; if (!A) return '<div class="text-stone-500">هذا التبويب متاح الآن لأحكام المدود، ويُضاف لبقية الأحكام قريباً.</div>';
-            const ws = suApWords(code, 3), cnt = suApplyCount(code), col = suRuleColor(code) || '#CE9E00';
+            const A = SU_APPLY[code]; if (!A) return '<div class="text-stone-500">هذا التبويب غير متاح لهذا الحكم بعد. انتقل إلى «الأمثلة».</div>';
+            const ws = suApWords(code, 3), isM = String(code).startsWith('madd_'), cnt = suApplyCount(code), col = suHiCol(code);
             const rows = ws.map(w => {
                 const p = suMaddParse(w, code), mx = p.cl[p.m] || '', before = suMaddBefore(p.cl, p.m);
-                const why = code.startsWith('madd_sila') || code === 'madd_iwad' ? p.cn : `${suMaddLetterName(mx)}${before ? ` وقبلها ${before}` : ''}${p.cn ? ` + ${p.cn}` : ''}`;
-                return `<div class="su-ap-card"><div class="w">${suMaddWordHtml(w, code)}</div><div class="why"><i style="background:${col}"></i>${escapeHtml(why)} ← ${escapeHtml(RULE_CANON[code] ? RULE_CANON[code].name : '')}: ${cnt.length === 1 && cnt[0] === 2 ? 'حركتان' : cnt.join(' أو ') + ' حركات'}</div>
+                const why = !isM ? `«${suBase(mx)}»: ${p.cn}` : code.startsWith('madd_sila') || code === 'madd_iwad' ? p.cn : `${suMaddLetterName(mx)}${before ? ` وقبلها ${before}` : ''}${p.cn ? ` + ${p.cn}` : ''}`;
+                return `<div class="su-ap-card"><div class="w">${suMaddWordHtml(w, code)}</div><div class="why"><i style="background:${col}"></i>${escapeHtml(why)} ← ${escapeHtml(RULE_CANON[code] ? RULE_CANON[code].name : '')}${isM ? `: ${cnt.length === 1 && cnt[0] === 2 ? 'حركتان' : cnt.join(' أو ') + ' حركات'}` : ''}</div>
                     <div class="act"><button onclick="playWordAction('${w.surah}:${w.ayah}', ${w.position}, 1)">🔊 استمع</button><span>${escapeHtml(verseLabel(`${w.surah}:${w.ayah}`))}</span></div></div>`;
             }).join('');
             const bars = cnt.map(k => `<div class="su-hk"><b>${k}</b>${Array.from({ length: 6 }, (_, i) => `<i class="${i < k ? 'on' : ''}" style="${i < k ? `background:${col}` : ''}"></i>`).join('')}</div>`).join('');
             return `<div class="su-ap">
                 <div class="rounded-xl p-3 bg-amber-50"><div class="font-bold text-stone-500 text-sm mb-1">👁 كيف تعرفه بعينك</div><div class="leading-8">${escapeHtml(A.see)}</div></div>
-                <div class="font-bold text-stone-500 text-sm">✍️ كلمات محلولة: حرف المد ملوّن، وسببه مسطّر</div>
+                <div class="font-bold text-stone-500 text-sm">✍️ كلمات محلولة: ${isM ? 'حرف المد' : 'موضع الحكم'} ملوّن، وسببه مسطّر</div>
                 ${rows || '<div class="text-stone-400 text-sm">أبحث عن أمثلة… افتح «الأمثلة» ثم ارجع.</div>'}
                 <div class="font-bold text-stone-500 text-sm">🔀 الحالات المختلفة</div>
                 <div class="overflow-x-auto"><table class="su-ap-t"><thead><tr><th>الحالة</th><th>مثال</th><th>الحكم</th></tr></thead><tbody>${A.cases.map(([a, b, c]) => `<tr><td>${escapeHtml(a)}</td><td class="q">${escapeHtml(b)}</td><td>${escapeHtml(c)}</td></tr>`).join('')}</tbody></table></div>
-                <div class="font-bold text-stone-500 text-sm">⏱ مقدار المد بالحركات</div>
-                <div class="su-hks">${bars}</div>
-                ${typeof suMaddSheet === 'function' ? `<button onclick="suMaddSheet('${code}')" class="self-start bg-stone-100 hover:bg-stone-200 text-stone-800 text-sm font-bold rounded-lg px-3 py-2">⏱ تدرّب على المقدار في «ميزان المدّ»</button>` : ''}
+                ${isM ? `<div class="font-bold text-stone-500 text-sm">⏱ مقدار المد بالحركات</div>
+                <div class="su-hks">${bars}</div>` : ''}
+                ${isM && typeof suMaddSheet === 'function' ? `<button onclick="suMaddSheet('${code}')" class="self-start bg-stone-100 hover:bg-stone-200 text-stone-800 text-sm font-bold rounded-lg px-3 py-2">⏱ تدرّب على المقدار في «ميزان المدّ»</button>` : ''}
                 <div class="font-bold text-stone-500 text-sm">🎯 جرّب بنفسك</div>
                 <div id="suApTry"></div>
             </div>`;
@@ -7903,15 +7904,21 @@
             const w = (cand.length ? cand : pool)[Math.floor(Math.random() * Math.max(1, (cand.length ? cand : pool).length))];
             if (!w) { box.innerHTML = '<div class="text-stone-400 text-sm">لا توجد كلمة للتمرين بعد.</div>'; return; }
             const p = suMaddParse(w, code);
-            suAp = { code, w, m: p.m, step: 1 };
-            box.innerHTML = `<div class="su-ap-card try"><div class="q">١) اضغط الحرف الذي فيه المد:</div><div class="w pick">${suMaddWordHtml(w, code, { pick: true })}</div><div id="suApMsg" class="msg"></div></div>`;
+            suAp = { code, w, m: p.m, cn: p.cn, step: 1 };
+            box.innerHTML = `<div class="su-ap-card try"><div class="q">١) اضغط الحرف الذي فيه ${String(code).startsWith('madd_') ? 'المد' : 'الحكم'}:</div><div class="w pick">${suMaddWordHtml(w, code, { pick: true })}</div><div id="suApMsg" class="msg"></div></div>`;
         }
         function suApTry(i) {
             if (!suAp || suAp.step !== 1) return;
             const ok = i === suAp.m, sp = document.querySelector(`#suApTry .pick span[data-i="${i}"]`);
-            if (!ok) { if (sp) { sp.classList.add('bad'); setTimeout(() => sp.classList.remove('bad'), 700); } $('suApMsg').textContent = 'ليس هذا. ابحث عن حرف المد وقبله حركة تناسبه.'; return; }
+            if (!ok) { if (sp) { sp.classList.add('bad'); setTimeout(() => sp.classList.remove('bad'), 700); } $('suApMsg').textContent = String(suAp.code).startsWith('madd_') ? 'ليس هذا. ابحث عن حرف المد وقبله حركة تناسبه.' : 'ليس هذا. ارجع إلى «كيف تعرفه بعينك» أعلاه.'; return; }
             suAp.step = 2;
-            const t = document.querySelector(`#suApTry .pick span[data-i="${suAp.m}"]`); if (t) { t.style.color = suRuleColor(suAp.code) || '#CE9E00'; t.classList.add('mz'); }
+            const t = document.querySelector(`#suApTry .pick span[data-i="${suAp.m}"]`); if (t) { t.style.color = suHiCol(suAp.code); t.classList.add('mz'); }
+            if (!String(suAp.code).startsWith('madd_')) {
+                const g = suGroupOf(suAp.code) || [suAp.code];
+                suAp.opts = shuffle([suAp.code, ...shuffle(g.filter(x => x !== suAp.code)).slice(0, 2)]);
+                $('suApMsg').innerHTML = `<div style="margin:6px 0">أحسنت ✓ ٢) ما الحكم هنا؟</div><div class="opts">${suAp.opts.map((c, i) => `<button onclick="suApName(${i})">${escapeHtml(ruleShort(c))}</button>`).join('')}</div>`;
+                return;
+            }
             const opts = [2, 4, 5, 6];
             $('suApMsg').innerHTML = `<div style="margin:6px 0">أحسنت ✓ ٢) كم حركة يُمد؟</div><div class="opts">${opts.map(n => `<button onclick="suApCount(${n})">${n}</button>`).join('')}</div>`;
         }
@@ -7930,7 +7937,7 @@
             return `<span class="${cls || ''}" style="font-family:'${fam}','Amiri',serif;${pal}">${escapeHtml(w.text || '')}</span>`;
         }
         function lessonScriptHtml(code) {
-            const A = SU_APPLY[code]; if (!A) return '<div class="text-stone-500">هذا التبويب متاح الآن لأحكام المدود، ويُضاف لبقية الأحكام قريباً.</div>';
+            const A = SU_APPLY[code]; if (!A) return '<div class="text-stone-500">هذا التبويب غير متاح لهذا الحكم بعد. انتقل إلى «الأمثلة».</div>';
             const ws = suApWords(code, 3), dk = suDark();
             const madP = dk ? 4 : 3, tjP = dk ? 1 : 0;
             const cards = ws.map(w => `<div class="su-sc-card">
@@ -7943,7 +7950,7 @@
                 <div class="text-sm text-stone-500 leading-7">الكلمة نفسها كما تُرسم في مصحف المدينة النبوية (بلا ألوان)، وفي مصحف التجويد الملوّن، ثم مفككة حرفاً حرفاً.</div>
                 ${cards || '<div class="text-stone-400 text-sm">أبحث عن أمثلة… افتح «الأمثلة» ثم ارجع.</div>'}
                 <div class="rounded-xl p-3 bg-stone-50"><div class="font-bold text-stone-500 text-sm mb-1">📖 كيف تعرفه في مصحف المدينة</div><ul class="su-ul">${A.mad.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></div>
-                <div class="rounded-xl p-3 bg-stone-50"><div class="font-bold text-stone-500 text-sm mb-1">🎨 كيف تعرفه في مصحف التجويد</div>${suLegendHtml(code)}<button onclick="suLegendSheet()" class="mt-2 bg-white border border-stone-200 text-stone-700 text-xs font-bold rounded-lg px-3 py-2">كل الألوان</button></div>
+                <div class="rounded-xl p-3 bg-stone-50"><div class="font-bold text-stone-500 text-sm mb-1">🎨 كيف تعرفه في مصحف التجويد</div>${A.tj ? `<div class="text-sm leading-7 mb-2">${escapeHtml(A.tj)}</div>` : ''}${suLegendHtml(code)}<button onclick="suLegendSheet()" class="mt-2 bg-white border border-stone-200 text-stone-700 text-xs font-bold rounded-lg px-3 py-2">كل الألوان</button></div>
             </div>`;
         }
 
@@ -7982,6 +7989,138 @@
             const _olr = openLearnRule;
             openLearnRule = function (code) { const r = _olr.apply(this, arguments); if (lessonStage === 'apply' && $('suApTry') && !$('suApTry').innerHTML) suApNew(learnOpenCode); return r; };
         })();
+        // v113b: «كيف أطبّقه» و«الرسم في المصحف» لأحكام النون والميم والقلقلة واللامات والراء والإدغام
+        const SU_L = { halq: 'ءأإؤئهعحغخ', yanmu: 'ينمو', lr: 'لر', ikhfa: 'صذثكجشقسدطزفتضظ', qalq: 'قطبجد', isti: 'خصضغطقظ', shams: 'تثدذرزسشصضطظلن' };
+        const SU_TAN = /[ًٌٍ]/;
+        function suSak(c) { return suHas(c, 'ْ'); }
+        function suBareC(c) { return !!c && !/[ً-ْ]/.test(c.slice(1)); }
+        function suFirstLetter(t) { const m = String(t || '').match(/[ء-ي]/); return m ? m[0] : ''; }
+        // الحرف الذي بعد الموضع i: في الكلمة نفسها أو أول الكلمة التالية
+        function suAfter(cl, i, w) {
+            for (let k = i + 1; k < cl.length; k++) { const b = suBase(cl[k]); if (b === 'ا' || b === 'ى') { if (k === cl.length - 1) break; continue; } return { b, at: k }; }
+            return { b: suFirstLetter(w.nextPlain), at: 'next' };
+        }
+        const SU_GRP = {
+            noon: ['izhar_halqi', 'idgham_ghunna', 'idgham_no_ghunna', 'iqlab', 'ikhfa'],
+            meem: ['izhar_shafawi', 'idgham_shafawi', 'ikhfa_shafawi'],
+            qalq: ['qalqala_sughra', 'qalqala_wusta', 'qalqala_kubra'],
+            lam: ['lam_shamsiya', 'lam_qamariya', 'hamzat_wasl'],
+            jal: ['jalala_tafkheem', 'jalala_tarqeeq'],
+            ra: ['ra_tafkheem', 'ra_tarqeeq', 'tafkheem'],
+            idg: ['idgham_mithlayn', 'idgham_mutajanisayn', 'idgham_mutaqaribayn'],
+            gh: ['ghunna', 'ikhfa', 'idgham_ghunna']
+        };
+        function suGroupOf(code) { for (const [k, v] of Object.entries(SU_GRP)) if (v.includes(code)) return v; return null; }
+        function suRuleParse(w, code) {
+            const cl = suClusters(w.plainText), n = cl.length, last = n - 1;
+            let m = null, c = null, cn = '';
+            const set = (i, cause, txt) => { if (m == null) { m = i; c = cause; cn = txt; } };
+            if (SU_GRP.noon.includes(code)) {
+                const want = { izhar_halqi: SU_L.halq, idgham_ghunna: SU_L.yanmu, idgham_no_ghunna: SU_L.lr, iqlab: 'ب', ikhfa: SU_L.ikhfa }[code];
+                for (let i = 0; i < n && m == null; i++) {
+                    const isN = suBase(cl[i]) === 'ن' && (suSak(cl[i]) || (i === last && suBareC(cl[i])));
+                    const isT = SU_TAN.test(cl[i]);
+                    if (!isN && !isT) continue;
+                    const a = isT ? { b: suFirstLetter(w.nextPlain), at: 'next' } : suAfter(cl, i, w);
+                    if (a.b && want.includes(a.b)) set(i, a.at, `${isT ? 'تنوين' : 'نون ساكنة'} بعدها «${a.b}»`);
+                }
+            } else if (SU_GRP.meem.includes(code)) {
+                for (let i = 0; i < n && m == null; i++) {
+                    if (suBase(cl[i]) !== 'م' || !(suSak(cl[i]) || (i === last && suBareC(cl[i])))) continue;
+                    const a = suAfter(cl, i, w); if (!a.b) continue;
+                    const ok = code === 'ikhfa_shafawi' ? a.b === 'ب' : code === 'idgham_shafawi' ? a.b === 'م' : a.b !== 'ب' && a.b !== 'م';
+                    if (ok) set(i, a.at, `ميم ساكنة بعدها «${a.b}»`);
+                }
+            } else if (code === 'ghunna') {
+                for (let i = 0; i < n; i++) if (/[نم]/.test(suBase(cl[i])) && suHas(cl[i], 'ّ')) { set(i, null, `${suBase(cl[i]) === 'ن' ? 'نون' : 'ميم'} مشددة`); break; }
+            } else if (SU_GRP.qalq.includes(code)) {
+                if (code === 'qalqala_sughra') { for (let i = 0; i < last; i++) if (SU_L.qalq.includes(suBase(cl[i])) && suSak(cl[i])) { set(i, null, `«${suBase(cl[i])}» ساكنة`); break; } if (m == null && SU_L.qalq.includes(suBase(cl[last])) && suSak(cl[last])) set(last, null, `«${suBase(cl[last])}» ساكنة`); }
+                else { let k = last; if (/[اى]/.test(suBase(cl[k])) && k > 0) k--; if (SU_L.qalq.includes(suBase(cl[k]))) set(k, null, code === 'qalqala_kubra' ? `«${suBase(cl[k])}» مشددة في آخر الكلمة وتسكن عند الوقف` : `«${suBase(cl[k])}» في آخر الكلمة وتسكن عند الوقف`); }
+            } else if (code === 'lam_shamsiya' || code === 'lam_qamariya') {
+                for (let i = 1; i < n - 1; i++) {
+                    if (suBase(cl[i]) !== 'ل' || suBase(cl[i - 1]) !== 'ا' || (i > 1 && !/[وفبكل]/.test(suBase(cl[i - 2])))) continue;
+                    if (code === 'lam_shamsiya' && suHas(cl[i + 1], 'ّ')) { set(i, i + 1, `لام بلا علامة، بعدها «${suBase(cl[i + 1])}» مشددة`); break; }
+                    if (code === 'lam_qamariya' && suSak(cl[i])) { set(i, i + 1, `لام ساكنة، بعدها «${suBase(cl[i + 1])}»`); break; }
+                }
+            } else if (code === 'hamzat_wasl') {
+                let i = 0; if (/[وف]/.test(suBase(cl[0])) && cl[1] && /[اٱ]/.test(suBase(cl[1]))) i = 1;
+                if (/[اٱ]/.test(suBase(cl[i])) && suBareC(cl[i]) && cl[i + 1]) set(i, null, 'ألف في أول الكلمة بلا همزة ولا حركة');
+            } else if (SU_GRP.jal.includes(code)) {
+                for (let i = 1; i < n; i++) if (suBase(cl[i]) === 'ل' && suHas(cl[i], 'ّ') && suBase(cl[i + 1]) === 'ه' && /[لا]/.test(suBase(cl[i - 1]))) { set(i, null, code === 'jalala_tafkheem' ? 'لام لفظ الجلالة وقبلها فتح أو ضم' : 'لام لفظ الجلالة وقبلها كسر'); break; }
+            } else if (code === 'tafkheem') {
+                for (let i = 0; i < n; i++) if (SU_L.isti.includes(suBase(cl[i]))) { set(i, null, `«${suBase(cl[i])}» من حروف الاستعلاء «خص ضغط قظ»`); break; }
+            } else if (code === 'ra_tafkheem' || code === 'ra_tarqeeq') {
+                const tf = code === 'ra_tafkheem';
+                for (let i = 0; i < n; i++) {
+                    if (suBase(cl[i]) !== 'ر') continue;
+                    const own = suHas(cl[i], 'َ') || suHas(cl[i], 'ُ') ? 'fd' : suHas(cl[i], 'ِ') ? 'k' : 's';
+                    const prev = cl[i - 1] || '', pv = suHas(prev, 'ِ') ? 'k' : 'fd';
+                    const isTf = own === 'fd' || (own === 's' && pv === 'fd');
+                    if (isTf === tf) { set(i, own === 's' ? i - 1 : null, own === 'fd' ? `راء ${suHas(cl[i], 'َ') ? 'مفتوحة' : 'مضمومة'}` : own === 'k' ? 'راء مكسورة' : `راء ساكنة وقبلها ${pv === 'k' ? 'كسر' : 'فتح أو ضم'}`); break; }
+                }
+            } else if (SU_GRP.idg.includes(code)) {
+                for (let i = 0; i < n && m == null; i++) {
+                    if (!(suSak(cl[i]) || (i === last && suBareC(cl[i]) && !/[اوىي]/.test(suBase(cl[i]))))) continue;
+                    const a = suAfter(cl, i, w); if (!a.b || /[نم]/.test(suBase(cl[i])) && code !== 'idgham_mithlayn') continue;
+                    const b = suBase(cl[i]);
+                    const ok = code === 'idgham_mithlayn' ? a.b === b : code === 'idgham_mutajanisayn' ? ['تدط', 'ذظث', 'بم'].some(g => g.includes(b) && g.includes(a.b) && a.b !== b) : (b === 'ل' && a.b === 'ر') || (b === 'ق' && a.b === 'ك');
+                    if (ok) set(i, a.at, `«${b}» ساكنة بعدها «${a.b}»`);
+                }
+            }
+            return { cl, m, c, cn };
+        }
+        Object.assign(SU_APPLY, {
+            izhar_halqi: { see: 'نون عليها سكون، أو تنوين، وبعدها حرف من حروف الحلق الستة: ء هـ ع ح غ خ، في كلمة واحدة أو كلمتين.', cases: [['في كلمة واحدة', 'يَنْأَوْنَ', 'إظهار: النون واضحة بلا غنة زائدة'], ['بين كلمتين', 'مَنْ آمَنَ', 'إظهار'], ['تنوين', 'عَذَابٌ أَلِيمٌ', 'إظهار']], mad: ['النون عليها سكون ظاهر «ـۡـ» (رأس خاء صغيرة).', 'التنوين حركتان متراكبتان، إحداهما فوق الأخرى تماماً.'], tj: 'لا لون له: يُكتب بالأسود لأن النون تُقرأ كما هي.' },
+            idgham_ghunna: { see: 'نون ساكنة أو تنوين في آخر الكلمة، وأول الكلمة التالية من حروف «ينمو».', cases: [['بعدها ياء أو واو', 'مَنْ يَقُولُ', 'إدغام ناقص بغنة: حركتان'], ['بعدها نون أو ميم', 'مِنْ نِعْمَةٍ', 'إدغام كامل بغنة: حركتان'], ['في كلمة واحدة', 'الدُّنْيَا', 'لا إدغام: إظهار مطلق']], mad: ['النون بلا سكون (عارية من العلامة)، وهذا يدل على أنها لا تُظهر.', 'في الإدغام الكامل (ن، م) تجد شدة على الحرف التالي، وفي الناقص (ي، و) لا شدة.', 'التنوين متتابع: الحركة الثانية مائلة عن الأولى.'], tj: 'بالأخضر لأن فيه غنة، والنون المدغمة رمادية لا تُنطق.' },
+            idgham_no_ghunna: { see: 'نون ساكنة أو تنوين، وأول الكلمة التالية لام أو راء.', cases: [['بعدها لام', 'هُدًى لِلْمُتَّقِينَ', 'إدغام كامل بلا غنة'], ['بعدها راء', 'مِنْ رَبِّهِمْ', 'إدغام كامل بلا غنة']], mad: ['النون بلا سكون، واللام أو الراء بعدها مشددة.', 'التنوين متتابع.'], tj: 'النون أو التنوين بالرمادي لأنه لا يُنطق.' },
+            iqlab: { see: 'نون ساكنة أو تنوين، وبعدها باء، في كلمة أو كلمتين.', cases: [['في كلمة واحدة', 'أَنْبِئْهُمْ', 'تُقلب ميماً مخفاة بغنة: حركتان'], ['بين كلمتين', 'مِنْ بَعْدِ', 'إقلاب بغنة'], ['تنوين', 'سَمِيعٌ بَصِيرٌ', 'إقلاب بغنة']], mad: ['ميم صغيرة «ۢ» فوق النون بدل السكون.', 'في التنوين: ميم صغيرة مكان الحركة الثانية.'], tj: 'بالأخضر: غنة.' },
+            ikhfa: { see: 'نون ساكنة أو تنوين، وبعدها حرف من حروف الإخفاء الخمسة عشر (أوائل كلمات: صف ذا ثنا كم جاد شخص قد سما…).', cases: [['في كلمة واحدة', 'أَنْتُمْ', 'إخفاء بغنة: حركتان'], ['بين كلمتين', 'مِنْ قَبْلُ', 'إخفاء، والغنة مفخمة قبل حرف مفخم'], ['تنوين', 'رِيحًا صَرْصَرًا', 'إخفاء بغنة']], mad: ['النون بلا سكون، والحرف بعدها بلا شدة (لو كانت الشدة لكان إدغاماً).', 'التنوين متتابع.'], tj: 'بالأخضر: غنة.' },
+            ikhfa_shafawi: { see: 'ميم ساكنة وبعدها باء.', cases: [['بين كلمتين', 'تَرْمِيهِمْ بِحِجَارَةٍ', 'إخفاء شفوي بغنة: حركتان']], mad: ['الميم بلا سكون، والباء بعدها بلا شدة.'], tj: 'بالأخضر: غنة.' },
+            idgham_shafawi: { see: 'ميم ساكنة وبعدها ميم.', cases: [['بين كلمتين', 'لَهُمْ مَا', 'إدغام متماثلين بغنة: حركتان']], mad: ['الميم الأولى بلا سكون، والثانية مشددة.'], tj: 'بالأخضر: غنة.' },
+            izhar_shafawi: { see: 'ميم ساكنة وبعدها أي حرف غير الباء والميم.', cases: [['في كلمة واحدة', 'أَنْعَمْتَ', 'إظهار شفوي'], ['بين كلمتين', 'لَهُمْ فِيهَا', 'إظهار، وأشده عند الفاء والواو']], mad: ['الميم عليها سكون ظاهر «ـۡـ».'], tj: 'لا لون له: بالأسود.' },
+            ghunna: { see: 'نون أو ميم عليها شدة.', cases: [['نون مشددة', 'إِنَّ', 'غنة كاملة: حركتان'], ['ميم مشددة', 'ثُمَّ', 'غنة كاملة: حركتان']], mad: ['شدة «ـّـ» فوق النون أو الميم.'], tj: 'بالأخضر.' },
+            qalqala_sughra: { see: 'حرف من «قطب جد» عليه سكون في وسط الكلمة أو آخرها في الوصل.', cases: [['ساكن في وسط الكلمة', 'يَجْعَلُونَ', 'قلقلة صغرى'], ['ساكن في آخر كلمة موصولة', 'لَمْ يَلِدْ وَلَمْ', 'قلقلة صغرى'], ['متحرك', 'قَالَ', 'لا قلقلة']], mad: ['سكون «ـۡـ» فوق أحد حروف «قطب جد».'], tj: 'بالأزرق الفاتح.' },
+            qalqala_wusta: { see: 'حرف من «قطب جد» في آخر الكلمة، متحرك في الرسم، وتقف عليه فيسكن.', cases: [['وقفت عليه', 'الْفَلَقِ', 'قلقلة وسطى'], ['وصلت', 'الْفَلَقِ مِنْ', 'لا قلقلة: الحرف متحرك']], mad: ['لا علامة خاصة: الحرف متحرك في الرسم، وتعرفه بالوقف.'], tj: 'بالأزرق الفاتح.' },
+            qalqala_kubra: { see: 'حرف من «قطب جد» مشدد في آخر الكلمة، وتقف عليه.', cases: [['وقفت عليه', 'الْحَقُّ', 'قلقلة كبرى'], ['وقفت عليه', 'وَتَبَّ', 'قلقلة كبرى']], mad: ['شدة على الحرف الأخير من «قطب جد».'], tj: 'بالأزرق الفاتح.' },
+            lam_shamsiya: { see: '«ال» في أول الكلمة، واللام بلا علامة، والحرف بعدها عليه شدة.', cases: [['بعدها حرف شمسي', 'الشَّمْسِ', 'تُدغم اللام ولا تُنطق'], ['بعدها حرف شمسي', 'النَّاسِ', 'تُدغم اللام']], mad: ['اللام عارية من العلامة، والحرف بعدها مشدد: هذا علامة أنها لا تُنطق.'], tj: 'اللام بالرمادي لأنها لا تُنطق.' },
+            lam_qamariya: { see: '«ال» في أول الكلمة، وعلى اللام سكون، والحرف بعدها بلا شدة. حروفها «ابغ حجك وخف عقيمه».', cases: [['بعدها حرف قمري', 'الْقَمَرِ', 'تُظهر اللام'], ['بعدها حرف قمري', 'الْحَمْدُ', 'تُظهر اللام']], mad: ['سكون «ـۡـ» على اللام.'], tj: 'لا لون لها: بالأسود.' },
+            hamzat_wasl: { see: 'ألف في أول الكلمة بلا همزة ولا حركة: تُنطق عند البدء بها، وتسقط في الوصل.', cases: [['في «ال»', 'الْحَمْدُ', 'تُفتح عند البدء'], ['في فعل ثالثه مضموم', 'اهْدِنَا', 'تُكسر عند البدء'], ['في الوصل', 'وَاسْتَغْفِرْ', 'تسقط ولا تُنطق']], mad: ['تُرسم ألفاً عليها رأس صاد صغيرة «ٱ»، ولا تُرسم عليها همزة.'], tj: 'بالرمادي لأنها تسقط في الوصل.' },
+            jalala_tafkheem: { see: 'لام لفظ «الله» وقبلها فتح أو ضم، أو بدأت بها.', cases: [['قبلها فتح', 'قَالَ اللَّهُ', 'تفخيم'], ['قبلها ضم', 'رَسُولُ اللَّهِ', 'تفخيم']], mad: ['لا علامة: انظر حركة الحرف الذي قبل اللفظ.'], tj: 'لا لون خاص في أغلب مصاحف التجويد.' },
+            jalala_tarqeeq: { see: 'لام لفظ «الله» وقبلها كسر.', cases: [['قبلها كسر', 'بِسْمِ اللَّهِ', 'ترقيق'], ['قبلها لام مكسورة', 'لِلَّهِ', 'ترقيق']], mad: ['لا علامة: انظر حركة الحرف الذي قبل اللفظ.'], tj: 'لا لون خاص.' },
+            tafkheem: { see: 'حرف من حروف الاستعلاء السبعة «خص ضغط قظ»: تُفخم دائماً.', cases: [['مفتوح', 'قَالَ', 'أعلى التفخيم'], ['مكسور', 'الصِّرَاطَ', 'أدنى التفخيم'], ['ساكن', 'أَقْرَبُ', 'بحسب ما قبله']], mad: ['لا علامة: احفظ الحروف السبعة.'], tj: 'في خط هذا التطبيق بالأزرق الغامق مع الراء المفخمة.' },
+            ra_tafkheem: { see: 'راء مفتوحة أو مضمومة، أو ساكنة وقبلها فتح أو ضم.', cases: [['مفتوحة', 'رَبِّ', 'تفخيم'], ['ساكنة قبلها ضم', 'الْقُرْآنَ', 'تفخيم'], ['ساكنة بعد كسر عارض', 'ارْجِعِي', 'تفخيم']], mad: ['لا علامة: انظر حركة الراء وما قبلها.'], tj: 'بالأزرق الغامق.' },
+            ra_tarqeeq: { see: 'راء مكسورة، أو ساكنة وقبلها كسر أصلي وليس بعدها حرف استعلاء.', cases: [['مكسورة', 'رِجَالٌ', 'ترقيق'], ['ساكنة قبلها كسر أصلي', 'فِرْعَوْنَ', 'ترقيق'], ['ساكنة بعد ياء ساكنة عند الوقف', 'خَبِيرٌ', 'ترقيق']], mad: ['لا علامة: انظر حركة الراء وما قبلها.'], tj: 'لا لون لها: بالأسود.' },
+            idgham_mithlayn: { see: 'حرف ساكن وبعده الحرف نفسه متحركاً.', cases: [['بين كلمتين', 'اضْرِبْ بِعَصَاكَ', 'إدغام كامل'], ['بين كلمتين', 'قَدْ دَخَلُوا', 'إدغام كامل']], mad: ['الحرف الأول بلا سكون، والثاني مشدد.'], tj: 'الحرف المدغم بالرمادي.' },
+            idgham_mutajanisayn: { see: 'حرفان متفقان في المخرج مختلفان في الصفة، الأول ساكن: ت د ط، أو ذ ظ ث، أو ب م.', cases: [['دال ثم تاء', 'قَدْ تَبَيَّنَ', 'إدغام كامل'], ['تاء ثم طاء', 'وَدَّتْ طَائِفَةٌ', 'إدغام كامل'], ['طاء ثم تاء', 'بَسَطْتَ', 'إدغام ناقص: يبقى الإطباق']], mad: ['الأول بلا سكون والثاني مشدد في الكامل. وفي «بسطت» يبقى السكون على الطاء.'], tj: 'الحرف المدغم بالرمادي.' },
+            idgham_mutaqaribayn: { see: 'حرفان متقاربان مخرجاً أو صفة، الأول ساكن: لام ثم راء، أو قاف ثم كاف.', cases: [['لام ثم راء', 'قُلْ رَبِّ', 'إدغام كامل'], ['قاف ثم كاف', 'أَلَمْ نَخْلُقْكُمْ', 'إدغام كامل']], mad: ['الأول بلا سكون، والثاني مشدد.'], tj: 'الحرف المدغم بالرمادي.' }
+        });
+        (function suInstall113b() {
+            const _mp = suMaddParse;
+            suMaddParse = function (w, code) { return String(code).startsWith('madd_') ? _mp.apply(this, arguments) : suRuleParse(w, code); };
+            // ألوان المفتاح للأحكام التي يتركها مصحف التجويد بالأسود
+            const blk = SU_TJ_COLORS.find(r => r[0] === '#222222'); if (blk) ['izhar_halqi', 'izhar_mutlaq', 'izhar_sakin', 'lam_qamariya'].forEach(c => { if (!blk[3].includes(c)) blk[3].push(c); });
+            const grn = SU_TJ_COLORS.find(r => r[0] === '#09B000'); if (grn && !grn[3].includes('idgham_shafawi')) grn[3].push('idgham_shafawi');
+            // «كيف أطبّقه» و«الرسم في المصحف» يجلبان أمثلة من القرآن إن لم تكفِ أمثلة الصفحة
+            const _olr = openLearnRule, tried = {};
+            openLearnRule = function (code) {
+                const r = _olr.apply(this, arguments);
+                if ((lessonStage === 'apply' || lessonStage === 'script') && SU_APPLY[code] && suApWords(code, 3).length < 3 && !lessonFilling && (tried[code] || 0) < 3) {
+                    tried[code] = (tried[code] || 0) + 1;
+                    const box = $('suApTry'); if (box && !box.innerHTML.includes('pick')) box.innerHTML = '<div class="text-stone-400 text-sm">⏳ أبحث عن أمثلة في القرآن…</div>';
+                    lessonFill(code, 6).then(() => { if (learnOpenCode === code && (lessonStage === 'apply' || lessonStage === 'script')) openLearnRule(code, { keep: true }); });
+                }
+                return r;
+            };
+        })();
+        function suHiCol(code) { return suRuleColor(code) || (String(code).startsWith('madd_') ? '#CE9E00' : '#0D9488'); }
+        function suApName(i) {
+            if (!suAp) return;
+            const ok = suAp.opts[i] === suAp.code, w = suAp.w;
+            $('suApMsg').innerHTML = (ok ? `<b style="color:#15803d">✓ صحيح: ${escapeHtml(ruleName(suAp.code))}</b>` : `<b style="color:#b91c1c">✗ الحكم هنا ${escapeHtml(ruleName(suAp.code))}</b>`)
+                + (suAp.cn ? `<div class="text-sm" style="margin-top:4px">السبب: ${escapeHtml(suAp.cn)}</div>` : '')
+                + `<div class="opts" style="margin-top:8px"><button onclick="playWordAction('${w.surah}:${w.ayah}', ${w.position}, 1)">🔊 استمع</button><button onclick="suApNew('${suAp.code}')">كلمة أخرى ←</button></div>`;
+            suAp.step = 3;
+        }
         window.addEventListener('beforeunload', () => {
             localStorage.setItem('quranLastPage', String(currentPageNumber));
             collectExportSettings(); saveSettingsNow();
