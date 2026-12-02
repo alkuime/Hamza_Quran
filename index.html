@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رتّلها · مصحف التجويد التفاعلي v112</title>
+    <title>رتّلها · مصحف التجويد التفاعلي v113</title>
     <script>try{var t=localStorage.getItem('quranSuTheme');if(t&&t!=='green')document.documentElement.setAttribute('data-su-theme',t)}catch(e){}</script>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#064e3b">
@@ -666,6 +666,55 @@
         html.dark .lesson-link { background:#0C4A6E; color:#E0F2FE; border-color:#075985; }
         .lesson-scope { margin:2px 0; }
         body.su-textfont #wordsGridContainer .quran-text-span { line-height:1.5 !important; }
+        /* v113: كيف أطبّقه، والرسم في المصحف، ولوحات ألوان الخط */
+        html.dark #wordsGridContainer [data-pal], html.dark .su-sc-card .g span { filter:none !important; }
+        .su-legend { display:flex; flex-direction:column; gap:6px; }
+        .su-legend .row { display:grid; grid-template-columns:18px auto 1fr; gap:8px; align-items:center; font-size:14px; }
+        .su-legend .row i { width:18px; height:18px; border-radius:50%; display:block; border:1px solid rgba(0,0,0,.1); }
+        .su-legend .row span { color:#78716c; font-size:13px; }
+        .su-ap { display:flex; flex-direction:column; gap:10px; }
+        .su-apw { font-family:'Amiri Quran','Amiri',serif; font-size:30px; line-height:1.9; }
+        .su-apw .mz { font-weight:700; text-shadow:0 0 1px currentColor; }
+        .su-apw .cz { text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:10px; text-decoration-color:#57534e; }
+        .su-apw .nx { opacity:.45; }
+        .su-ap-card { border:1px solid #e7e5e4; border-radius:14px; padding:10px 12px; background:#fff; }
+        .su-ap-card .w { text-align:center; }
+        .su-ap-card .why { font-size:14px; line-height:1.8; color:#44403c; }
+        .su-ap-card .why i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-left:6px; }
+        .su-ap-card .act { display:flex; justify-content:space-between; align-items:center; margin-top:6px; font-size:12px; color:#a8a29e; }
+        .su-ap-card .act button, .su-ap-card .opts button { background:#f5f5f4; border-radius:10px; padding:6px 12px; font-weight:700; font-size:14px; color:#292524; min-height:36px; }
+        .su-ap-card .opts { display:flex; gap:6px; flex-wrap:wrap; }
+        .su-ap-card .opts button { min-width:46px; }
+        .su-ap-card.try .q { font-weight:700; font-size:14px; }
+        .su-ap-card .pick span[data-i] { cursor:pointer; padding:0 2px; border-radius:8px; transition:background .2s; }
+        .su-ap-card .pick span[data-i]:hover { background:#fef3c7; }
+        .su-ap-card .pick span.bad { background:#fecaca; }
+        .su-ap-card .msg { font-size:14px; margin-top:4px; }
+        .su-ap-t { width:100%; border-collapse:collapse; font-size:13px; }
+        .su-ap-t th, .su-ap-t td { border:1px solid #e7e5e4; padding:6px; text-align:right; vertical-align:middle; }
+        .su-ap-t th { background:#f5f5f4; }
+        .su-ap-t td.q { font-family:'Amiri Quran','Amiri',serif; font-size:20px; white-space:nowrap; }
+        .su-hks { display:flex; flex-direction:column; gap:6px; }
+        .su-hk { display:flex; gap:4px; align-items:center; }
+        .su-hk b { width:22px; text-align:center; }
+        .su-hk i { flex:1; max-width:44px; height:14px; border-radius:7px; background:#e7e5e4; display:block; }
+        .su-sc { display:flex; flex-direction:column; gap:10px; }
+        .su-sc-card { display:grid; grid-template-columns:1fr 1fr; gap:8px; border:1px solid #e7e5e4; border-radius:14px; padding:10px; background:#fff; }
+        .su-sc-card .col { text-align:center; background:#fafaf9; border-radius:10px; padding:6px; }
+        .su-sc-card .col.wide { grid-column:1 / -1; }
+        .su-sc-card .lb { font-size:12px; color:#78716c; font-weight:700; }
+        .su-sc-card .g { font-size:40px; line-height:1.8; min-height:70px; }
+        .su-sc-card .g2 .su-apw { font-size:28px; }
+        .su-sc-card .ref { grid-column:1 / -1; font-size:12px; color:#a8a29e; display:flex; justify-content:space-between; align-items:center; }
+        .su-ul { list-style:disc; padding-right:20px; line-height:1.9; font-size:14px; }
+        html.dark .su-ap-card, html.dark .su-sc-card { background:#1c1917; border-color:#44403c; }
+        html.dark .su-sc-card .col { background:#292524; }
+        html.dark .su-ap-card .why, html.dark .su-ap-card .act button, html.dark .su-ap-card .opts button { color:#e7e5e4; }
+        html.dark .su-ap-card .act button, html.dark .su-ap-card .opts button, html.dark .su-ap-t th { background:#292524; }
+        html.dark .su-ap-t th, html.dark .su-ap-t td { border-color:#44403c; }
+        html.dark .su-apw .cz { text-decoration-color:#d6d3d1; }
+        html.dark .su-hk i { background:#44403c; }
+        html.dark .su-ap-card .pick span[data-i]:hover { background:#451a03; }
     </style>
 </head>
 <body data-mode="mushaf" class="bg-stone-100 p-4 md:p-8 font-sans text-stone-800 transition-colors duration-300 relative">
@@ -1402,7 +1451,7 @@
             schema: 'quranSchemaVersion',
             mastery: 'quranMastery'
         };
-        const APP_VERSION = 112;
+        const APP_VERSION = 113;
 
         const DEFAULT_SETTINGS = {
             reciter: '6', speed: 1, multiDefault: false, multiReciters: ['6', '7'],
@@ -3112,7 +3161,7 @@
             const rule = explainForCode(code);
             const words = ensureLessonPool(code);
             const st = ruleMasteryStats(code);
-            const stages = [['explain', '١ الشرح'], ['examples', '٢ الأمثلة'], ['drill', '٣ تمرين الاستماع'], ['test', '٤ اختبار الحكم']];
+            const stages = [['explain', '١ الشرح'], ['apply', '٢ كيف أطبّقه'], ['script', '٣ الرسم في المصحف'], ['examples', '٤ الأمثلة'], ['drill', '٥ تمرين الاستماع'], ['test', '٦ اختبار الحكم']];
             const tabs = `<div class="flex flex-wrap gap-1 bg-stone-100 rounded-xl p-1">${stages.map(([k, n]) => `<button onclick="lessonStage='${k}'; openLearnRule('${code}', {keep:true})" class="flex-1 min-w-[100px] px-2 py-2 rounded-lg text-sm font-bold ${lessonStage === k ? 'bg-white shadow text-emerald-800' : 'text-stone-500 hover:text-stone-800'}">${n}</button>`).join('')}</div>`;
             const sec = (icon, h, b, cls) => b ? `<div class="rounded-xl p-3 ${cls}"><div class="font-bold text-stone-500 text-sm mb-1">${icon} ${h}</div><div class="text-stone-800 leading-8">${b}</div></div>` : '';
             const scanned = lessonPool.pagesScanned.size;
@@ -3125,7 +3174,11 @@
                     + (MADD_COUNTS[code] ? sec('⏱️', 'مقدار المد', `${MADD_COUNTS[code]} ${MADD_COUNTS[code] === '2' ? '' : ''}حركات`.replace('2 حركات', 'حركتان'), 'bg-amber-50') : '')
                     + sec('✍️', 'أمثلة', `<span style="font-family:'Amiri'" class="text-lg">${escapeHtml(rule.e)}</span>`, 'bg-stone-50')
                     : '<div class="text-stone-500">لا يوجد شرح محفوظ لهذا الحكم بعد.</div>';
-                body += `<button onclick="lessonStage='examples'; openLearnRule('${code}', {keep:true})" class="self-start bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold rounded-lg px-4 py-2">التالي: الأمثلة ⬅</button>`;
+                body += `<button onclick="lessonStage='apply'; openLearnRule('${code}', {keep:true})" class="self-start bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold rounded-lg px-4 py-2">التالي: كيف أطبّقه ⬅</button>`;
+            } else if (lessonStage === 'apply') {
+                body = lessonApplyHtml(code) + `<button onclick="lessonStage='script'; openLearnRule('${code}', {keep:true})" class="self-start bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold rounded-lg px-4 py-2">التالي: الرسم في المصحف ⬅</button>`;
+            } else if (lessonStage === 'script') {
+                body = lessonScriptHtml(code) + `<button onclick="lessonStage='examples'; openLearnRule('${code}', {keep:true})" class="self-start bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold rounded-lg px-4 py-2">التالي: الأمثلة ⬅</button>`;
             } else if (lessonStage === 'examples') {
                 const seenTxt = new Set();
                 const uniq = words.filter(w => { const k = String(exampleText(w, code)).replace(/[ً-ٰٟۖ-ۭـ]/g, ''); if (seenTxt.has(k)) return false; seenTxt.add(k); return true; });
@@ -4816,6 +4869,7 @@
         function openPolicy() { openInfoModal('📜 السياسة العامة للواجهات', POLICY_HTML); }
 
         const CHANGELOG = [
+            ['v113', '2026-12-02', ['🧭 في دروس المدود تبويبان جديدان: «كيف أطبّقه» يريك كيف تعرف المد بعينك في الكلمة، بكلمات محلولة حرف المد فيها ملوّن وسببه مسطّر، وجدول الحالات المختلفة، ومقدار المد بالحركات، وتمرين «جرّب بنفسك».', '📖 «الرسم في المصحف»: الكلمة نفسها في مصحف المدينة بلا ألوان وفي مصحف التجويد الملوّن، وعلامات كل مد في مصحف المدينة.', '🎨 مفتاح ألوان مصحف التجويد (دار المعرفة) في «المزيد»، وأسماء الأحكام تحت الكلمات بألوانها.', '🖋 خط جديد «مصحف المدينة (بلا ألوان)» من الخط نفسه، والوضع الداكن يستعمل لوحة الخط الداكنة فتبقى الألوان صحيحة.']],
             ['v112', '2026-12-02', ['📚 الدروس: مستوى جديد «الكل» يعرض كل أحكام التجويد في قائمة واحدة.', '✍️ الأمثلة خمسة خمسة من كل القرآن، من الأسهل إلى الأصعب، وزر «➕ 5 أمثلة أخرى». وتختار النطاق: كل القرآن، أو جزء عمّ، أو السورة الحالية.', '🤖 «اسأل الذكاء الاصطناعي عن هذا الدرس» في كل درس: أسئلة جاهزة (شرح مفصّل، 10 أمثلة، الفرق بينه وبين ما يشبهه، الأخطاء الشائعة، اختبرني، اشرحه لطفل) أو سؤالك أنت.', '📚 «تعلّم أكثر» في شرح كل درس: دروس مرئية قصيرة وشروح على الإنترنت.', '🖋 خط المصحف من الإعدادات: مصحف المدينة الملوّن، أو أميري قرآن، أو أميري، أو شهرزاد، أو نوتو نسخ.']],
             ['v111', '2026-12-01', ['👆 بطاقة الكلمة تظهر الآن في وسط الشاشة فوق الصفحة، وتُغلق بالضغط في أي مكان خارجها. وكذلك كل القوائم والنوافذ.', '🧩 مقاطع الكلمة داخل البطاقة: اضغط أي مقطع لتسمعه وحده ببطء، أو ▶▶ لتسمعها متتابعة.', '🎙 «سجّل صوتك وقارنه بالشيخ» في بطاقة كل كلمة: تسجّل نطقك، ثم تسمع الشيخ ثم صوتك لترى موضع الخطأ. وتسجيلات الكلمات تظهر في «مرآة التلاوة».', '🔁 في البطاقة أيضاً: اختيار القارئ، وتكرار الكلمة من 1 إلى 15 مرة.']],
             ['v110', '2026-12-01', ['🎧 مشغّل التلاوة الجديد (من ☰ أو من قائمة أي آية): تختار القارئ، ومن سورة وآية إلى سورة وآية، وتكرار كل آية من 1 إلى 15 مرة، وتكرار المقطع كله من 1 إلى 11 مرة أو بلا حد، ومؤقّت إيقاف. وأزرار سريعة: الصفحة، والسورة كاملة، وإلى آخر السورة.', 'يقلّب المشغّل الصفحات وحده، ويعرض في شريط «يُتلى الآن» رقم الآية في المقطع ورقم التكرار، وزر 🎛 يعيدك إلى إعداداته.', '⬇️ تنزيل المقطع المختار بصوت القارئ للاستماع دون إنترنت.', '📑 تبويب «انتقال» في الفهرس: اكتب رقم الصفحة، أو اختر السورة والآية من القائمتين، ثم «اذهب» أو «🎧 شغّل من هنا».']],
@@ -7718,6 +7772,215 @@
                 return r;
             };
             const m = $('aiModal'); if (m) m.addEventListener('click', e => { if (e.target === m) closeAiModal(); });
+        })();
+        // v113: ألوان مصحف التجويد (لوحات الخط)، وتبويبا «كيف أطبّقه» و«الرسم في المصحف» لأحكام المدود
+        // لوحات خط المجمع الملوّن: 0 تجويد فاتح · 1 تجويد داكن · 3 أسود (مصحف المدينة) · 4 أبيض (المدينة داكن)
+        const SU_PAL_OK = !!(window.CSS && CSS.supports && CSS.supports('font-palette', 'normal'));
+        const SU_PAL_MADE = new Set();
+        function suPal(page, idx) {
+            const fam = ensureFontLoaded(page), name = `--sp${idx}-${page}`;
+            if (!SU_PAL_MADE.has(name)) {
+                SU_PAL_MADE.add(name);
+                const st = document.createElement('style');
+                st.textContent = `@font-palette-values ${name} { font-family: '${fam}'; base-palette: ${idx}; }`;
+                $('dynamicFontsContainer').appendChild(st);
+            }
+            return name;
+        }
+        function suDark() { return document.documentElement.classList.contains('dark'); }
+        // ألوان الأحكام كما في الخط (نظام دار المعرفة)
+        const SU_TJ_COLORS = [
+            ['#B50000', 'أحمر غامق', 'مد لازم: 6 حركات', ['madd_lazim_kalimi', 'madd_lazim_harfi']],
+            ['#F40000', 'أحمر', 'مد واجب أو منفصل: 4 أو 5 حركات', ['madd_muttasil', 'madd_munfasil', 'madd_sila_kubra']],
+            ['#FF7B00', 'برتقالي', 'مد جائز عند الوقف: 2 أو 4 أو 6', ['madd_aarid', 'madd_leen']],
+            ['#CE9E00', 'أصفر ذهبي', 'مد حركتين: طبيعي حرفي، صلة صغرى، بدل، عوض', ['madd_tabii_harfi', 'madd_sila_sughra', 'madd_badal', 'madd_iwad']],
+            ['#09B000', 'أخضر', 'غنة وإخفاء', ['ghunna', 'ikhfa', 'ikhfa_shafawi', 'idgham_ghunna', 'iqlab']],
+            ['#A5A5A5', 'رمادي', 'ما لا يُلفظ والإدغام', ['hamzat_wasl', 'lam_shamsiya', 'idgham_no_ghunna', 'idgham_mithlayn', 'idgham_mutajanisayn', 'idgham_mutaqaribayn']],
+            ['#3F48E6', 'أزرق', 'تفخيم', ['tafkheem', 'ra_tafkheem']],
+            ['#2FADFF', 'أزرق فاتح', 'قلقلة', ['qalqala_sughra', 'qalqala_wusta', 'qalqala_kubra']],
+            ['#222222', 'أسود (بلا لون)', 'المد الطبيعي والإظهار: يُقرآن كما يُكتبان', ['madd_tabii', 'izhar', 'izhar_shafawi']]
+        ];
+        const SU_TJ_DARK = { '#B50000': '#FF5E5E', '#F40000': '#FF7A7A', '#FF7B00': '#FF9E45', '#CE9E00': '#F2C94C', '#09B000': '#4ADE80', '#A5A5A5': '#9CA3AF', '#3F48E6': '#8AA4FF', '#2FADFF': '#5CCBFF', '#222222': '#E5E7EB' };
+        function suRuleColor(code) { const r = SU_TJ_COLORS.find(x => x[3].includes(code)); if (!r || r[0] === '#222222') return null; return suDark() ? SU_TJ_DARK[r[0]] : r[0]; }
+        function suLegendHtml(only) {
+            const rows = SU_TJ_COLORS.filter(r => !only || r[3].includes(only));
+            return `<div class="su-legend">${rows.map(([c, n, d]) => `<div class="row"><i style="background:${suDark() ? SU_TJ_DARK[c] : c}"></i><b>${n}</b><span>${d}</span></div>`).join('')}</div>`;
+        }
+        function suLegendSheet() {
+            suOpenSheet(`<h2>🎨 مفتاح ألوان مصحف التجويد</h2><div class="su-note" style="text-align:right;margin-bottom:8px">ألوان الخط في رتّلها تتبع نظام مصحف التجويد (دار المعرفة): اللون يدل على الحكم ومقداره.</div>${suLegendHtml()}`);
+        }
+
+        // ---- تحليل الكلمة إلى حروف بحركاتها ----
+        const SU_MARK = /[ً-ٰٟۖ-ۭ]/;
+        function suClusters(t) { const out = []; for (const ch of String(t || '')) { if (SU_MARK.test(ch) && out.length) out[out.length - 1] += ch; else out.push(ch); } return out; }
+        const HAMZA_RE = /[ءأإؤئآ]/;
+        function suBase(c) { return c ? c[0] : ''; }
+        function suHas(c, m) { return !!c && c.includes(m); }
+        function suIsMaddAt(cl, i) {
+            const c = cl[i], p = cl[i - 1]; if (!c || !p) return false;
+            const bare = !/[ً-ْ]/.test(c.slice(1));
+            const b = suBase(c);
+            if ((b === 'ا' || b === 'ى') && bare && suHas(p, 'َ')) return true;
+            if (b === 'و' && bare && suHas(p, 'ُ') && !(suBase(p) === 'أ' && suBase(cl[i + 1]) === 'ل' && i === 1)) return true; // واو «أولئك» و«أولو» تُكتب ولا تُقرأ
+            if (b === 'ي' && bare && suHas(p, 'ِ')) return true;
+            if (b === 'آ') return true;
+            return false;
+        }
+        function suIsLeenAt(cl, i) { const c = cl[i], p = cl[i - 1]; return !!c && !!p && /[وي]/.test(suBase(c)) && suHas(c, 'ْ') && suHas(p, 'َ'); }
+        // يعيد {m: موضع حرف المد, c: موضع السبب, cn: نص السبب} لكلمة ونوع مد
+        function suMaddParse(w, code) {
+            const cl = suClusters(w.plainText), n = cl.length, madds = [];
+            for (let i = 1; i < n; i++) if (suIsMaddAt(cl, i)) madds.push(i);
+            if (suBase(cl[0]) === 'آ') madds.unshift(0);
+            const last = n - 1, nextHamza = HAMZA_RE.test(String(w.nextPlain || '').replace(/^[^ء-ي]+/, '')[0] || '');
+            const pick = (f) => madds.find(f);
+            let m = null, c = null, cn = '';
+            if (code === 'madd_muttasil') { m = pick(i => cl.slice(i + 1).some(x => HAMZA_RE.test(suBase(x))) || suBase(cl[i]) === 'آ' && i > 0); if (m != null) { c = cl.findIndex((x, k) => k > m && HAMZA_RE.test(suBase(x))); cn = 'همزة بعد حرف المد في الكلمة نفسها'; } }
+            else if (code === 'madd_munfasil' || code === 'madd_sila_kubra') { m = madds.includes(last) ? last : (madds.includes(last - 1) ? last - 1 : null); cn = 'همزة في أول الكلمة التالية'; c = 'next'; }
+            else if (code === 'madd_lazim_kalimi') { m = pick(i => suHas(cl[i + 1], 'ّ') || suHas(cl[i + 1], 'ْ')); if (m != null) { c = m + 1; cn = suHas(cl[m + 1], 'ّ') ? 'حرف مشدد بعد حرف المد (سكون أصلي)' : 'سكون أصلي بعد حرف المد'; } }
+            else if (code === 'madd_aarid') { m = pick(i => i === last - 1) ?? pick(i => i === last - 2); c = last; cn = 'الحرف الأخير يُسكَّن عند الوقف'; }
+            else if (code === 'madd_leen') { for (let i = 1; i < n; i++) if (suIsLeenAt(cl, i)) m = i; c = last; cn = 'الحرف الأخير يُسكَّن عند الوقف'; }
+            else if (code === 'madd_badal') { m = pick(i => HAMZA_RE.test(suBase(cl[i - 1])) || suBase(cl[i]) === 'آ'); if (m != null) { c = suBase(cl[m]) === 'آ' ? m : m - 1; cn = 'همزة قبل حرف المد'; } }
+            else if (code === 'madd_iwad') { if (suHas(cl[last], 'ً') || (suBase(cl[last]) === 'ا' && suHas(cl[last - 1], 'ً'))) { m = suHas(cl[last], 'ً') ? last : last - 1; cn = 'تنوين فتح يُبدل ألفاً عند الوقف'; } }
+            else if (code === 'madd_sila_sughra') { if (suBase(cl[last]) === 'ه') { m = last; cn = 'هاء الضمير بين متحركين'; } }
+            else { m = madds[0] ?? null; }
+            if (m == null && code !== 'madd_iwad' && code !== 'madd_sila_sughra') m = madds[0] ?? null;
+            return { cl, m, c, cn };
+        }
+        function suMaddWordHtml(w, code, opt = {}) {
+            const { cl, m, c } = suMaddParse(w, code), col = suRuleColor(code) || '#CE9E00';
+            const span = cl.map((x, i) => `<span${opt.pick ? ` data-i="${i}" onclick="suApTry(${i})"` : ''} class="${i === m && !opt.pick ? 'mz' : ''}${i === c && !opt.pick ? ' cz' : ''}" style="${i === m && !opt.pick ? `color:${col}` : ''}">${escapeHtml(x)}</span>`).join('');
+            const nx = isCrossWord(w, code) || c === 'next' ? ` <span class="nx">${escapeHtml(w.nextPlain || '')}</span>` : '';
+            return `<span class="su-apw">${span}${nx}</span>`;
+        }
+        function suMaddLetterName(x) { const b = suBase(x); return { 'ا': 'الألف', 'ى': 'الألف', 'و': 'الواو', 'ي': 'الياء', 'آ': 'الألف بعد الهمزة', 'ه': 'الهاء' }[b] || `«${b}»`; }
+        function suMaddBefore(cl, m) { const p = cl[m - 1] || ''; return suHas(p, 'َ') ? 'فتحة' : suHas(p, 'ُ') ? 'ضمة' : suHas(p, 'ِ') ? 'كسرة' : ''; }
+
+        // المادة: كيف تعرف الحكم بعينك، والحالات، وعلامات مصحف المدينة
+        const SU_APPLY = {
+            madd_tabii: { see: 'ابحث عن ألف أو واو أو ياء ليس عليها حركة ولا سكون، وقبلها حركة تناسبها: فتحة قبل الألف، وضمة قبل الواو، وكسرة قبل الياء. وليس بعدها همز ولا سكون.', cases: [['حرف مد بعده حرف متحرك', 'قَالَ', 'مد طبيعي: حركتان'], ['حرف مد بعده همزة', 'جَاءَ', 'يتحول إلى مد متصل'], ['حرف مد بعده ساكن في الكلمة', 'الضَّالِّينَ', 'يتحول إلى مد لازم'], ['حرف مد قبل آخر الكلمة ووقفت', 'نَسْتَعِينُ', 'يتحول إلى عارض للسكون']], mad: ['حرف المد عارٍ من أي علامة: لا حركة ولا سكون فوقه.', 'الألف الصغيرة فوق الحرف (ذَٰلِكَ، ٱلرَّحۡمَٰنِ) ألف محذوفة رسماً تُقرأ حركتين.', 'الواو والياء الصغيرتان بعد الحرف تُقرآن حرفَ مد بحركتين.'] },
+            madd_muttasil: { see: 'ابحث عن حرف مد بعده همزة في الكلمة نفسها، في وسطها أو آخرها.', cases: [['الهمزة في آخر الكلمة ووصلت', 'السَّمَاءِ', '4 أو 5 حركات'], ['الهمزة في آخر الكلمة ووقفت', 'السَّمَاءْ', '4 أو 5 أو 6 (متصل عارض)'], ['الهمزة في وسط الكلمة', 'جَاءَتْ', '4 أو 5 وصلاً ووقفاً']], mad: ['علامة المد «ـٓـ» فوق حرف المد، وبعده همزة.', 'هذه العلامة نفسها في المنفصل واللازم، فالذي يفرّق بينها هو ما بعد حرف المد: همزة في الكلمة نفسها هنا.'] },
+            madd_munfasil: { see: 'ابحث عن حرف مد في آخر الكلمة، وأول الكلمة التالية همزة.', cases: [['وصلت الكلمتين', 'بِمَا أُنزِلَ', '4 أو 5 حركات كالمتصل'], ['وقفت على الأولى', 'بِمَا', 'حركتان: مد طبيعي'], ['حرف المد محذوف رسماً (حكمي)', 'يَا أَيُّهَا', '4 أو 5، ولا يُوقف على «يا»']], mad: ['علامة المد «ـٓـ» فوق حرف المد في آخر الكلمة، وأول الكلمة التالية همزة.', 'في المنفصل الحكمي (يَٰٓأَيُّهَا، هَٰٓؤُلَآءِ) تُرسم الألف صغيرة وعليها علامة المد.'] },
+            madd_lazim_kalimi: { see: 'ابحث عن حرف مد بعده حرف مشدد أو ساكن سكوناً أصلياً في الكلمة نفسها.', cases: [['بعده حرف مشدد (مثقل)', 'الضَّالِّينَ', '6 حركات'], ['بعده ساكن غير مشدد (مخفف)', 'آلْآنَ', '6 حركات'], ['في الوصل والوقف', 'الْحَاقَّةُ', '6 حركات دائماً']], mad: ['علامة المد «ـٓـ» فوق حرف المد، وبعده حرف عليه شدّة.', 'الشدة بعد حرف المد هي السبب: حرفان أولهما ساكن.'] },
+            madd_lazim_harfi: { see: 'في فواتح السور: كل حرف يُنطق اسمه ثلاثة أحرف أوسطها حرف مد، وهي حروف «نقص عسلكم».', cases: [['حرف من «نقص عسلكم»', 'الم', 'اللام والميم: 6 حركات'], ['«عين» في مريم والشورى', 'كهيعص', '4 أو 6'], ['حرف من «حي طهر»', 'طه', 'حركتان: مد طبيعي حرفي']], mad: ['علامة المد «ـٓـ» فوق الحرف في فواتح السور: الٓمٓ، قٓ، نٓ.', 'الحرف الذي لا علامة عليه (مثل الألف في الٓمٓ) لا يُمد.'] },
+            madd_aarid: { see: 'ابحث عن حرف مد قبل الحرف الأخير، ثم قف على الكلمة: يُسكَّن الحرف الأخير فيصير السكون بعد حرف المد.', cases: [['وقفت بالسكون', 'الْعَالَمِينَ', '2 أو 4 أو 6'], ['وصلت', 'الْعَالَمِينَ الرَّحْمَنِ', 'حركتان: مد طبيعي'], ['وقفت بالرَّوم', 'نَسْتَعِينُ', 'حركتان فقط']], mad: ['لا علامة خاصة له في المصحف: تعرفه حين تقف على آخر الكلمة وقبل آخرها حرف مد.', 'علامات الوقف (مـ، قلى، ج، صلى) تدلك على مواضع الوقف المناسبة.'] },
+            madd_leen: { see: 'ابحث عن واو أو ياء ساكنة قبلها فتحة، ثم قف على الحرف الذي بعدها.', cases: [['وقفت بالسكون', 'خَوْفٍ', '2 أو 4 أو 6'], ['وصلت', 'خَوْفٍ وَ', 'بلا مد: لين فقط'], ['ليس في آخر الكلمة', 'بَيْنَهُمْ', 'بلا مد']], mad: ['الواو أو الياء عليها سكون «ـۡـ» (رأس خاء صغيرة)، وقبلها فتحة.', 'عند الوقف على آخر الكلمة فقط يصير مد لين.'] },
+            madd_badal: { see: 'ابحث عن همزة قبل حرف المد، وليس بعد حرف المد همز ولا سكون.', cases: [['همزة ثم ألف', 'آمَنُوا', 'حركتان'], ['همزة ثم واو', 'أُوتُوا', 'حركتان'], ['همزة ثم ياء', 'إِيمَانًا', 'حركتان']], mad: ['تُرسم الهمزة ثم حرف المد (ءَامَنُوا)، أو ألف عليها مدة صغيرة (ءَا).', 'لا علامة مد زائد فوقه، لأنه حركتان فقط.'] },
+            madd_iwad: { see: 'ابحث عن تنوين فتح في آخر الكلمة، ثم قف عليها.', cases: [['تنوين فتح بعده ألف', 'عَلِيمًا', 'تقف بألف: حركتان'], ['تنوين فتح على همزة', 'مَاءً', 'تقف بألف: حركتان'], ['تاء مربوطة منونة', 'رَحْمَةً', 'تقف بهاء ساكنة، لا مد']], mad: ['تنوين الفتح فوق الحرف قبل الألف الأخيرة.', 'التنوين المتتابع أو المركّب يدل على حكم النون في الوصل، أما في الوقف فيُبدل ألفاً.'] },
+            madd_sila_sughra: { see: 'ابحث عن هاء الضمير المضمومة أو المكسورة بين حرفين متحركين، وليس بعدها همزة.', cases: [['بين متحركين', 'إِنَّهُ كَانَ', 'توصل بواو: حركتان'], ['بعدها ساكن', 'لَهُ الْمُلْكُ', 'لا صلة'], ['وقفت عليها', 'إِنَّهُ', 'تُسكَّن الهاء ولا صلة']], mad: ['واو صغيرة «ۥ» أو ياء صغيرة «ۦ» بعد الهاء.', 'إذا كان بعدها همزة وُضعت علامة المد على الواو أو الياء الصغيرة، فتصير صلة كبرى.'] },
+            madd_sila_kubra: { see: 'ابحث عن هاء الضمير بين متحركين، وأول الكلمة التالية همزة.', cases: [['وصلت', 'مَالَهُ أَخْلَدَهُ', '4 أو 5 حركات'], ['وقفت على الهاء', 'مَالَهُ', 'تُسكَّن ولا صلة']], mad: ['واو أو ياء صغيرة بعد الهاء، وفوقها علامة المد «ـٓـ».'] }
+        };
+        function suApplyCount(code) { const m = (SU_MADD || []).find(x => x[0] === code); return m ? m[2] : [2]; }
+        function suApWords(code, n) { const seen = new Set(); return (lessonPool.words || []).filter(w => { if (seen.has(w.plainText)) return false; seen.add(w.plainText); const p = suMaddParse(w, code); return p.m != null; }).slice(0, n); }
+        let suAp = null;
+        function lessonApplyHtml(code) {
+            const A = SU_APPLY[code]; if (!A) return '<div class="text-stone-500">هذا التبويب متاح الآن لأحكام المدود، ويُضاف لبقية الأحكام قريباً.</div>';
+            const ws = suApWords(code, 3), cnt = suApplyCount(code), col = suRuleColor(code) || '#CE9E00';
+            const rows = ws.map(w => {
+                const p = suMaddParse(w, code), mx = p.cl[p.m] || '', before = suMaddBefore(p.cl, p.m);
+                const why = code.startsWith('madd_sila') || code === 'madd_iwad' ? p.cn : `${suMaddLetterName(mx)}${before ? ` وقبلها ${before}` : ''}${p.cn ? ` + ${p.cn}` : ''}`;
+                return `<div class="su-ap-card"><div class="w">${suMaddWordHtml(w, code)}</div><div class="why"><i style="background:${col}"></i>${escapeHtml(why)} ← ${escapeHtml(RULE_CANON[code] ? RULE_CANON[code].name : '')}: ${cnt.length === 1 && cnt[0] === 2 ? 'حركتان' : cnt.join(' أو ') + ' حركات'}</div>
+                    <div class="act"><button onclick="playWordAction('${w.surah}:${w.ayah}', ${w.position}, 1)">🔊 استمع</button><span>${escapeHtml(verseLabel(`${w.surah}:${w.ayah}`))}</span></div></div>`;
+            }).join('');
+            const bars = cnt.map(k => `<div class="su-hk"><b>${k}</b>${Array.from({ length: 6 }, (_, i) => `<i class="${i < k ? 'on' : ''}" style="${i < k ? `background:${col}` : ''}"></i>`).join('')}</div>`).join('');
+            return `<div class="su-ap">
+                <div class="rounded-xl p-3 bg-amber-50"><div class="font-bold text-stone-500 text-sm mb-1">👁 كيف تعرفه بعينك</div><div class="leading-8">${escapeHtml(A.see)}</div></div>
+                <div class="font-bold text-stone-500 text-sm">✍️ كلمات محلولة: حرف المد ملوّن، وسببه مسطّر</div>
+                ${rows || '<div class="text-stone-400 text-sm">أبحث عن أمثلة… افتح «الأمثلة» ثم ارجع.</div>'}
+                <div class="font-bold text-stone-500 text-sm">🔀 الحالات المختلفة</div>
+                <div class="overflow-x-auto"><table class="su-ap-t"><thead><tr><th>الحالة</th><th>مثال</th><th>الحكم</th></tr></thead><tbody>${A.cases.map(([a, b, c]) => `<tr><td>${escapeHtml(a)}</td><td class="q">${escapeHtml(b)}</td><td>${escapeHtml(c)}</td></tr>`).join('')}</tbody></table></div>
+                <div class="font-bold text-stone-500 text-sm">⏱ مقدار المد بالحركات</div>
+                <div class="su-hks">${bars}</div>
+                ${typeof suMaddSheet === 'function' ? `<button onclick="suMaddSheet('${code}')" class="self-start bg-stone-100 hover:bg-stone-200 text-stone-800 text-sm font-bold rounded-lg px-3 py-2">⏱ تدرّب على المقدار في «ميزان المدّ»</button>` : ''}
+                <div class="font-bold text-stone-500 text-sm">🎯 جرّب بنفسك</div>
+                <div id="suApTry"></div>
+            </div>`;
+        }
+        function suApNew(code) {
+            const box = $('suApTry'); if (!box) return;
+            const pool = suApWords(code, 30), used = new Set(suApWords(code, 3).map(w => w.location));
+            const cand = pool.filter(w => !used.has(w.location));
+            const w = (cand.length ? cand : pool)[Math.floor(Math.random() * Math.max(1, (cand.length ? cand : pool).length))];
+            if (!w) { box.innerHTML = '<div class="text-stone-400 text-sm">لا توجد كلمة للتمرين بعد.</div>'; return; }
+            const p = suMaddParse(w, code);
+            suAp = { code, w, m: p.m, step: 1 };
+            box.innerHTML = `<div class="su-ap-card try"><div class="q">١) اضغط الحرف الذي فيه المد:</div><div class="w pick">${suMaddWordHtml(w, code, { pick: true })}</div><div id="suApMsg" class="msg"></div></div>`;
+        }
+        function suApTry(i) {
+            if (!suAp || suAp.step !== 1) return;
+            const ok = i === suAp.m, sp = document.querySelector(`#suApTry .pick span[data-i="${i}"]`);
+            if (!ok) { if (sp) { sp.classList.add('bad'); setTimeout(() => sp.classList.remove('bad'), 700); } $('suApMsg').textContent = 'ليس هذا. ابحث عن حرف المد وقبله حركة تناسبه.'; return; }
+            suAp.step = 2;
+            const t = document.querySelector(`#suApTry .pick span[data-i="${suAp.m}"]`); if (t) { t.style.color = suRuleColor(suAp.code) || '#CE9E00'; t.classList.add('mz'); }
+            const opts = [2, 4, 5, 6];
+            $('suApMsg').innerHTML = `<div style="margin:6px 0">أحسنت ✓ ٢) كم حركة يُمد؟</div><div class="opts">${opts.map(n => `<button onclick="suApCount(${n})">${n}</button>`).join('')}</div>`;
+        }
+        function suApCount(n) {
+            if (!suAp) return;
+            const ok = suApplyCount(suAp.code).includes(n), w = suAp.w;
+            $('suApMsg').innerHTML = (ok ? `<b style="color:#15803d">✓ صحيح: ${suApplyCount(suAp.code).join(' أو ')}</b>` : `<b style="color:#b91c1c">✗ المقدار هنا ${suApplyCount(suAp.code).join(' أو ')}</b>`)
+                + `<div class="opts" style="margin-top:8px"><button onclick="playWordAction('${w.surah}:${w.ayah}', ${w.position}, 1)">🔊 استمع</button><button onclick="suApNew('${suAp.code}')">كلمة أخرى ←</button></div>`;
+            suAp.step = 3;
+        }
+
+        // تبويب «الرسم في المصحف»
+        function suGlyph(w, idx, cls) {
+            const fam = ensureFontLoaded(w.pageNumber);
+            const pal = SU_PAL_OK ? `font-palette:${suPal(w.pageNumber, idx)};` : '';
+            return `<span class="${cls || ''}" style="font-family:'${fam}','Amiri',serif;${pal}">${escapeHtml(w.text || '')}</span>`;
+        }
+        function lessonScriptHtml(code) {
+            const A = SU_APPLY[code]; if (!A) return '<div class="text-stone-500">هذا التبويب متاح الآن لأحكام المدود، ويُضاف لبقية الأحكام قريباً.</div>';
+            const ws = suApWords(code, 3), dk = suDark();
+            const madP = dk ? 4 : 3, tjP = dk ? 1 : 0;
+            const cards = ws.map(w => `<div class="su-sc-card">
+                    <div class="col"><div class="lb">مصحف المدينة</div><div class="g">${SU_PAL_OK ? suGlyph(w, madP) : `<span style="font-family:'Amiri Quran','Amiri',serif">${escapeHtml(w.plainText || '')}</span>`}</div></div>
+                    <div class="col"><div class="lb">مصحف التجويد</div><div class="g">${suGlyph(w, tjP)}</div></div>
+                    <div class="col wide"><div class="lb">الحرف وسببه</div><div class="g2">${suMaddWordHtml(w, code)}</div></div>
+                    <div class="ref">${escapeHtml(verseLabel(`${w.surah}:${w.ayah}`))} · <button onclick="playWordAction('${w.surah}:${w.ayah}', ${w.position}, 1)">🔊</button></div>
+                </div>`).join('');
+            return `<div class="su-sc">
+                <div class="text-sm text-stone-500 leading-7">الكلمة نفسها كما تُرسم في مصحف المدينة النبوية (بلا ألوان)، وفي مصحف التجويد الملوّن، ثم مفككة حرفاً حرفاً.</div>
+                ${cards || '<div class="text-stone-400 text-sm">أبحث عن أمثلة… افتح «الأمثلة» ثم ارجع.</div>'}
+                <div class="rounded-xl p-3 bg-stone-50"><div class="font-bold text-stone-500 text-sm mb-1">📖 كيف تعرفه في مصحف المدينة</div><ul class="su-ul">${A.mad.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></div>
+                <div class="rounded-xl p-3 bg-stone-50"><div class="font-bold text-stone-500 text-sm mb-1">🎨 كيف تعرفه في مصحف التجويد</div>${suLegendHtml(code)}<button onclick="suLegendSheet()" class="mt-2 bg-white border border-stone-200 text-stone-700 text-xs font-bold rounded-lg px-3 py-2">كل الألوان</button></div>
+            </div>`;
+        }
+
+        (function suInstall113() {
+            // الوضع الداكن: لوحة الخط الداكنة بدل عكس الألوان، والأسود لمصحف المدينة
+            function applyPal() {
+                if (!SU_PAL_OK) return;
+                const dk = suDark(), mad = suFontPref && suFontPref() === 'madina';
+                document.body.classList.toggle('su-pal', dk || mad);
+                if (!dk && !mad) { document.querySelectorAll('#wordsGridContainer [data-pal]').forEach(e => { e.style.fontPalette = ''; delete e.dataset.pal; }); return; }
+                const idx = mad ? (dk ? 4 : 3) : 1;
+                document.querySelectorAll('#wordsGridContainer .quran-text-span, #wordsGridContainer .ayah-end-glyph').forEach(e => {
+                    if (e.dataset.tf) return;
+                    const m = /p(\d+)-v4-tajweed/.exec(e.style.fontFamily || ''); if (!m) return;
+                    e.style.fontPalette = suPal(+m[1], idx); e.dataset.pal = idx;
+                });
+            }
+            window.suApplyPal = applyPal;
+            const _far = filterAndRenderWords;
+            filterAndRenderWords = function () { const r = _far.apply(this, arguments); if (r && typeof r.then === 'function') r.then(applyPal); else applyPal(); return r; };
+            new MutationObserver(() => setTimeout(applyPal, 0)).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+            // خط «مصحف المدينة» بالأسود من الخط نفسه
+            if (SU_PAL_OK && typeof SU_FONTS !== 'undefined' && !SU_FONTS.some(x => x[0] === 'madina')) SU_FONTS.splice(1, 0, ['madina', 'مصحف المدينة (بلا ألوان)', '']);
+            const _fs = suFontSet;
+            suFontSet = function (v) { if (v === 'madina') { try { localStorage.setItem('quranSuFont', v); } catch (e) {} document.body.classList.remove('su-textfont'); try { filterAndRenderWords(); } catch (e) {} return; } const r = _fs.apply(this, arguments); applyPal(); return r; };
+            const _fa = suFontApply;
+            suFontApply = function () { if (suFontPref() === 'madina') { document.body.classList.remove('su-textfont'); return applyPal(); } return _fa.apply(this, arguments); };
+            // ألوان أسماء الأحكام تحت الكلمات من ألوان الخط
+            const colorRuleNames = () => document.querySelectorAll('#wordsGridContainer .rule-name[data-code]').forEach(s => { const c = suRuleColor(s.dataset.code); if (c) s.style.setProperty('color', c, 'important'); });
+            const _far2 = filterAndRenderWords;
+            filterAndRenderWords = function () { const r = _far2.apply(this, arguments); if (r && typeof r.then === 'function') r.then(colorRuleNames); else colorRuleNames(); return r; };
+            // مفتاح الألوان في «المزيد»
+            const _om = suOpenMore;
+            suOpenMore = function () { const r = _om.apply(this, arguments); const t = [...document.querySelectorAll('#suSheetPanel .su-tile')].find(x => x.textContent.includes('الألوان')); if (t) t.insertAdjacentHTML('afterend', suTile('🖍', 'مفتاح الألوان', 'suLegendSheet()')); return r; };
+            // جرّب بنفسك يبدأ عند فتح التبويب
+            const _olr = openLearnRule;
+            openLearnRule = function (code) { const r = _olr.apply(this, arguments); if (lessonStage === 'apply' && $('suApTry') && !$('suApTry').innerHTML) suApNew(learnOpenCode); return r; };
         })();
         window.addEventListener('beforeunload', () => {
             localStorage.setItem('quranLastPage', String(currentPageNumber));
