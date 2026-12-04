@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رتّلها · مصحف التجويد التفاعلي v116</title>
+    <title>رتّلها · مصحف التجويد التفاعلي v118</title>
     <script>try{var t=localStorage.getItem('quranSuTheme');if(t&&t!=='green')document.documentElement.setAttribute('data-su-theme',t)}catch(e){}</script>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#064e3b">
@@ -764,6 +764,121 @@
         html.dark .mk3-box { background:radial-gradient(circle at 50% 40%, #44403c, #1c1917); }
         html.dark .mk3-views button { background:rgba(41,37,36,.9); color:#e7e5e4; border-color:#57534e; }
         html.dark .mk3-load, html.dark .mk3-hint { color:#d6d3d1; }
+        /* v117: كيف يُنطق، وأزرار الدرس في نوافذ الكلمة */
+        .su-art { background:#fff; }
+        .su-art-cap { font-size:14px; font-weight:700; color:#0c4a6e; background:#e0f2fe; border-radius:10px; padding:6px 10px; min-height:34px; }
+        #suArtHk i.on { background:#CE9E00; }
+        .su-rl { display:flex; flex-wrap:wrap; gap:6px; }
+        .su-rl button, .su-rl a { display:inline-flex; align-items:center; min-height:36px; padding:6px 10px; border-radius:10px; font-size:13px; font-weight:700; background:#f5f5f4; color:#292524; border:1px solid #e7e5e4; text-decoration:none; }
+        .su-rl button:first-child { background:#064e3b; color:#fff; border-color:#064e3b; }
+        html.dark .su-art { background:#1c1917; } html.dark .su-art-cap { background:#0c4a6e; color:#e0f2fe; }
+        html.dark .su-rl button, html.dark .su-rl a { background:#292524; color:#e7e5e4; border-color:#44403c; }
+        html.dark .su-rl button:first-child { background:#065f46; }
+        /* v118: مستوى المقاطع */
+        body[data-mode="syl"] [data-modes]:not([data-modes~="syl"]) { display: none !important; }
+        body.simple-ui #suNav { grid-template-columns:repeat(5,1fr); }
+        #suNav button { min-width:0; font-size:12px; }
+        #suNav button .i { width:48px; }
+        #sylSection { color:var(--su-text); }
+        .sq-card { background:var(--su-card); border:1px solid var(--su-line); border-radius:20px; padding:14px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+        .sq-c { text-align:center; align-items:center; }
+        .sq-h1 { font-size:22px; font-weight:800; color:var(--su-pri); }
+        .sq-h2 { font-size:17px; font-weight:800; }
+        .sq-h3 { font-size:15px; font-weight:800; margin-top:6px; }
+        .sq-h3 small { color:var(--su-muted); font-weight:700; }
+        .sq-sub { font-size:13px; color:var(--su-muted); font-weight:600; line-height:1.7; }
+        .sq-cov { display:flex; flex-direction:column; gap:4px; }
+        .sq-bar, .sq-mini { height:10px; border-radius:99px; background:var(--su-card2); overflow:hidden; }
+        .sq-bar i, .sq-mini i { display:block; height:100%; background:var(--su-pri); border-radius:99px; }
+        .sq-covt { font-size:13px; font-weight:700; }
+        .sq-tabs { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; }
+        .sq-tabs button { flex:1 0 auto; min-height:44px; padding:0 12px; border-radius:999px; border:1px solid var(--su-line); background:var(--su-card); font-weight:700; font-size:14px; color:var(--su-text); }
+        .sq-tabs.sm button { min-height:36px; font-size:13px; flex:0 0 auto; }
+        .sq-tabs button.on { background:var(--su-pri); color:var(--su-on-pri); border-color:var(--su-pri); }
+        .sq-paths { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .sq-paths button { text-align:right; border:2px solid var(--su-line); border-radius:16px; padding:10px; display:flex; flex-direction:column; gap:4px; background:var(--su-card); color:var(--su-text); min-width:0; }
+        .sq-paths button.on { border-color:var(--su-pri); background:var(--su-pri-soft); }
+        .sq-paths .i { font-size:24px; } .sq-paths b { font-size:14px; } .sq-paths small { font-size:12px; color:var(--su-muted); line-height:1.6; }
+        @media (max-width:420px) { .sq-paths { grid-template-columns:1fr; } }
+        .sq-next { border:2px solid var(--su-pri); }
+        .sq-chips { display:flex; flex-wrap:wrap; gap:6px; }
+        .sq-chip { min-height:44px; min-width:52px; padding:2px 12px; border-radius:14px; border:1px solid var(--su-line); background:var(--su-card); color:var(--su-text); font-family:'Amiri',serif; font-size:22px; font-weight:700; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+        .sq-chip small { font-family:'Tajawal',sans-serif; font-size:10px; color:var(--su-muted); line-height:1; }
+        .sq-chip.sm { min-height:38px; min-width:44px; font-size:19px; padding:0 8px; }
+        .sq-chip.l { background:#FEF3C7; border-color:#F59E0B; color:#78350F; }
+        .sq-chip.m { background:var(--su-pri-soft); border-color:var(--su-pri); color:var(--su-text); }
+        .sq-chip.on { background:var(--su-pri); color:var(--su-on-pri); font-family:'Tajawal',sans-serif; font-size:14px; }
+        .sq-chip.bad { background:#FEE2E2; border-color:#DC2626; color:#991B1B; }
+        html.dark .sq-chip.l { background:#78350F; color:#FEF3C7; }
+        html.dark .sq-chip.bad { background:#7F1D1D; color:#FEE2E2; }
+        .sq-btn { width:100%; min-height:50px; border-radius:14px; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; gap:8px; padding:0 12px; }
+        .sq-btn.pri { background:var(--su-pri); color:var(--su-on-pri); }
+        .sq-btn.out { background:var(--su-card); color:var(--su-text); border:1px solid var(--su-line); }
+        .sq-btn.rec { background:#DC2626; color:#fff; }
+        .sq-btn.sm { display:inline-flex; width:auto; min-height:38px; font-size:14px; margin-inline-start:8px; }
+        .sq-row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .sq-lvh { display:flex; align-items:center; gap:10px; width:100%; text-align:right; color:var(--su-text); }
+        .sq-lvh .n { width:36px; height:36px; border-radius:50%; background:var(--su-pri-soft); color:var(--su-pri); font-weight:800; display:flex; align-items:center; justify-content:center; flex:none; }
+        .sq-lvh .t { flex:1; display:flex; flex-direction:column; min-width:0; }
+        .sq-lvh small { font-size:12px; color:var(--su-muted); font-weight:700; }
+        .sq-lvh .sq-mini { width:70px; flex:none; height:8px; }
+        .sq-lessons { display:flex; flex-direction:column; gap:8px; }
+        .sq-ls { display:flex; align-items:center; gap:8px; padding:8px; border-radius:14px; background:var(--su-bg); border:1px solid var(--su-line); }
+        .sq-ls .sq-chips { flex:1; gap:4px; }
+        .sq-ls.cur { border:2px solid var(--su-pri); }
+        .sq-ls.done { opacity:.75; }
+        .sq-go { flex:none; min-width:52px; min-height:44px; border-radius:12px; background:var(--su-pri); color:var(--su-on-pri); font-weight:800; }
+        .sq-ls.done .sq-go { background:var(--su-card2); color:var(--su-text); }
+        .sq-letters { display:grid; grid-template-columns:repeat(auto-fill,minmax(40px,1fr)); gap:4px; }
+        .sq-letters button { min-height:44px; border-radius:12px; border:1px solid var(--su-line); background:var(--su-card); font-family:'Amiri',serif; font-size:22px; font-weight:700; color:var(--su-text); }
+        .sq-letters button.on { background:var(--su-pri); color:var(--su-on-pri); border-color:var(--su-pri); }
+        .sq-grp { display:flex; flex-direction:column; gap:6px; }
+        .sq-legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--su-muted); font-weight:700; align-items:center; }
+        .sq-legend i { display:inline-block; width:12px; height:12px; border-radius:4px; border:1px solid var(--su-line); background:var(--su-card); vertical-align:middle; margin-inline-end:4px; }
+        .sq-legend i.l { background:#FEF3C7; border-color:#F59E0B; } .sq-legend i.m { background:var(--su-pri-soft); border-color:var(--su-pri); }
+        #sqModal, #shDlg { display:none; position:fixed; inset:0; z-index:13000; background:rgba(0,0,0,.45); }
+        #sqModal.on, #shDlg.on { display:block; }
+        .sq-mp, .sh-p { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(600px, calc(100vw - 20px)); max-height:calc(100vh - 24px); overflow-y:auto; background:var(--su-bg); color:var(--su-text); border-radius:24px; padding:16px; display:flex; flex-direction:column; gap:10px; box-shadow:0 18px 48px rgba(0,0,0,.3); }
+        .sq-x { position:absolute; top:10px; left:10px; width:40px; height:40px; border-radius:50%; background:var(--su-card2); font-weight:800; color:var(--su-text); z-index:2; }
+        .sq-cardh { display:flex; flex-direction:column; align-items:center; gap:6px; }
+        .sq-big { font-family:'Amiri',serif; font-size:64px; font-weight:700; text-align:center; line-height:1.3; color:var(--su-text); }
+        .sq-big2 { font-size:44px; font-weight:800; color:var(--su-pri); }
+        .sq-meta { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; }
+        .sq-meta span { font-size:12px; font-weight:700; padding:4px 10px; border-radius:99px; background:var(--su-card2); }
+        .sq-meta span.ok { background:var(--su-pri-soft); color:var(--su-pri); }
+        .sq-note { font-size:12.5px; color:var(--su-muted); font-weight:700; line-height:1.7; }
+        .sq-exp { background:var(--su-card); border:1px solid var(--su-line); border-radius:16px; padding:10px 12px; font-size:14px; line-height:1.9; }
+        .sq-exp p + p { margin-top:4px; }
+        .sq-exs { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+        .sq-ex { background:var(--su-card); border:1px solid var(--su-line); border-radius:14px; padding:8px; display:flex; flex-direction:column; gap:4px; align-items:center; min-width:0; }
+        .sq-ex small { font-size:11px; color:var(--su-muted); font-weight:700; }
+        .sq-exw { display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--su-text); width:100%; }
+        .sq-exw .w, .sq-readw .w { font-family:'Amiri',serif; font-size:26px; font-weight:700; }
+        .sq-exw .ph, .sq-readw .ph { font-family:'Amiri',serif; font-size:16px; color:var(--su-muted); direction:rtl; }
+        .sq-exw .ph i, .sq-readw .ph i { font-style:normal; margin:0 3px; opacity:.6; }
+        .sq-hl { color:#B91C1C; background:#FEE2E2; border-radius:6px; padding:0 3px; font-weight:700; }
+        html.dark .sq-hl { color:#FECACA; background:#7F1D1D; }
+        .sq-exb { display:flex; gap:6px; } .sq-exb button { min-width:40px; min-height:36px; border-radius:10px; background:var(--su-card2); }
+        .sq-steps { display:flex; gap:4px; justify-content:center; margin-top:28px; }
+        .sq-steps span { font-size:12px; font-weight:800; padding:4px 10px; border-radius:99px; background:var(--su-card2); color:var(--su-muted); }
+        .sq-steps span.on { background:var(--su-pri); color:var(--su-on-pri); }
+        .sq-listen { min-height:64px; font-size:18px; }
+        .sq-opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .sq-opts button { min-height:84px; border-radius:18px; border:2px solid var(--su-line); background:var(--su-card); font-family:'Amiri',serif; font-size:36px; font-weight:700; color:var(--su-text); }
+        .sq-opts button.good { border-color:#16A34A; background:#DCFCE7; color:#14532D; }
+        .sq-opts button.bad { border-color:#DC2626; background:#FEE2E2; color:#7F1D1D; }
+        .sq-opts button.dim { opacity:.45; }
+        .sq-readw { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; }
+        .sq-readw button { min-height:90px; border-radius:16px; border:1px solid var(--su-line); background:var(--su-card); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; color:var(--su-text); }
+        .sq-readw button .ph { visibility:hidden; }
+        .sq-readw button.shown .ph { visibility:visible; }
+        .sq-links { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:8px; font-size:12px; font-weight:700; color:#57534e; }
+        .sq-links button { padding:2px 10px; border-radius:10px; border:1px solid #fcd34d; background:#fffbeb; font-family:'Amiri',serif; font-size:18px; font-weight:700; color:#1c1917; }
+        /* الكراسات */
+        .bk-juz { display:flex; align-items:center; gap:10px; padding:6px 4px; border-bottom:2px solid #d6d3d1; margin-top:6px; }
+        .bk-juz b { font-size:16px; color:#065f46; } .bk-juz span { font-size:12px; color:#78716c; font-weight:700; }
+        .bk-bad { color:#b91c1c; background:#fee2e2; border-radius:6px; padding:0 4px; }
+        .sh-ta { width:100%; border:1px solid var(--su-line); border-radius:12px; padding:8px; font-size:14px; background:var(--su-card); color:var(--su-text); outline:none; }
     </style>
 </head>
 <body data-mode="mushaf" class="bg-stone-100 p-4 md:p-8 font-sans text-stone-800 transition-colors duration-300 relative">
@@ -1500,7 +1615,7 @@
             schema: 'quranSchemaVersion',
             mastery: 'quranMastery'
         };
-        const APP_VERSION = 116;
+        const APP_VERSION = 118;
 
         const DEFAULT_SETTINGS = {
             reciter: '6', speed: 1, multiDefault: false, multiReciters: ['6', '7'],
@@ -4918,6 +5033,8 @@
         function openPolicy() { openInfoModal('📜 السياسة العامة للواجهات', POLICY_HTML); }
 
         const CHANGELOG = [
+            ['v118', '2026-12-04', ['🔤 مستوى جديد «المقاطع» بجانب النطق والتجويد: فهرس أبجدي لكل مقاطع المصحف (2,566 مقطعاً) مرتّب بالحرف ثم الحركة ثم ما بعده، وبطاقة لكل مقطع فيها شرحه ومخرج حرفه وصوته بصوت القارئ مقتطعاً من كلمات حقيقية.', '🧭 طريقان للتعلّم يختار بينهما المتعلم: «من الأسهل إلى الأصعب» و«الأكثر انتشاراً في القرآن»، بدروس من ثمانية مقاطع (تعرّف، ثم اسمع واختر، ثم اقرأ كلمات من المصحف مبنية من مقاطعك)، ومقاطع الوصل في المستوى الأخير، ومراجعة متباعدة، وعدّاد يبيّن كم يغطي ما تعلمته من القرآن.', '📚 الكراسات: الكلمات مجمّعة حسب الجزء والأحدث في أول الصفحة (أو الأحدث أولاً دون تجميع).', '🧑‍🏫 تصحيحات الشيخ: اختر المقطع الذي فيه الخطأ، وسجّل صوت الشيخ وهو يصحّح أو قراءتك الخاطئة، وتظهر التسجيلات في الكراسة.']],
+            ['v117', '2026-12-02', ['👄 «كيف يُنطق» داخل تبويب «كيف أطبّقه» لكل حكم: رسم متحرك (جانبي أو ثلاثي الأبعاد) يبيّن حركة اللسان والشفتين واللهاة خطوة خطوة: الغنة من الأنف في الإخفاء والإدغام والإقلاب، والقلقلة، والتفخيم، واللام الشمسية، وامتداد الصوت في المدود بالحركات.', '🧭 «كيف أطبّقه» و«الرسم في المصحف» صارا في كل الدروس: حرف اللين، والمقاطع، والشدة، والإظهار المطلق، والترقيق، والوقف والوصل، والتقاء الساكنين، والحرف الزائد رسماً، وصفات الحروف.', '📚 في نافذة أحكام الكلمة: أزرار «الدرس كاملاً» و«كيف أطبّقه» و«الرسم في المصحف» و«اسأل الذكاء الاصطناعي» وشروح يوتيوب والإنترنت.']],
             ['v116', '2026-12-02', ['🧊 عرض ثلاثي الأبعاد للمخارج: رأس مقطوع نصفين فيه الحنك والأسنان والشفتان واللسان واللهاة والحلق والأنف، تديره بإصبعك، ومعه أزرار للمنظر المائل والجانبي والأمامي والعلوي.', '👅 يتحرك اللسان والشفتان واللهاة والفك لكل حرف، وتجري جزيئات الهواء من الحنجرة إلى الفم أو الأنف. وفي الضاد ترتفع حافتا اللسان إلى الأضراس، وتظهر النقطة على الجانبين.']],
             ['v115', '2026-12-02', ['👄 رسم متحرك لمخارج الحروف في صفحة المخارج: مقطع جانبي للرأس والفم فيه الشفتان والأسنان واللثة والحنك واللهاة واللسان والحلق والخيشوم.', '▶ اختر أي حرف فيتحرك اللسان والشفتان واللهاة إلى موضع نطقه، وتظهر نقطة المخرج ومسار الهواء: من الفم، أو من الأنف في الغنة، مع الانحباس ثم الانطلاق في الحروف الشديدة، والإطباق في «صضطظ».', '🔤 الواو والياء: زر للتبديل بين المدية (الجوف) وغير المدية.']],
             ['v114', '2026-12-02', ['🧭 «كيف أطبّقه» و«الرسم في المصحف» صارا في دروس النون الساكنة والتنوين، والميم الساكنة، والغنة، والقلقلة، واللام الشمسية والقمرية، وهمزة الوصل، ولام لفظ الجلالة، والتفخيم، والراء، وإدغام المتماثلين والمتجانسين والمتقاربين.', '✍️ في كل درس: موضع الحكم ملوّن وسببه مسطّر، وجدول الحالات، وعلامته في مصحف المدينة، ولونه في مصحف التجويد، وتمرين «جرّب بنفسك»: اضغط موضع الحكم ثم اختر اسمه.', '🔧 عادت روابط «تعلّم أكثر» (يوتيوب وشروح الإنترنت) في صفحة الشرح بعد أن اختفت في v113، وزر «اسأل الذكاء الاصطناعي» في كل تبويبات الدرس.', '🔎 التبويبان يبحثان في القرآن عن أمثلة إذا لم تكفِ أمثلة الصفحة الحالية.']],
@@ -7938,7 +8055,7 @@
             return `<div class="su-ap">
                 <div class="rounded-xl p-3 bg-amber-50"><div class="font-bold text-stone-500 text-sm mb-1">👁 كيف تعرفه بعينك</div><div class="leading-8">${escapeHtml(A.see)}</div></div>
                 <div class="font-bold text-stone-500 text-sm">✍️ كلمات محلولة: ${isM ? 'حرف المد' : 'موضع الحكم'} ملوّن، وسببه مسطّر</div>
-                ${rows || '<div class="text-stone-400 text-sm">أبحث عن أمثلة… افتح «الأمثلة» ثم ارجع.</div>'}
+                ${rows || '<div class="text-stone-400 text-sm">⏳ أبحث عن أمثلة في القرآن… وإن لم تظهر فهذا الحكم قليل في بيانات النطق حتى الآن.</div>'}
                 <div class="font-bold text-stone-500 text-sm">🔀 الحالات المختلفة</div>
                 <div class="overflow-x-auto"><table class="su-ap-t"><thead><tr><th>الحالة</th><th>مثال</th><th>الحكم</th></tr></thead><tbody>${A.cases.map(([a, b, c]) => `<tr><td>${escapeHtml(a)}</td><td class="q">${escapeHtml(b)}</td><td>${escapeHtml(c)}</td></tr>`).join('')}</tbody></table></div>
                 ${isM ? `<div class="font-bold text-stone-500 text-sm">⏱ مقدار المد بالحركات</div>
@@ -7999,7 +8116,7 @@
                 </div>`).join('');
             return `<div class="su-sc">
                 <div class="text-sm text-stone-500 leading-7">الكلمة نفسها كما تُرسم في مصحف المدينة النبوية (بلا ألوان)، وفي مصحف التجويد الملوّن، ثم مفككة حرفاً حرفاً.</div>
-                ${cards || '<div class="text-stone-400 text-sm">أبحث عن أمثلة… افتح «الأمثلة» ثم ارجع.</div>'}
+                ${cards || '<div class="text-stone-400 text-sm">⏳ أبحث عن أمثلة في القرآن… وإن لم تظهر فهذا الحكم قليل في بيانات النطق حتى الآن.</div>'}
                 <div class="rounded-xl p-3 bg-stone-50"><div class="font-bold text-stone-500 text-sm mb-1">📖 كيف تعرفه في مصحف المدينة</div><ul class="su-ul">${A.mad.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></div>
                 <div class="rounded-xl p-3 bg-stone-50"><div class="font-bold text-stone-500 text-sm mb-1">🎨 كيف تعرفه في مصحف التجويد</div>${A.tj ? `<div class="text-sm leading-7 mb-2">${escapeHtml(A.tj)}</div>` : ''}${suLegendHtml(code)}<button onclick="suLegendSheet()" class="mt-2 bg-white border border-stone-200 text-stone-700 text-xs font-bold rounded-lg px-3 py-2">كل الألوان</button></div>
             </div>`;
@@ -8550,6 +8667,801 @@
             };
             const _rm = renderMakharij;
             renderMakharij = async function () { const r = await _rm.apply(this, arguments); if (mk3On) mk3Show(true); return r; };
+        })();
+        // v117: «كيف يُنطق» بالرسم الجانبي والثلاثي الأبعاد داخل دروس الأحكام، وأزرار الدرس والشروح في نوافذ الكلمة
+        const RA = (L, o = {}) => ({ ...mkPoseOf(L), ...o });
+        const RULE_ART = {
+            izhar_halqi: { d: 'النون تُنطق واضحة بطرف اللسان، ثم ينتقل الصوت إلى الحلق دون غنة زائدة.', s: [['ن', 'النون واضحة', { velum: 'up', air: 'oral' }], ['ء', 'ثم حرف الحلق مباشرة']] },
+            idgham_ghunna: { d: 'لا يلمس اللسانُ موضعَ النون، بل يدخل مباشرة في الحرف التالي، واللهاة منخفضة طوال الغنة.', s: [['ي', 'الغنة: اللهاة منخفضة والصوت من الأنف', { velum: 'down', air: 'nasal' }, 1100], ['ي', 'ثم الياء']] },
+            idgham_no_ghunna: { d: 'تسقط النون تماماً، وينتقل اللسان إلى اللام أو الراء بلا غنة.', s: [['ل', 'اللسان إلى اللام مباشرة، واللهاة مرفوعة', { velum: 'up' }, 900]] },
+            iqlab: { d: 'تُقلب النون ميماً: تنطبق الشفتان انطباقاً خفيفاً مع غنة من الأنف، ثم الباء.', s: [['م', 'ميم مخفاة بغنة: الشفتان منطبقتان والهواء من الأنف', {}, 1200], ['ب', 'ثم الباء']] },
+            ikhfa: { d: 'اللسان يقترب من مخرج الحرف التالي دون أن يلمس موضع النون، والصوت يخرج من الأنف (غنة) حركتين.', s: [['ت', 'اللسان قريب من مخرج التاء ولا يلمسه، والغنة من الأنف', { velum: 'down', air: 'nasal', tip: [80, 155], blade: [94, 156] }, 1200], ['ت', 'ثم التاء']] },
+            ikhfa_shafawi: { d: 'الشفتان تنطبقان انطباقاً خفيفاً على الميم مع غنة، ثم الباء.', s: [['م', 'ميم مخفاة: انطباق خفيف وغنة', {}, 1200], ['ب', 'ثم الباء']] },
+            idgham_shafawi: { d: 'ميمان: الأولى تدخل في الثانية، والشفتان منطبقتان مع غنة حركتين.', s: [['م', 'ميم مشددة بغنة', {}, 1400], ['ا', 'ثم ينفتح الفم']] },
+            izhar_shafawi: { d: 'الميم تُنطق واضحة بانطباق الشفتين، ثم تنفتحان للحرف التالي بلا غنة زائدة.', s: [['م', 'ميم واضحة', { velum: 'up', air: 'stop' }], ['ت', 'ثم الحرف التالي']] },
+            ghunna: { d: 'النون أو الميم المشددة: الصوت يخرج من الأنف حركتين كاملتين.', s: [['ن', 'غنة كاملة من الأنف: حركتان', {}, 1500]] },
+            qalqala_sughra: { d: 'الحرف ساكن: يلتصق المخرج ثم ينفصل بنبرة قوية خفيفة، كأن الصوت يقلقل.', s: [['ق', 'التصاق وانحباس'], ['ا', 'ثم انفصال سريع: قلقلة', { jaw: 6, t: [205, 150] }, 400]] },
+            qalqala_wusta: { d: 'عند الوقف على الحرف: التصاق ثم انفصال أوضح من الصغرى.', s: [['د', 'التصاق'], ['ا', 'ثم انفصال واضح', { jaw: 7, t: [78, 150] }, 500]] },
+            qalqala_kubra: { d: 'الحرف مشدد وموقوف عليه: التصاق أطول ثم انفصال أقوى.', s: [['ق', 'التصاق طويل (مشدد)', {}, 1200], ['ا', 'ثم انفصال قوي', { jaw: 8, t: [205, 150] }, 500]] },
+            lam_shamsiya: { d: 'اللام لا تُنطق: ينتقل اللسان من الهمزة مباشرة إلى الحرف المشدد بعدها.', s: [['ا', 'الهمزة المفتوحة'], ['ش', 'ثم الحرف الشمسي مباشرة، بلا لام', {}, 900]] },
+            lam_qamariya: { d: 'اللام تُنطق واضحة بطرف اللسان، ثم الحرف القمري.', s: [['ا', 'الهمزة'], ['ل', 'اللام واضحة'], ['ق', 'ثم الحرف القمري']] },
+            hamzat_wasl: { d: 'عند البدء: همزة من أقصى الحلق، وعند الوصل تسقط ولا تُنطق.', s: [['ء', 'عند البدء: همزة'], ['ل', 'ثم ما بعدها']] },
+            jalala_tafkheem: { d: 'لام لفظ الجلالة بعد فتح أو ضم: يرتفع أقصى اللسان قليلاً فتمتلئ اللام (تفخيم).', s: [['ل', 'لام مفخمة: أقصى اللسان مرتفع', { db: [188, 146], dm: [150, 150] }, 1100]] },
+            jalala_tarqeeq: { d: 'لام لفظ الجلالة بعد كسر: اللسان منخفض الظهر واللام رقيقة.', s: [['ل', 'لام مرققة', {}, 1000]] },
+            tafkheem: { d: 'حروف الاستعلاء: يرتفع أقصى اللسان نحو الحنك فيمتلئ الصوت.', s: [['ص', 'إطباق واستعلاء', {}, 1100], ['ق', 'استعلاء']] },
+            ra_tafkheem: { d: 'الراء المفخمة: يرتفع ظهر اللسان نحو الحنك الأعلى.', s: [['ر', 'راء مفخمة', { db: [188, 146], dm: [150, 146] }, 1100]] },
+            ra_tarqeeq: { d: 'الراء المرققة: ظهر اللسان منخفض، وطرفه قرب اللثة.', s: [['ر', 'راء مرققة', { dm: [146, 166] }, 1100]] },
+            idgham_mithlayn: { d: 'الحرفان المتماثلان يصيران حرفاً واحداً مشدداً: التصاق واحد طويل.', s: [['ل', 'التصاق واحد طويل', {}, 1400]] },
+            idgham_mutajanisayn: { d: 'الحرف الأول يدخل في الثاني لأنهما من مخرج واحد: يبقى اللسان في موضعه.', s: [['ت', 'الحرف الأول'], ['ط', 'يدخل في الثاني دون أن ينفصل اللسان', {}, 1000]] },
+            idgham_mutaqaribayn: { d: 'اللام تدخل في الراء: ينتقل طرف اللسان مباشرة إلى مخرج الراء.', s: [['ر', 'راء مشددة مباشرة', {}, 1200]] }
+        };
+        // المدود: يُفتح الفم ويمتد الصوت بقدر الحركات
+        ['madd_tabii', 'madd_muttasil', 'madd_munfasil', 'madd_aarid', 'madd_badal', 'madd_iwad', 'madd_sila_sughra', 'madd_sila_kubra', 'madd_leen', 'madd_lazim_kalimi', 'madd_lazim_harfi'].forEach(c => {
+            const n = Math.max(...(suApplyCount(c) || [2]));
+            RULE_ART[c] = { d: 'حرف المد يخرج من الجوف: الفم مفتوح واللسان منخفض، والصوت يمتد بقدر الحركات دون أن يعترضه شيء.', s: [['ا', `امتداد الصوت ${n === 2 ? 'حركتين' : n + ' حركات'}`, {}, 380 * n]], madd: n };
+        });
+        let suArtRun = 0;
+        function suArtHtml(code) {
+            const A = RULE_ART[code]; if (!A) return '';
+            return `<div class="rounded-xl p-3 bg-sky-50"><div class="font-bold text-stone-500 text-sm mb-2">👄 كيف يُنطق</div>
+                <div class="mk-fig su-art">${mkSvg()}<div class="mk-side"><div class="mk-d">${escapeHtml(A.d)}</div><div class="su-art-cap" id="suArtCap">اضغط «شغّل» لترى الحركة خطوة خطوة.</div>${A.madd ? `<div class="su-hk" id="suArtHk">${Array.from({ length: 6 }, () => '<i></i>').join('')}</div>` : ''}
+                <div class="mk-btns"><button onclick="suArtPlay('${code}')">▶ شغّل الحركة</button><button onclick="document.querySelector('.su-art .mk-svg').classList.toggle('nolb')">🏷 الأسماء</button><button class="mk3-tg" onclick="mk3Show(!mk3On); this.textContent = mk3On ? '🖼 الرسم الجانبي' : '🧊 ثلاثي الأبعاد'">${mk3On ? '🖼 الرسم الجانبي' : '🧊 ثلاثي الأبعاد'}</button></div></div></div></div>`;
+        }
+        async function suArtPlay(code) {
+            const A = RULE_ART[code]; if (!A) return;
+            const id = ++suArtRun, cap = t => { const e = $('suArtCap'); if (e) e.textContent = t; };
+            const wait = ms => new Promise(r => setTimeout(r, ms));
+            mkMark(null); await mkGo({ ...MK_REST }, 300);
+            for (let i = 0; i < A.s.length; i++) {
+                if (id !== suArtRun) return;
+                const [L, t, o, hold] = A.s[i], p = RA(L, o || {});
+                mkLetter = L; cap(`${i + 1}) ${t}`);
+                await mkGo(p, 450); mkMark(p);
+                if (A.madd) { const hk = $('suArtHk'); if (hk) { const bars = hk.querySelectorAll('i'); bars.forEach(b => b.classList.remove('on')); for (let k = 0; k < A.madd && id === suArtRun; k++) { bars[k].classList.add('on'); await wait(380); } } }
+                else await wait(hold || 800);
+            }
+            if (id === suArtRun) cap('انتهت الحركة. أعدها، أو قارن بصوت الشيخ في الأمثلة.');
+        }
+        function suArtMount(code) {
+            const box = document.querySelector('#learnDetail .su-art'); if (!box) return;
+            document.querySelectorAll('.mk-fig').forEach(f => { if (f !== box) f.remove(); });
+            mkCur = null; mkApply(MK_REST);
+            const A = RULE_ART[code], first = A && A.s[0];
+            if (first) { const p = RA(first[0], first[2] || {}); mkLetter = first[0]; mkCur = MK_REST; requestAnimationFrame(() => mkGo(p).then(() => mkMark(p))); }
+            if (mk3On) mk3Show(true);
+        }
+        // أزرار الدرس والشروح لحكم معيّن
+        function suRuleLinksHtml(code) {
+            if (!RULE_CANON[code] || code === 'review') return '';
+            const L = typeof lessonLinks === 'function' ? lessonLinks(code) : [];
+            return `<div class="su-rl"><button onclick="suOpenLesson('${code}','explain')">📚 الدرس كاملاً</button>${SU_APPLY[code] ? `<button onclick="suOpenLesson('${code}','apply')">🧭 كيف أطبّقه</button><button onclick="suOpenLesson('${code}','script')">📖 الرسم في المصحف</button>` : ''}${typeof lessonAi === 'function' ? `<button onclick="lessonAi('${code}')">🤖 اسأل الذكاء الاصطناعي</button>` : ''}${L.map(([i, t, u]) => `<a href="${u}" target="_blank" rel="noopener">${i} ${escapeHtml(t)}</a>`).join('')}</div>`;
+        }
+        function suOpenLesson(code, stage) {
+            try { closeRuleSheet(); } catch (e) {} try { closeTajweedModal && closeTajweedModal(); } catch (e) {} try { $('tajweedModal').classList.add('hidden'); } catch (e) {} try { suCloseSheet(); } catch (e) {}
+            showSection('learn'); learnOpenCode = null; openLearnRule(code);
+            if (stage !== 'explain') { lessonStage = stage; openLearnRule(code, { keep: true }); }
+            setTimeout(() => { const d = $('learnDetail'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+        }
+        (function suInstall117() {
+            const _la = lessonApplyHtml;
+            lessonApplyHtml = function (code) { const h = _la.apply(this, arguments); const art = suArtHtml(code); return art ? h.replace('<div class="font-bold text-stone-500 text-sm">🔀 الحالات المختلفة</div>', art + '<div class="font-bold text-stone-500 text-sm">🔀 الحالات المختلفة</div>') : h; };
+            const _olr = openLearnRule;
+            openLearnRule = function (code) { const r = _olr.apply(this, arguments); if (lessonStage === 'apply' && learnOpenCode === code) suArtMount(code); return r; };
+            const _rm = renderMakharij;
+            renderMakharij = async function () { document.querySelectorAll('#learnDetail .mk-fig').forEach(f => f.remove()); return _rm.apply(this, arguments); };
+            // نافذة أحكام الكلمة
+            const _rtb = renderTajweedBody;
+            renderTajweedBody = function () { const r = _rtb.apply(this, arguments); const b = $('tjBody'); if (b && tjSel && !b.querySelector('.su-rl')) b.insertAdjacentHTML('beforeend', `<div class="bg-white rounded-2xl p-3"><div class="font-bold text-stone-500 text-sm mb-2">📚 تعلّم «${escapeHtml(ruleName(tjSel))}»</div>${suRuleLinksHtml(tjSel)}</div>`); return r; };
+            const _ors = openRuleSheet;
+            openRuleSheet = function (word) {
+                const r = _ors.apply(this, arguments); const b = $('sheetRules');
+                const codes = [...new Set((word && (word.ruleCodes || wordRuleCodes(word))) || [])].filter(c => RULE_CANON[c] && c !== 'review').slice(0, 3);
+                if (b && codes.length) b.insertAdjacentHTML('beforeend', codes.map(c => `<div class="border border-stone-200 rounded-xl p-3"><div class="font-bold text-stone-600 text-sm mb-2">📚 ${escapeHtml(ruleName(c))}</div>${suRuleLinksHtml(c)}</div>`).join(''));
+                return r;
+            };
+        })();
+        // v117b: «كيف أطبّقه» و«الرسم في المصحف» و«كيف يُنطق» لبقية الأحكام: المقاطع، وحرف اللين، والصفات، والوقف والوصل
+        const SU_HARAKA = /[َُِ]/;
+        function suRuleParse2(w, code) {
+            const cl = suClusters(w.plainText), n = cl.length, last = n - 1;
+            const letter = i => /[ء-ي]/.test(suBase(cl[i] || ''));
+            let m = null, c = null, cn = '';
+            const first = (f, txt, cause) => { for (let i = 0; i < n; i++) if (letter(i) && f(i)) { m = i; c = cause ? cause(i) : null; cn = typeof txt === 'function' ? txt(i) : txt; return; } };
+            const L = i => suBase(cl[i]);
+            const SET = { hams: 'فحثهشخصسكت', rakhawa: 'ثحخذزسشصضظغفه', tawassut: 'لنعمر', safeer: 'صزس', tafashshi: 'ش', istitala: 'ض' };
+            if (code === 'harf_leen') first(i => i > 0 && suIsLeenAt(cl, i), i => `${L(i) === 'و' ? 'واو' : 'ياء'} ساكنة قبلها فتحة`);
+            else if (code === 'syl_open') first(i => SU_HARAKA.test(cl[i]) && !suHas(cl[i], 'ّ'), i => `«${L(i)}» عليها حركة قصيرة: مقطع متحرك`);
+            else if (code === 'syl_closed') first(i => i > 0 && suSak(cl[i]) && SU_HARAKA.test(cl[i - 1]), i => `«${L(i - 1)}» متحركة بعدها «${L(i)}» ساكنة: مقطع ساكن`, i => i - 1);
+            else if (code === 'shadda') first(i => suHas(cl[i], 'ّ'), i => `«${L(i)}» عليها شدة: حرفان أولهما ساكن`);
+            else if (code === 'izhar_mutlaq') first(i => L(i) === 'ن' && suSak(cl[i]) && /[وي]/.test(L(i + 1) || ''), i => `نون ساكنة بعدها «${L(i + 1)}» في الكلمة نفسها`, i => i + 1);
+            else if (code === 'izhar_sakin') first(i => suSak(cl[i]), i => i < last ? `«${L(i)}» ساكنة تُنطق واضحة قبل «${L(i + 1)}»` : `«${L(i)}» ساكنة تُنطق واضحة قبل الكلمة التالية`, i => i < last ? i + 1 : 'next');
+            else if (code === 'tarqeeq') first(i => !SU_L.isti.includes(L(i)) && !/[رلاىوي]/.test(L(i)), i => `«${L(i)}» من الحروف المستفلة: تُنطق رقيقة`);
+            else if (code === 'waqf') { let k = last; if (/[اى]/.test(L(k)) && k > 0 && !SU_TAN.test(cl[k - 1])) k--; m = k; cn = 'تقف على آخر الكلمة بالسكون'; }
+            else if (code === 'wasl') { m = last; c = 'next'; cn = 'تصل آخر الكلمة بالتي بعدها بحركته'; }
+            else if (code === 'sakinan_hazf') { if (/[اوى]/.test(L(last)) && suBareC(cl[last])) { m = last; c = 'next'; cn = 'حرف مد في آخر الكلمة بعده ساكن في أول التالية فيسقط وصلاً'; } else if (L(last) === 'ي' && suBareC(cl[last])) { m = last; c = 'next'; cn = 'ياء مد في آخر الكلمة بعدها ساكن فتسقط وصلاً'; } }
+            else if (code === 'sakinan_tahreek') { if (suSak(cl[last]) || SU_TAN.test(cl[last]) || (SU_TAN.test(cl[last - 1] || '') && L(last) === 'ا')) { m = SU_TAN.test(cl[last]) || suSak(cl[last]) ? last : last - 1; c = 'next'; cn = 'آخر الكلمة ساكن وبعده ساكن، فيُحرَّك بالكسر غالباً'; } }
+            else if (code === 'zaid_rasm') { if (L(last) === 'ا' && L(last - 1) === 'و') { m = last; cn = 'ألف بعد واو الجماعة: تُكتب ولا تُنطق'; } else if (cl.findIndex((x, i) => L(i) === 'و' && /[أ]/.test(L(i - 1) || '') && L(i + 1) === 'ل') > 0) { m = cl.findIndex((x, i) => L(i) === 'و' && /[أ]/.test(L(i - 1) || '') && L(i + 1) === 'ل'); cn = 'واو «أولئك» و«أولو»: تُكتب ولا تُنطق'; } else first(i => L(i) === 'ا' && i > 0 && !suHas(cl[i - 1], 'َ') && suBareC(cl[i]) && i !== 0, 'ألف تُكتب ولا تُنطق'); }
+            else if (SET[code]) { const st = SET[code]; first(i => st.includes(L(i)) && suSak(cl[i]), i => `«${L(i)}» ساكنة: تظهر صفتها بوضوح`); if (m == null) first(i => st.includes(L(i)), i => `«${L(i)}» من حروف ${ruleShort(code)}`); }
+            return { cl, m, c, cn };
+        }
+        const SU_NEW_CODES = ['harf_leen', 'syl_open', 'syl_closed', 'shadda', 'izhar_mutlaq', 'izhar_sakin', 'tarqeeq', 'waqf', 'wasl', 'sakinan_hazf', 'sakinan_tahreek', 'zaid_rasm', 'hams', 'rakhawa', 'tawassut', 'safeer', 'tafashshi', 'istitala'];
+        Object.assign(SU_GRP, { syl: ['syl_open', 'syl_closed', 'shadda', 'harf_leen'], sifa: ['hams', 'rakhawa', 'tawassut', 'safeer', 'tafashshi', 'istitala'], wq: ['waqf', 'wasl', 'sakinan_hazf', 'sakinan_tahreek', 'zaid_rasm'], izh: ['izhar_mutlaq', 'izhar_sakin', 'izhar_halqi', 'tarqeeq'] });
+        Object.assign(SU_APPLY, {
+            harf_leen: { see: 'واو أو ياء عليها سكون، وقبلها فتحة. تُنطق بلين وسهولة دون مدّ في الوصل.', cases: [['ياء ساكنة قبلها فتح', 'بَيْتِ', 'حرف لين بلا مد'], ['واو ساكنة قبلها فتح', 'خَوْفٍ', 'حرف لين'], ['وقفت والحرف قبل الأخير', 'الْبَيْتْ', 'يصير مد لين: 2 أو 4 أو 6']], mad: ['السكون «ـۡـ» فوق الواو أو الياء، والفتحة فوق الحرف الذي قبلها.', 'الفرق عن حرف المد: حرف المد بلا علامة وقبله حركة تناسبه، وحرف اللين عليه سكون وقبله فتحة.'], tj: 'لا لون له في الوصل. وعند الوقف (مد اللين) يُلوَّن بالبرتقالي في بعض المصاحف.' },
+            syl_open: { see: 'حرف عليه حركة قصيرة (فتحة أو ضمة أو كسرة) ولا يتبعه ساكن: مقطع قصير متحرك.', cases: [['حرف مفتوح', 'كَتَبَ', 'ثلاثة مقاطع قصيرة'], ['حرف مضموم', 'كُتُبٌ', 'مقاطع قصيرة']], mad: ['الحركة فوق الحرف أو تحته: فتحة «ـَـ» وضمة «ـُـ» وكسرة «ـِـ».'], tj: 'لا لون له.' },
+            syl_closed: { see: 'حرف متحرك بعده حرف ساكن: يكوّنان مقطعاً واحداً مغلقاً.', cases: [['متحرك ثم ساكن', 'قُلْ', 'مقطع ساكن'], ['في وسط الكلمة', 'يَعْلَمُ', 'يَعْ + لَ + مُ']], mad: ['السكون «ـۡـ» فوق الحرف الثاني.'], tj: 'لا لون له إلا إن كان الساكن من حروف القلقلة أو الغنة.' },
+            shadda: { see: 'حرف عليه شدة «ـّـ»: هو حرفان، الأول ساكن والثاني متحرك.', cases: [['شدة وسط الكلمة', 'رَبِّ', 'باء ساكنة ثم باء مكسورة'], ['شدة بعد لام التعريف', 'الشَّمْسِ', 'لام شمسية']], mad: ['الشدة «ـّـ» فوق الحرف، وحركته فوقها أو تحتها.'], tj: 'لا لون للشدة نفسها، إلا في النون والميم (غنة بالأخضر).' },
+            izhar_mutlaq: { see: 'نون ساكنة بعدها واو أو ياء في الكلمة نفسها. في القرآن أربع كلمات: الدنيا، بنيان، صنوان، قنوان.', cases: [['نون ثم ياء', 'الدُّنْيَا', 'إظهار بلا إدغام'], ['نون ثم واو', 'صِنْوَانٌ', 'إظهار']], mad: ['السكون ظاهر على النون.'], tj: 'لا لون له.' },
+            izhar_sakin: { see: 'حرف ساكن يُنطق واضحاً لأنه لا يُدغم فيما بعده.', cases: [['ساكن قبل متحرك', 'يَعْلَمُونَ', 'إظهار العين'], ['بين كلمتين', 'قُلْ نَعَمْ', 'إظهار اللام']], mad: ['السكون ظاهر على الحرف.'], tj: 'لا لون له.' },
+            tarqeeq: { see: 'الحروف المستفلة (غير «خص ضغط قظ») تُنطق رقيقة: ظهر اللسان منخفض.', cases: [['حرف مستفل', 'تَابُوا', 'ترقيق'], ['قبل حرف مفخم', 'بَطَلَ', 'تبقى الباء رقيقة']], mad: ['لا علامة: احفظ حروف الاستعلاء، وما سواها مرقق إلا الراء واللام والألف بأحوالها.'], tj: 'لا لون له.' },
+            waqf: { see: 'عند الوقف: يُسكَّن آخر الكلمة، والتنوين المنصوب يُبدل ألفاً، والتاء المربوطة هاءً.', cases: [['آخرها متحرك', 'الْعَالَمِينَ', 'تقف بالسكون'], ['تنوين فتح', 'عَلِيمًا', 'تقف بألف'], ['تاء مربوطة', 'رَحْمَةٌ', 'تقف بهاء ساكنة']], mad: ['علامات الوقف فوق الكلمة: «مـ» لازم، «قلى» الوقف أولى، «ج» جائز، «صلى» الوصل أولى، «لا» لا تقف.'], tj: 'لا لون له.' },
+            wasl: { see: 'عند الوصل: تُنطق حركة آخر الكلمة وتتصل بالكلمة التالية.', cases: [['آخرها متحرك', 'الْحَمْدُ لِلَّهِ', 'تُنطق الضمة'], ['بعدها همزة وصل', 'وَقَالُوا اتَّخَذَ', 'تسقط الهمزة']], mad: ['علامة «صلى» فوق الكلمة: الوصل أولى. و«لا»: لا تقف.'], tj: 'لا لون له.' },
+            sakinan_hazf: { see: 'حرف مد في آخر الكلمة، وأول الكلمة التالية ساكن: يسقط حرف المد نطقاً في الوصل.', cases: [['ألف قبل لام التعريف', 'قَالَا الْحَمْدُ', 'تسقط الألف وصلاً'], ['ياء قبل ساكن', 'فِي الْأَرْضِ', 'تسقط الياء وصلاً'], ['وقفت', 'فِي', 'يثبت حرف المد']], mad: ['حرف المد مكتوب، وبعده همزة وصل «ٱ» عليها رأس صاد، فلا يُنطق حرف المد وصلاً.'], tj: 'حرف المد الساقط يُكتب بالرمادي في مصاحف التجويد.' },
+            sakinan_tahreek: { see: 'آخر الكلمة ساكن أو تنوين، وأول التالية ساكن: يُحرَّك الأول، بالكسر غالباً.', cases: [['ساكن قبل ساكن', 'قُمِ اللَّيْلَ', 'تُكسر الميم'], ['تنوين قبل ساكن', 'نُوحٌ ابْنَهُ', 'نونٌ مكسورة: نوحُنِ ابنه'], ['ميم الجمع', 'عَلَيْهِمُ الذِّلَّةُ', 'تُضم الميم']], mad: ['الحرف مكتوب بحركة (كسرة غالباً) بدل السكون في الرسم، وقد تُكتب نون صغيرة بعد التنوين.'], tj: 'لا لون خاص.' },
+            zaid_rasm: { see: 'حرف مكتوب في المصحف لا يُنطق: الألف بعد واو الجماعة، وألف «أنا» و«مائة» وغيرها.', cases: [['ألف بعد واو الجماعة', 'قَالُوا', 'لا تُنطق'], ['ألف «أنا» وصلاً', 'أَنَا', 'تُحذف وصلاً وتثبت وقفاً'], ['ألف «مائة»', 'مِائَةَ', 'لا تُنطق']], mad: ['دائرة صغيرة «ۡ۟» فوق الحرف الزائد، أو بيضاوية فوق ألف «أنا» إذا تُحذف وصلاً.'], tj: 'الحرف الزائد بالرمادي.' },
+            hams: { see: 'حروف الهمس «فحثه شخص سكت»: يجري النفَس معها، فتسمع همساً خفيفاً خصوصاً إذا سكنت.', cases: [['ساكن', 'يَسْتَعِينُ', 'يجري النفس مع السين'], ['موقوف عليه', 'النَّاسْ', 'همس واضح']], mad: ['لا علامة: احفظ الحروف.'], tj: 'لا لون له.' },
+            rakhawa: { see: 'الحروف الرخوة: يجري الصوت معها ولا ينحبس.', cases: [['ساكن', 'يُوَسْوِسُ', 'يجري الصوت مع السين'], ['قارن بالشديد', 'أَجْ / أَسْ', 'الجيم ينحبس، والسين يجري']], mad: ['لا علامة.'], tj: 'لا لون له.' },
+            tawassut: { see: 'حروف التوسط «لن عمر»: يجري الصوت جرياناً ناقصاً، بين الشدة والرخاوة.', cases: [['ساكن', 'أَنْعَمْتَ', 'العين والميم بين بين']], mad: ['لا علامة.'], tj: 'لا لون له.' },
+            safeer: { see: 'حروف الصفير: الصاد والزاي والسين، يخرج معها صوت يشبه صفير الطائر.', cases: [['ساكن', 'يَصْدُرُ', 'صفير الصاد'], ['متحرك', 'زَيْتُونٍ', 'صفير الزاي']], mad: ['لا علامة.'], tj: 'لا لون له.' },
+            tafashshi: { see: 'التفشي في الشين: ينتشر الهواء في الفم عند نطقها.', cases: [['ساكن', 'يَشْكُرُ', 'انتشار الهواء'], ['مشدد', 'الشَّمْسِ', 'تفشٍّ واضح']], mad: ['لا علامة.'], tj: 'لا لون له.' },
+            istitala: { see: 'الاستطالة في الضاد: يمتد الصوت من أول حافة اللسان إلى آخرها.', cases: [['ساكن', 'فَاضْرِبْ', 'استطالة واضحة'], ['مشدد', 'الضَّالِّينَ', 'استطالة مع تفخيم']], mad: ['لا علامة.'], tj: 'لا لون له.' }
+        });
+        Object.assign(RULE_ART, {
+            harf_leen: { d: 'الشفتان تنضمان قليلاً للواو، أو يرتفع وسط اللسان للياء، بلين وسهولة دون مد.', s: [['ا', 'الفتحة قبلها', { jaw: 7 }], ['ي', 'ثم الياء الساكنة بلين', {}, 900]] },
+            syl_open: { d: 'المقطع القصير: حرف وحركته، والفم ينفتح انفتاحاً قصيراً.', s: [['ك', 'الحرف'], ['ا', 'وحركته القصيرة', { jaw: 6 }, 400]] },
+            syl_closed: { d: 'المقطع الساكن: حرف متحرك ثم حرف ساكن يغلق المقطع.', s: [['ق', 'الحرف المتحرك', { jaw: 6 }], ['ل', 'ثم الساكن يغلق المقطع', {}, 900]] },
+            shadda: { d: 'الحرف المشدد: يلتصق المخرج مدة أطول (حرفان)، ثم ينفصل بالحركة.', s: [['ب', 'التصاق طويل: الحرف الأول الساكن', {}, 1200], ['ا', 'ثم الحرف الثاني بحركته', { jaw: 6 }]] },
+            izhar_mutlaq: { d: 'النون تُنطق واضحة ثم الياء أو الواو، بلا إدغام.', s: [['ن', 'نون واضحة', { velum: 'up', air: 'oral' }], ['ي', 'ثم الياء']] },
+            izhar_sakin: { d: 'الحرف الساكن يُنطق واضحاً في مخرجه دون أن يدخل فيما بعده.', s: [['ع', 'الحرف الساكن واضح', {}, 900], ['ل', 'ثم ما بعده']] },
+            tarqeeq: { d: 'الحرف المرقق: ظهر اللسان منخفض، فيخرج الصوت نحيفاً.', s: [['ت', 'ظهر اللسان منخفض', { dm: [146, 166] }, 1000]] },
+            waqf: { d: 'عند الوقف يُسكَّن الحرف الأخير ويُقطع الصوت مع النفَس.', s: [['ن', 'الحرف الأخير ساكناً'], ['ا', 'ثم ينقطع الصوت', { ...MK_REST, jaw: 3 }, 600]] },
+            hams: { d: 'حرف مهموس: الوتران الصوتيان مفتوحان فيجري النفَس.', s: [['س', 'يجري النفَس مع الحرف', {}, 1200]] },
+            rakhawa: { d: 'حرف رخو: المخرج لا ينغلق تماماً، فيجري الصوت.', s: [['س', 'يجري الصوت', {}, 1200]] },
+            tawassut: { d: 'حرف متوسط: يجري الصوت جرياناً ناقصاً.', s: [['ل', 'جريان ناقص', {}, 1200]] },
+            safeer: { d: 'الصفير: الهواء يمر من فرجة ضيقة بين طرف اللسان والأسنان.', s: [['س', 'فرجة ضيقة وصفير', {}, 1300]] },
+            tafashshi: { d: 'التفشي: ينتشر الهواء في الفم حول وسط اللسان.', s: [['ش', 'انتشار الهواء', {}, 1300]] },
+            istitala: { d: 'الاستطالة: حافة اللسان تمتد مع الأضراس من أولها إلى آخرها.', s: [['ض', 'امتداد الحافة مع الأضراس', {}, 1500]] }
+        });
+        (function suInstall117b() {
+            const _mp = suMaddParse;
+            suMaddParse = function (w, code) { return SU_NEW_CODES.includes(code) ? suRuleParse2(w, code) : _mp.apply(this, arguments); };
+        })();
+        // =====================================================================
+        // v118) مستوى «المقاطع»: فهرس كل مقاطع المصحف، ومساران للتعلّم، ودروس ومراجعة
+        // =====================================================================
+        const SQ_LET = 'ءبتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+        const SQ_LNAME = { 'ء': 'الهمزة', 'ب': 'الباء', 'ت': 'التاء', 'ث': 'الثاء', 'ج': 'الجيم', 'ح': 'الحاء', 'خ': 'الخاء', 'د': 'الدال', 'ذ': 'الذال', 'ر': 'الراء', 'ز': 'الزاي', 'س': 'السين', 'ش': 'الشين', 'ص': 'الصاد', 'ض': 'الضاد', 'ط': 'الطاء', 'ظ': 'الظاء', 'ع': 'العين', 'غ': 'الغين', 'ف': 'الفاء', 'ق': 'القاف', 'ك': 'الكاف', 'ل': 'اللام', 'م': 'الميم', 'ن': 'النون', 'ه': 'الهاء', 'و': 'الواو', 'ي': 'الياء' };
+        const SQ_HARD = new Set('ثذظضصطقعحخغء'.split(''));
+        const SQ_VOW = { 'َ': ['فتحة', 'مفتوح', 0], 'ُ': ['ضمة', 'مضموم', 2], 'ِ': ['كسرة', 'مكسور', 1] };
+        const SQ_TYPES = {
+            CV: { n: 'قصير مفتوح', r: 0, d: 'حرف متحرك وحده، يُنطق بمقدار حركة واحدة خفيفة سريعة.' },
+            CVV: { n: 'ممدود', r: 1, d: 'حرف متحرك بعده حرف مد، فيُمد الصوت بمقدار حركتين (ضعف الحركة القصيرة)، ولا يُزاد إلا لسبب كالهمز أو السكون.' },
+            CVC: { n: 'مغلق', r: 2, d: 'حرف متحرك ثم حرف ساكن يُغلق المقطع، فيُنطقان معاً دفعة واحدة دون فصل بينهما.' },
+            CVVC: { n: 'وقف ممدود', r: 3, d: 'يأتي غالباً عند الوقف: حرف مد ثم ساكن، فيُمد مداً عارضاً للسكون (حركتان أو أربع أو ست) أو لازماً (ست حركات).' },
+            CVCC: { n: 'وقف مغلق', r: 4, d: 'يأتي عند الوقف على كلمة آخرها ساكنان، مثل «عَبْدْ»، فيُنطق الساكنان معاً بوضوح.' }
+        };
+        const SQ_TYPE_ORDER = ['CV', 'CVV', 'CVC', 'CVVC', 'CVCC'];
+        const SQ_LESSON = 8;
+        let SQ = null, sqBuilding = null;
+
+        function sqNorm(s) {
+            s = String(s || '').replace(/[ـ_]/g, '').replace(/ى/g, 'ي').replace(/[أإآؤئ]/g, 'ء').replace(/ٰ/g, 'ا').trim();
+            s = s.replace(/[ّٰٕٓٔ۟-ۭ]/g, '');
+            return s.replace(/ا{2,}/g, 'اا').replace(/و{2,}/g, 'وو').replace(/ي{2,}/g, 'يي');
+        }
+        function sqParse(k) {
+            const long = /اا|وو|يي/.test(k);
+            const base = k.replace(/اا|وو|يي/, '');
+            const cons = [...base].filter(c => c >= 'ء' && c <= 'ي');
+            const vm = k.match(/[َُِ]/);
+            let type = long ? (cons.length <= 1 ? 'CVV' : 'CVVC') : ({ 1: 'CV', 2: 'CVC' }[cons.length] || 'CVCC');
+            if (long && cons.length > 2) type = 'CVVC';
+            return { on: cons[0] || '', v: vm ? vm[0] : '', long, coda: cons.slice(1), type };
+        }
+        function sqDisp(k) {
+            return k.replace(/^ء(?=[َُ])/, 'أ').replace(/^ء(?=ِ)/, 'إ');
+        }
+        function sqWordPlain(t) { return String(t || '').replace(/[ً-ٰٟۖ-ۭـ]/g, '').replace(/ى/g, 'ي').replace(/[أإآؤئ]/g, 'ء').replace(/ة/g, 'ت'); }
+
+        function sqBuild() {
+            if (SQ) return Promise.resolve(SQ);
+            if (sqBuilding) return sqBuilding;
+            sqBuilding = (async () => {
+                const d = await loadMergedData();
+                if (!d || !d.words) return null;
+                const map = new Map(), words = [];
+                let tokens = 0;
+                for (const [loc, e] of Object.entries(d.words)) {
+                    if (!e || !e[1]) continue;
+                    const raw = splitSyllables(e[1]); if (!raw.length) continue;
+                    const keys = raw.map(sqNorm);
+                    const plain = sqWordPlain(e[0]), lastL = plain.replace(/[اوي]+$/, '').slice(-1) || plain.slice(-1);
+                    const tanween = /[ً-ٍ]/.test(String(e[0]).slice(-3));
+                    const wi = words.length;
+                    words.push([loc, e[0], e[1], keys]);
+                    keys.forEach((k, i) => {
+                        if (!k) return;
+                        tokens++;
+                        let s = map.get(k);
+                        if (!s) { const p = sqParse(k); s = { k, c: 0, w: 0, ex: [], ...p }; map.set(k, s); }
+                        s.c++;
+                        if (i === raw.length - 1 && s.coda.length && !tanween) {
+                            const last = s.coda[s.coda.length - 1];
+                            if (last !== lastL && !plain.endsWith(last)) s.w++;
+                        }
+                        if (s.ex.length < 14 && !s.ex.some(x => words[x][1] === e[0])) s.ex.push(wi);
+                    });
+                }
+                const list = [...map.values()];
+                list.forEach(s => {
+                    s.wasl = s.c > 0 && s.w / s.c >= 0.8;
+                    s.ex.sort((a, b) => words[a][3].length - words[b][3].length);
+                    s.ex = s.ex.slice(0, 6);
+                    const vo = SQ_VOW[s.v] ? SQ_VOW[s.v][2] : 3;
+                    s.alpha = [SQ_LET.indexOf(s.on), vo, SQ_TYPES[s.type] ? SQ_TYPES[s.type].r : 9, s.coda.map(c => String(SQ_LET.indexOf(c)).padStart(2, '0')).join('')];
+                });
+                const byFreq = list.slice().sort((a, b) => b.c - a.c);
+                byFreq.forEach((s, i) => s.rank = i + 1);
+                SQ = { map, list, words, tokens, byFreq };
+                return SQ;
+            })();
+            return sqBuilding;
+        }
+        function sqAlphaCmp(a, b) { for (let i = 0; i < 3; i++) if (a.alpha[i] !== b.alpha[i]) return a.alpha[i] - b.alpha[i]; return a.alpha[3].localeCompare(b.alpha[3]); }
+
+        // المساران: «من الأسهل» و«الأكثر انتشاراً»، ومقاطع الوصل في المستوى الأخير
+        const SQ_PATHS = {
+            easy: { n: 'من الأسهل إلى الأصعب', i: '🪜', d: 'تبدأ بالمقاطع القصيرة بالحروف السهلة، ثم الممدودة، ثم المغلقة، ثم مقاطع الوقف، وأخيراً مقاطع الوصل.' },
+            freq: { n: 'الأكثر انتشاراً في القرآن', i: '📈', d: 'تبدأ بالمقاطع الأكثر تكراراً، فتغطي نصف القرآن بنحو 43 مقطعاً فقط، ثم تتوسع حتى تشمل كل المقاطع.' }
+        };
+        function sqPath() { try { return localStorage.getItem('quranSylPath') || 'easy'; } catch (e) { return 'easy'; } }
+        function sqLevels(path) {
+            const L = SQ.list.filter(s => !s.wasl), W = SQ.list.filter(s => s.wasl).sort((a, b) => b.c - a.c);
+            let lv;
+            if (path === 'freq') {
+                const sorted = L.slice().sort((a, b) => b.c - a.c), tot = SQ.tokens, bands = [[0.5, 'نصف القرآن'], [0.8, '80% من القرآن'], [0.9, '90% من القرآن'], [1.01, 'كل المقاطع']];
+                lv = bands.map(([, n]) => ({ n: 'حتى ' + n, items: [] }));
+                let acc = 0, bi = 0;
+                sorted.forEach(s => { while (bi < bands.length - 1 && acc / tot >= bands[bi][0]) bi++; lv[bi].items.push(s); acc += s.c; });
+            } else {
+                const score = s => (SQ_HARD.has(s.on) ? 1 : 0);
+                const grp = t => L.filter(s => t.includes(s.type)).sort((a, b) => score(a) - score(b) || b.c - a.c);
+                lv = [{ n: 'المقاطع القصيرة: حرف وحركة', items: grp(['CV']) }, { n: 'المقاطع الممدودة', items: grp(['CVV']) }, { n: 'المقاطع المغلقة بحرف ساكن', items: grp(['CVC']) }, { n: 'مقاطع الوقف', items: grp(['CVVC', 'CVCC']) }];
+            }
+            lv.push({ n: 'مقاطع الوصل بين الكلمتين', items: W, wasl: true });
+            let id = 0;
+            lv.forEach((l, li) => { l.lessons = []; for (let i = 0; i < l.items.length; i += SQ_LESSON) l.lessons.push({ id: `${path}-${li}-${id++}`, items: l.items.slice(i, i + SQ_LESSON), lv: li }); });
+            return lv.filter(l => l.items.length);
+        }
+
+        // التقدّم: صندوق التكرار المتباعد لكل مقطع
+        const SQ_GAP = [0, 1, 3, 7, 16, 35];
+        function sqProg() { try { return JSON.parse(localStorage.getItem('quranSylProg') || '{}') || {}; } catch (e) { return {}; } }
+        function sqSaveProg(p) { try { localStorage.setItem('quranSylProg', JSON.stringify(p)); } catch (e) {} }
+        function sqBox(k, p) { const v = (p || sqProg())[k]; return v ? v[0] : 0; }
+        function sqGrade(k, ok, p) {
+            const own = !p; p = p || sqProg();
+            const cur = p[k] ? p[k][0] : 0, nb = ok ? Math.min(5, cur + 1) : 1;
+            p[k] = [nb, Date.now() + SQ_GAP[nb] * 864e5];
+            if (own) sqSaveProg(p);
+        }
+        function sqDue(p) { const now = Date.now(); return Object.entries(p).filter(([, v]) => v[0] > 0 && v[1] <= now).map(([k]) => k); }
+        function sqCoverage(p) { let c = 0; Object.entries(p).forEach(([k, v]) => { const s = SQ.map.get(k); if (s && v[0] > 0) c += s.c; }); return c / SQ.tokens; }
+
+        // شرح المقطع
+        function sqExplain(s) {
+            const out = [], vw = SQ_VOW[s.v], T = SQ_TYPES[s.type];
+            const L = s.on, ln = SQ_LNAME[L] || L;
+            out.push(`<b>${escapeHtml(T ? T.n : s.type)}</b>: ${escapeHtml(T ? T.d : '')}`);
+            let how = `يبدأ ب${ln}${vw ? ' ال' + vw[1] + 'ة' : ''}`;
+            if (s.long) how += `، ثم ${s.v === 'ُ' ? 'واو مدية' : s.v === 'ِ' ? 'ياء مدية' : 'ألف مدية'}`;
+            if (s.coda.length) how += `، ثم ${s.coda.map(c => (SQ_LNAME[c] || c) + ' الساكنة').join(' ثم ')}`;
+            out.push(escapeHtml(how + '.'));
+            const mk = typeof makhrajOf === 'function' ? makhrajOf(L) : [];
+            if (mk.length) out.push(`👄 مخرج ${escapeHtml(ln)}: ${escapeHtml(mk[0].n)}.`);
+            if ('خصضغطقظ'.includes(L)) out.push(escapeHtml(`${ln} من حروف الاستعلاء، فتُفخَّم دائماً: يرتفع أقصى اللسان ويمتلئ الفم بالصوت.`));
+            else if (L === 'ر') out.push(escapeHtml(s.v === 'ِ' ? 'الراء المكسورة مرققة.' : 'الراء المفتوحة والمضمومة مفخمة.'));
+            else if (L === 'ء' || L === 'ع' || L === 'ح') out.push(escapeHtml(`${ln} حرف حلقي: أخرجه من الحلق بوضوح دون أن تحوّله إلى ${L === 'ح' ? 'هاء' : L === 'ع' ? 'همزة' : 'هاء'}.`));
+            const last = s.coda[s.coda.length - 1];
+            if (last && 'قطبجد'.includes(last)) out.push(escapeHtml(`${SQ_LNAME[last]} الساكنة من حروف القلقلة (قطب جد): اجعل لها نبرة خفيفة عند سكونها.`));
+            if (last === 'ن' || last === 'م') out.push(escapeHtml(`${SQ_LNAME[last]} الساكنة قد تُدغم أو تُخفى بحسب الحرف الذي بعدها، فاستمع إلى المثال جيداً.`));
+            if (s.coda.length && s.coda[0] === s.on && s.type === 'CVC') out.push('هذا المقطع يأتي غالباً قبل حرف مشدد: الساكن هنا هو أول الحرفين المدغمين.');
+            if (s.wasl) out.push('🔗 هذا المقطع يتكوّن عند <b>وصل الكلمة بما بعدها</b>، فلا يظهر إذا وقفت على الكلمة.');
+            return out.map(x => `<p>${x}</p>`).join('');
+        }
+
+        // التشغيل: صوت المقطع مقتطعاً من كلمة حقيقية بصوت القارئ
+        function sqWordObj(wi) {
+            const [loc, text, ph] = SQ.words[wi]; const [s, a, n] = loc.split(':');
+            return { surah: s, ayah: a, position: parseInt(n, 10), location: loc, text, plainText: text, phoneticText: ph, pageNumber: (typeof locationToId !== 'undefined' && locationToId.get(loc)) ? pageOfWordId(locationToId.get(loc)) : null };
+        }
+        async function sqPlay(k, exi = 0, sess) {
+            if (!SQ) await sqBuild();
+            const s = SQ.map.get(k); if (!s || !s.ex.length) return false;
+            const wi = s.ex[Math.min(exi, s.ex.length - 1)], w = sqWordObj(wi);
+            const idx = SQ.words[wi][3].indexOf(k);
+            const own = !sess; sess = sess || startSession();
+            try { await loadWords(); } catch (e) {}
+            const b = await syllableBounds(w, currentReciter);
+            if (!b || !b.ranges[idx]) { if (own) endSession(sess); if (Date.now() - (sqPlay.errT || 0) > 15000) { sqPlay.errT = Date.now(); showToast('تعذّر تحميل الصوت. تحقق من الاتصال.', 'error'); } return false; }
+            const [a, z] = b.ranges[idx];
+            const ok = await playClip(`${w.surah}:${w.ayah}`, null, currentReciter, { startMs: Math.max(0, a - 40), endMs: z + 40, rate: 0.8 });
+            if (own) endSession(sess);
+            return ok;
+        }
+        function sqPlayWord(wi) { const w = sqWordObj(wi); playWordAction(`${w.surah}:${w.ayah}`, w.position, 1); }
+        function sqPhonHtml(wi, hk) {
+            const ks = SQ.words[wi][3];
+            return splitSyllables(SQ.words[wi][2]).map((x, i) => `<span class="${hk && ks[i] === hk ? 'sq-hl' : ''}">${escapeHtml(x)}</span>`).join('<i>-</i>');
+        }
+
+        // ===== الواجهة =====
+        let sqView = 'path', sqLetter = 'ب', sqOpenLv = null, sqTypeF = '';
+        function sqStatusCls(k, p) { const b = sqBox(k, p); return b >= 3 ? 'm' : b > 0 ? 'l' : ''; }
+        async function renderSylSection() {
+            const box = $('sylSection'); if (!box) return;
+            if (!SQ) { box.innerHTML = '<div class="sq-card sq-c">⏳ يجري تجهيز فهرس المقاطع من بيانات المصحف…</div>'; await sqBuild(); }
+            if (!SQ) { box.innerHTML = '<div class="sq-card sq-c">تعذّر تحميل بيانات النطق. تحقق من الاتصال ثم أعد المحاولة.</div>'; return; }
+            const p = sqProg(), cov = sqCoverage(p), due = sqDue(p).length, learned = Object.values(p).filter(v => v[0] > 0).length, path = sqPath();
+            const head = `<div class="sq-card">
+                <div class="sq-h1">🔤 المقاطع الصوتية</div>
+                <div class="sq-sub">كل كلمات المصحف مبنية من ${SQ.list.length.toLocaleString('ar')} مقطعاً. تعلّم المقاطع واحداً واحداً، فتقرأ بها أي كلمة.</div>
+                <div class="sq-cov"><div class="sq-bar"><i style="width:${(cov * 100).toFixed(1)}%"></i></div><div class="sq-covt">تعرف ${learned.toLocaleString('ar')} مقطعاً، تغطي <b>${(cov * 100).toFixed(1)}%</b> من نص القرآن</div></div>
+                <div class="sq-tabs">${[['path', '🧭 طريقي'], ['index', '🔠 الفهرس الأبجدي'], ['review', `🔁 المراجعة${due ? ` (${due})` : ''}`]].map(([v, n]) => `<button class="${sqView === v ? 'on' : ''}" onclick="sqView='${v}'; renderSylSection()">${n}</button>`).join('')}</div>
+            </div>`;
+            let body = '';
+            if (sqView === 'index') body = sqIndexHtml(p);
+            else if (sqView === 'review') body = `<div class="sq-card sq-c">${due ? `<div class="sq-big2">${due}</div><div>مقطعاً حان وقت مراجعته اليوم.</div><button class="sq-btn pri" onclick="sqStartReview()">ابدأ المراجعة</button>` : learned ? '✓ لا مراجعة اليوم. تابع طريقك لتتعلم مقاطع جديدة.' : 'تبدأ المراجعة بعد أن تتعلّم أول درس من «طريقي».'}</div>`;
+            else body = sqPathHtml(p, path);
+            box.innerHTML = head + body;
+        }
+        function sqPathHtml(p, path) {
+            const lv = sqLevels(path);
+            let next = null;
+            lv.some(l => l.lessons.some(ls => { if (ls.items.some(s => !sqBox(s.k, p))) { next = ls; return true; } return false; }));
+            if (sqOpenLv === null) sqOpenLv = next ? next.lv : 0;
+            const pick = `<div class="sq-card"><div class="sq-h2">اختر طريقك</div><div class="sq-paths">${Object.entries(SQ_PATHS).map(([k, v]) => `<button class="${path === k ? 'on' : ''}" onclick="sqSetPath('${k}')"><span class="i">${v.i}</span><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div></div>`;
+            const nx = next ? `<div class="sq-card sq-next"><div class="sq-h2">الدرس التالي</div><div class="sq-chips">${next.items.map(s => `<button class="sq-chip ${sqStatusCls(s.k, p)}" onclick="sqOpenCard('${s.k}')">${escapeHtml(sqDisp(s.k))}</button>`).join('')}</div><div class="sq-sub">هذه المقاطع تتكرر ${next.items.reduce((a, s) => a + s.c, 0).toLocaleString('ar')} مرة في القرآن (${(next.items.reduce((a, s) => a + s.c, 0) / SQ.tokens * 100).toFixed(1)}%).</div><button class="sq-btn pri" onclick="sqStartLesson('${next.id}')">▶ ابدأ الدرس</button></div>` : '<div class="sq-card sq-c">🎉 أتممت كل دروس هذا الطريق.</div>';
+            const lvHtml = lv.map((l, li) => {
+                const done = l.items.filter(s => sqBox(s.k, p) > 0).length, open = sqOpenLv === li;
+                return `<div class="sq-card sq-lv${open ? ' open' : ''}">
+                    <button class="sq-lvh" onclick="sqOpenLv=${open ? -1 : li}; renderSylSection()"><span class="n">${li + 1}</span><span class="t"><b>${escapeHtml(l.n)}</b><small>${done} من ${l.items.length} مقطعاً · ${l.lessons.length} درساً</small></span><span class="sq-mini"><i style="width:${(done / l.items.length * 100).toFixed(0)}%"></i></span></button>
+                    ${open ? `<div class="sq-lessons">${l.lessons.slice(0, 60).map((ls, i) => { const dn = ls.items.every(s => sqBox(s.k, p) > 0); return `<div class="sq-ls${dn ? ' done' : ''}${next && next.id === ls.id ? ' cur' : ''}"><div class="sq-chips">${ls.items.map(s => `<button class="sq-chip sm ${sqStatusCls(s.k, p)}" onclick="sqOpenCard('${s.k}')">${escapeHtml(sqDisp(s.k))}</button>`).join('')}</div><button class="sq-go" onclick="sqStartLesson('${ls.id}')">${dn ? '↻' : '▶'} ${i + 1}</button></div>`; }).join('')}${l.lessons.length > 60 ? `<div class="sq-sub">و${l.lessons.length - 60} درساً آخر تظهر كلما تقدّمت. تصفّح كل المقاطع من «الفهرس الأبجدي».</div>` : ''}</div>` : ''}
+                </div>`;
+            }).join('');
+            return pick + nx + lvHtml;
+        }
+        function sqSetPath(k) { try { localStorage.setItem('quranSylPath', k); } catch (e) {} sqOpenLv = null; renderSylSection(); }
+        function sqIndexHtml(p) {
+            const all = SQ.list.filter(s => s.on === sqLetter);
+            const bar = `<div class="sq-letters">${SQ_LET.map(L => `<button class="${L === sqLetter ? 'on' : ''}" onclick="sqLetter='${L}'; renderSylSection()">${L === 'ء' ? 'أ' : L}</button>`).join('')}</div>`;
+            const types = [['', 'الكل'], ['CV', 'قصيرة'], ['CVV', 'ممدودة'], ['CVC', 'مغلقة'], ['W', 'وقف'], ['L', 'وصل']];
+            const filt = `<div class="sq-tabs sm">${types.map(([k, n]) => `<button class="${sqTypeF === k ? 'on' : ''}" onclick="sqTypeF='${k}'; renderSylSection()">${n}</button>`).join('')}</div>`;
+            const groups = [['CV', 'المقاطع القصيرة'], ['CVV', 'المقاطع الممدودة'], ['CVC', 'المقاطع المغلقة'], ['W', 'مقاطع الوقف'], ['L', 'مقاطع الوصل']];
+            const inG = (s, g) => g === 'L' ? s.wasl : !s.wasl && (g === 'W' ? (s.type === 'CVVC' || s.type === 'CVCC') : s.type === g);
+            const html = groups.filter(([g]) => !sqTypeF || sqTypeF === g).map(([g, n]) => {
+                const items = all.filter(s => inG(s, g)).sort(sqAlphaCmp);
+                if (!items.length) return '';
+                return `<div class="sq-grp"><div class="sq-h3">${n} <small>${items.length}</small></div><div class="sq-chips st">${items.map(s => `<button class="sq-chip ${sqStatusCls(s.k, p)}" onclick="sqOpenCard('${s.k}')">${escapeHtml(sqDisp(s.k))}<small>${s.c.toLocaleString('ar')}</small></button>`).join('')}</div></div>`;
+            }).join('');
+            return `<div class="sq-card">${bar}<div class="sq-h2">${escapeHtml(SQ_LNAME[sqLetter] || sqLetter)}: ${all.length} مقطعاً</div>${filt}${html || '<div class="sq-sub">لا مقاطع من هذا النوع.</div>'}<div class="sq-legend"><span><i class="l"></i>تعلّمته</span><span><i class="m"></i>أتقنته</span><span><i></i>جديد</span> · الرقم الصغير: عدد مرات تكرار المقطع في القرآن</div></div>`;
+        }
+
+        // نافذة المقاطع (البطاقة والدروس)
+        function sqModal(html) {
+            let m = $('sqModal');
+            if (!m) { m = document.createElement('div'); m.id = 'sqModal'; m.innerHTML = '<div class="sq-mp" id="sqModalPanel"></div>'; m.addEventListener('click', e => { if (e.target === m) sqClose(); }); document.body.appendChild(m); }
+            $('sqModalPanel').innerHTML = `<button class="sq-x" onclick="sqClose()" aria-label="إغلاق">✕</button>` + html;
+            $('sqModalPanel').scrollTop = 0;
+            m.classList.add('on');
+        }
+        function sqClose() { const m = $('sqModal'); if (m) m.classList.remove('on'); try { stopAllAudio(); } catch (e) {} if (sqLessonSt) { sqLessonSt = null; } if (currentSection === 'syl') renderSylSection(); }
+        async function sqOpenCard(k) {
+            await sqBuild();
+            const s = SQ.map.get(k); if (!s) return;
+            const p = sqProg(), b = sqBox(k, p);
+            const ex = s.ex.map((wi, i) => `<div class="sq-ex"><button class="sq-exw" onclick="sqPlay('${k}', ${i})" title="اسمع المقطع من هذه الكلمة"><span class="w">${escapeHtml(SQ.words[wi][1])}</span><span class="ph">${sqPhonHtml(wi, k)}</span></button><div class="sq-exb"><button onclick="sqPlayWord(${wi})" title="اسمع الكلمة">🔊</button><button onclick="sqGoWord(${wi})" title="افتح موضعها في المصحف">📍</button></div><small>${escapeHtml(verseLabel(SQ.words[wi][0].split(':').slice(0, 2).join(':')))}</small></div>`).join('');
+            sqModal(`<div class="sq-cardh"><div class="sq-big">${escapeHtml(sqDisp(k))}</div><div class="sq-meta"><span>${escapeHtml(SQ_TYPES[s.type] ? SQ_TYPES[s.type].n : '')}</span><span>يتكرر ${s.c.toLocaleString('ar')} مرة</span><span>الترتيب ${s.rank.toLocaleString('ar')} في الانتشار</span>${b ? `<span class="ok">${b >= 3 ? 'أتقنته' : 'تعلّمته'}</span>` : ''}</div></div>
+                <div class="sq-row2"><button class="sq-btn pri" onclick="sqPlay('${k}')">▶ اسمع المقطع</button><button class="sq-btn out" onclick="sqRecToggle('${k}')" id="sqRecBtn">🎙 سجّل نطقك</button></div>
+                <div class="sq-row2"><button class="sq-btn out" onclick="sqRecCompare('${k}')">⇄ القارئ ثم أنا</button><button class="sq-btn out" onclick="sqClose(); mkLetter='${s.on === 'ء' ? 'ء' : s.on}'; mkMaddMode=false; showSection('makharij')">👄 مخرج ${escapeHtml(SQ_LNAME[s.on] || s.on)}</button></div>
+                <div class="sq-note" id="sqRecTx">سجّل نطقك للمقطع ثم قارنه بالقارئ. التسجيل يبقى على جهازك فقط.</div>
+                <div class="sq-exp">${sqExplain(s)}</div>
+                <div class="sq-h3">كلمات من المصحف فيها «${escapeHtml(sqDisp(k))}»</div>
+                <div class="sq-sub">اضغط الكلمة لتسمع المقطع وحده منها، و🔊 لتسمع الكلمة كاملة.</div>
+                <div class="sq-exs">${ex}</div>
+                <div class="sq-row2"><button class="sq-btn out" onclick="sqGrade('${k}', false); sqOpenCard('${k}')">🔁 أحتاج مراجعته</button><button class="sq-btn pri" onclick="sqGrade('${k}', true); sqOpenCard('${k}'); showToast('✓ سُجّل تقدّمك', 'success')">✓ عرفته</button></div>`);
+        }
+        async function sqGoWord(wi) {
+            const w = sqWordObj(wi); sqClose();
+            if (appMode !== 'syl' && appMode !== 'train') applyMode('syl');
+            showSection('mushaf');
+            await goToVerse(parseInt(w.surah, 10), parseInt(w.ayah, 10));
+            const bx = document.querySelector(`#wordsGridContainer .word-box[data-location="${w.location}"]`);
+            if (bx) { bx.classList.add('flash-ayah'); bx.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        }
+
+        // تسجيل نطق المقطع ومقارنته
+        let sqRec = null;
+        async function sqRecToggle(k) {
+            if (sqRec) { try { sqRec.rec.stop(); } catch (e) {} return; }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return showToast('هذا المتصفح لا يدعم التسجيل', 'error');
+            let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return showToast('لم يُسمح باستخدام الميكروفون. فعّله من إعدادات المتصفح.', 'error'); }
+            try { stopAllAudio(); } catch (e) {}
+            const rec = new MediaRecorder(stream), chunks = [], t0 = Date.now();
+            sqRec = { rec };
+            rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+            rec.onstop = async () => {
+                stream.getTracks().forEach(t => t.stop()); sqRec = null;
+                const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' }), d = (Date.now() - t0) / 1000;
+                const btn = $('sqRecBtn'); if (btn) btn.textContent = '🎙 سجّل نطقك';
+                if (d < 0.3 || !blob.size) return showToast('التسجيل قصير جداً', 'info');
+                try { await suRecPut({ k: 'syl:' + k, blob, d, t: Date.now() }); } catch (e) { return showToast('تعذّر حفظ التسجيل', 'error'); }
+                const tx = $('sqRecTx'); if (tx) tx.textContent = '✓ حُفظ تسجيلك. اضغط «القارئ ثم أنا» لتقارن.';
+            };
+            rec.start();
+            const btn = $('sqRecBtn'); if (btn) btn.textContent = '■ أوقف التسجيل';
+            const tx = $('sqRecTx'); if (tx) tx.textContent = '● يسجّل الآن… انطق المقطع ثم اضغط «أوقف».';
+            setTimeout(() => { if (sqRec && sqRec.rec === rec) try { rec.stop(); } catch (e) {} }, 15000);
+        }
+        async function sqRecCompare(k) {
+            const r = await suRecGet('syl:' + k);
+            const s = startSession();
+            await sqPlay(k, 0, s);
+            if (s.cancelled) return;
+            await waitInSession(s, 500);
+            endSession(s);
+            if (!r) return showToast('سجّل نطقك أولاً بزر «سجّل نطقك».', 'info');
+            const a = new Audio(URL.createObjectURL(r.blob)); a.play().catch(() => {});
+        }
+
+        // الدرس: تعرّف ← اسمع واختر ← اقرأ كلمات
+        let sqLessonSt = null;
+        function sqFindLesson(id) { const path = id.split('-')[0]; for (const l of sqLevels(path)) for (const ls of l.lessons) if (ls.id === id) return ls; return null; }
+        async function sqStartLesson(id) {
+            await sqBuild();
+            const ls = sqFindLesson(id); if (!ls) return;
+            sqLessonSt = { id, items: ls.items.map(s => s.k), step: 'learn', i: 0, q: [], qi: 0, ok: {}, bad: {} };
+            sqLessonRender();
+        }
+        function sqShuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+        function sqLessonRender() {
+            const st = sqLessonSt; if (!st) return;
+            const n = st.items.length, prog = `<div class="sq-steps">${[['learn', '١ تعرّف'], ['quiz', '٢ اسمع واختر'], ['read', '٣ اقرأ كلمات']].map(([k, t]) => `<span class="${st.step === k ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+            if (st.step === 'learn') {
+                const k = st.items[st.i], s = SQ.map.get(k);
+                sqModal(`${prog}<div class="sq-sub">المقطع ${st.i + 1} من ${n}</div><div class="sq-big">${escapeHtml(sqDisp(k))}</div>
+                    <div class="sq-row2"><button class="sq-btn pri" onclick="sqPlay('${k}')">▶ اسمع</button><button class="sq-btn out" onclick="sqPlay('${k}', 1)">▶ من كلمة أخرى</button></div>
+                    <div class="sq-note">استمع، ثم انطق المقطع بصوتك ثلاث مرات.</div>
+                    <div class="sq-exp">${sqExplain(s)}</div>
+                    <div class="sq-exs">${s.ex.slice(0, 3).map((wi, i) => `<div class="sq-ex"><button class="sq-exw" onclick="sqPlay('${k}', ${i})"><span class="w">${escapeHtml(SQ.words[wi][1])}</span><span class="ph">${sqPhonHtml(wi, k)}</span></button><div class="sq-exb"><button onclick="sqPlayWord(${wi})">🔊</button></div></div>`).join('')}</div>
+                    <div class="sq-row2">${st.i ? `<button class="sq-btn out" onclick="sqLessonSt.i--; sqLessonRender()">→ السابق</button>` : '<span></span>'}<button class="sq-btn pri" onclick="sqLessonNext()">${st.i + 1 < n ? 'التالي ←' : 'إلى التمرين ←'}</button></div>`);
+                setTimeout(() => { if (sqLessonSt === st && st.step === 'learn') sqPlay(k); }, 250);
+                return;
+            }
+            if (st.step === 'quiz') {
+                if (st.qi >= st.q.length) { if (st.review) return sqLessonFinish(); st.step = 'read'; return sqLessonRender(); }
+                const k = st.q[st.qi];
+                const pool = st.items.length >= 4 ? st.items : [...st.items, ...SQ.byFreq.slice(0, 30).map(s => s.k)];
+                const opts = sqShuffle([k, ...sqShuffle(pool.filter(x => x !== k)).slice(0, 3)]);
+                st.cur = { k, opts, answered: false };
+                sqModal(`${prog}<div class="sq-sub">السؤال ${st.qi + 1} من ${st.q.length}</div><div class="sq-h2 sq-c">اسمع، ثم اختر المقطع الذي سمعته</div>
+                    <button class="sq-btn pri sq-listen" onclick="sqPlay('${k}', ${st.qi % 3})">🔊 اسمع مرة أخرى</button>
+                    <div class="sq-opts">${opts.map((o, i) => `<button id="sqo${i}" onclick="sqAnswer(${i})">${escapeHtml(sqDisp(o))}</button>`).join('')}</div>
+                    <div class="sq-note" id="sqFb">إن لم يعمل الصوت، اقرأ المقاطع واختر ما تظنه صحيحاً، ثم اسمعه للتأكد.</div>`);
+                setTimeout(() => { if (sqLessonSt === st && st.cur && st.cur.k === k) sqPlay(k, st.qi % 3); }, 250);
+                return;
+            }
+            if (st.step === 'read') {
+                const p = sqProg(), known = new Set(Object.keys(p).filter(x => p[x][0] > 0)); st.items.forEach(x => known.add(x));
+                const lesson = new Set(st.items), seen = new Set(), words = [];
+                for (let wi = 0; wi < SQ.words.length && words.length < 8; wi++) {
+                    const w = SQ.words[wi]; if (w[3].length < 2 || seen.has(w[1])) continue;
+                    if (w[3].every(x => known.has(x)) && w[3].some(x => lesson.has(x))) { seen.add(w[1]); words.push(wi); }
+                }
+                st.words = words;
+                sqModal(`${prog}<div class="sq-h2 sq-c">اقرأ هذه الكلمات من المصحف</div>
+                    <div class="sq-sub sq-c">${words.length ? 'كلها مبنية من مقاطع تعرفها الآن. اقرأ الكلمة أولاً، ثم اضغطها لتسمعها وتتأكد.' : 'لا كلمات مبنية من مقاطعك فقط بعد. تعلّم دروساً أخرى لتظهر الكلمات هنا.'}</div>
+                    <div class="sq-readw">${words.map(wi => `<button onclick="sqPlayWord(${wi}); this.classList.add('shown')"><span class="w">${escapeHtml(SQ.words[wi][1])}</span><span class="ph">${sqPhonHtml(wi)}</span></button>`).join('')}</div>
+                    <button class="sq-btn pri" onclick="sqLessonFinish()">✓ أنهيت الدرس</button>`);
+            }
+        }
+        function sqLessonNext() {
+            const st = sqLessonSt; if (!st) return;
+            if (st.i + 1 < st.items.length) { st.i++; return sqLessonRender(); }
+            st.step = 'quiz'; st.q = sqShuffle(st.items); st.qi = 0; sqLessonRender();
+        }
+        function sqAnswer(i) {
+            const st = sqLessonSt; if (!st || !st.cur || st.cur.answered) return;
+            const c = st.cur; c.answered = true;
+            const ok = c.opts[i] === c.k;
+            (ok ? st.ok : st.bad)[c.k] = 1;
+            c.opts.forEach((o, j) => { const b = $('sqo' + j); if (b) b.classList.add(o === c.k ? 'good' : j === i ? 'bad' : 'dim'); });
+            const fb = $('sqFb'); if (fb) fb.innerHTML = `${ok ? '✓ أحسنت' : `✗ الصحيح «${escapeHtml(sqDisp(c.k))}»`} <button class="sq-btn pri sm" onclick="sqLessonSt.qi++; sqLessonRender()">${st.qi + 1 < st.q.length ? 'التالي ←' : 'إلى القراءة ←'}</button>`;
+            if (!ok) st.q.push(c.k);
+        }
+        function sqLessonFinish() {
+            const st = sqLessonSt; if (!st) return;
+            const p = sqProg();
+            if (st.review) st.items.forEach(k => sqGrade(k, !st.bad[k], p));
+            else st.items.forEach(k => { const b = p[k] ? p[k][0] : 0; if (!b) p[k] = [st.bad[k] ? 1 : 2, Date.now() + SQ_GAP[st.bad[k] ? 1 : 2] * 864e5]; });
+            sqSaveProg(p);
+            const cov = sqCoverage(p);
+            sqLessonSt = null;
+            sqModal(`<div class="sq-big">🎉</div><div class="sq-h2 sq-c">${st.review ? 'أنهيت المراجعة' : 'أنهيت الدرس'}</div><div class="sq-c">مقاطعك الآن تغطي <b>${(cov * 100).toFixed(1)}%</b> من نص القرآن.</div><div class="sq-row2"><button class="sq-btn out" onclick="sqClose()">رجوع</button><button class="sq-btn pri" onclick="sqClose(); sqNextLesson()">الدرس التالي ←</button></div>`);
+        }
+        function sqNextLesson() {
+            const p = sqProg();
+            for (const l of sqLevels(sqPath())) for (const ls of l.lessons) if (ls.items.some(s => !sqBox(s.k, p))) return sqStartLesson(ls.id);
+        }
+        async function sqStartReview() {
+            await sqBuild();
+            const due = sqShuffle(sqDue(sqProg()).filter(k => SQ.map.has(k))).slice(0, 12);
+            if (!due.length) return showToast('لا مراجعة اليوم ✓', 'info');
+            sqLessonSt = { id: 'review', review: true, items: due, step: 'quiz', q: due.slice(), qi: 0, ok: {}, bad: {} };
+            sqLessonRender();
+        }
+
+        // ===== تثبيت المستوى الجديد في الواجهات =====
+        (function sqInstall() {
+            MODES.syl = { n: 'المقاطع', icon: '🔤', lines: ['phonetic'], sections: ['syl', 'mushaf', 'makharij'], home: 'syl' };
+            SU_TABS.syl = [['syl', '🔤 المقاطع'], ['mushaf', '📖 المصحف'], ['makharij', '👄 المخارج']];
+            START_GUIDE.syl = ['اختر طريقك: «من الأسهل إلى الأصعب» أو «الأكثر انتشاراً في القرآن».',
+                'اضغط «ابدأ الدرس»: تتعرّف على ثمانية مقاطع، وتسمع كل مقطع بصوت القارئ مقتطعاً من كلمة حقيقية.',
+                'ثم «اسمع واختر»: تسمع المقطع وتختار كتابته، ثم تقرأ كلمات من المصحف مبنية من مقاطع تعرفها.',
+                'تصفّح كل مقاطع المصحف مرتبة أبجدياً من «الفهرس الأبجدي»، واضغط أي مقطع لترى شرحه وكلماته ومخرج حرفه.',
+                'عد كل يوم إلى «المراجعة»: تعود إليك المقاطع بعد يوم، ثم 3 أيام، ثم أسبوع…',
+                'في «المصحف» يظهر سطر النطق المقطعي تحت كل كلمة، واضغطه لتسمع مقاطعها واحداً واحداً.'];
+            // القسم والأزرار
+            const mk = $('makharijSection');
+            if (mk && !$('sylSection')) { const sec = document.createElement('section'); sec.id = 'sylSection'; sec.dataset.modes = 'syl'; sec.className = 'hidden flex flex-col gap-3'; mk.parentNode.insertBefore(sec, mk.nextSibling); }
+            document.querySelectorAll('[data-modes~="train"]').forEach(el => { if (el.id === 'makharijSection' || el.dataset.sec === 'makharij') el.dataset.modes += ' syl'; });
+            const nav = $('mainNav'), mkTab = nav && nav.querySelector('.nav-tab[data-sec="makharij"]');
+            if (mkTab && !nav.querySelector('[data-sec="syl"]')) { const b = document.createElement('button'); b.dataset.sec = 'syl'; b.dataset.modes = 'syl'; b.setAttribute('onclick', "showSection('syl')"); b.className = 'nav-tab bg-white border border-stone-200 rounded-xl px-3 py-2 text-sm font-bold'; b.textContent = '🔤 المقاطع'; mkTab.parentNode.insertBefore(b, mkTab); }
+            const sn = $('suNav'), snTj = sn && sn.querySelector('[data-m="tajweed"]');
+            if (snTj && !sn.querySelector('[data-m="syl"]')) { const b = document.createElement('button'); b.dataset.m = 'syl'; b.setAttribute('onclick', "suGo('syl')"); b.innerHTML = '<span class="i">🔤</span>المقاطع'; snTj.parentNode.insertBefore(b, snTj); }
+            const ss = document.querySelector('#suStart button[onclick="suStartPick(\'tajweed\')"]');
+            if (ss) { const b = document.createElement('button'); b.className = 'su-btn big out'; b.setAttribute('onclick', "suStartPick('syl')"); b.innerHTML = '<span class="i">🔤</span>المقاطع<span class="desc">لبنات كل كلمة</span>'; ss.parentNode.insertBefore(b, ss); }
+            const mg = document.querySelector('#modeChooser .mode-grid');
+            if (mg) { const b = document.createElement('button'); b.className = 'mode-card text-right bg-white rounded-3xl border-2 border-rose-200 p-5 flex flex-col gap-3'; b.setAttribute('onclick', "chooseMode('syl')"); b.innerHTML = `<div class="text-4xl">🔤</div><div class="text-xl font-bold text-rose-900">المقاطع</div><div class="text-sm text-stone-600 leading-7">كل مقاطع المصحف الصوتية مرتبة، مع طريقين للتعلّم: من الأسهل، أو الأكثر انتشاراً. تتعلم المقطع بصوت القارئ، ثم تقرأ به كلمات القرآن.</div><div class="text-center bg-rose-50 rounded-xl py-2 text-2xl" style="font-family:'Amiri',serif">بِسْ · مِلْ · لَاا · هِرْ</div><span class="mode-pill bg-rose-100 text-rose-900 self-start">مقاطع · استماع · قراءة · مراجعة</span>`; mg.appendChild(b); }
+            // التنقل
+            const _ss = showSection;
+            showSection = function (sec) {
+                const r = _ss.apply(this, arguments);
+                const el = $('sylSection');
+                if (el) { el.classList.toggle('hidden', currentSection !== 'syl'); if (currentSection === 'syl') renderSylSection(); }
+                return r;
+            };
+            const _am = applyMode;
+            applyMode = function (mode) {
+                const r = _am.apply(this, arguments);
+                if (appMode === 'syl') { const tab = document.querySelector('#mainNav .nav-tab[data-sec="mushaf"]'); if (tab) tab.textContent = '📖 المصحف مع المقاطع'; }
+                return r;
+            };
+            // سطر المقاطع في المصحف: كل مقطع يفتح بطاقته
+            const _oss = openSyllableSheet;
+            openSyllableSheet = function (word) {
+                const r = _oss.apply(this, arguments);
+                const syls = splitSyllables(word && word.phoneticText);
+                const note = $('sylNote');
+                if (note && syls.length) {
+                    let row = $('sqSylLinks'); if (!row) { row = document.createElement('div'); row.id = 'sqSylLinks'; row.className = 'sq-links'; note.parentNode.insertBefore(row, note.nextSibling); }
+                    row.innerHTML = '<span>📇 بطاقة المقطع:</span>' + syls.map(x => { const k = sqNorm(x); return `<button onclick="closeSyllableSheet(); sqOpenCard('${k.replace(/'/g, '')}')">${escapeHtml(sqDisp(k))}</button>`; }).join('');
+                }
+                return r;
+            };
+        })();
+
+        // =====================================================================
+        // v118) الكراسات: ترتيب حسب الجزء والأحدث أولاً، وتصحيحات الشيخ بالمقاطع والتسجيل
+        // =====================================================================
+        function bkSort() { try { return localStorage.getItem('quranBookSort') || 'juz'; } catch (e) { return 'juz'; } }
+        function bkSetSort(v) { try { localStorage.setItem('quranBookSort', v); } catch (e) {} renderBooks(); }
+        function bkTime(w) { return String(w.noteDate && w.noteDate > String(w.addedAt).slice(0, 10) ? w.noteDate : w.addedAt || ''); }
+        function bkJuz(w) { return w.pageNumber ? suJuzOfPage(w.pageNumber) : 0; }
+
+        renderBooks = function () {
+            const container = $('booksContainer');
+            ['practice', 'sheikh'].forEach(t => $(`bookCount-${t}`).textContent = getList(t).length);
+            bkEnsureSortUi();
+            const q = ($('booksSearch').value || '').trim();
+            let items = getList(activeBookTab);
+            if (q) items = items.filter(w => [w.plainText, w.phoneticText, w.ruleText, w.note, getSurahName(w.surah), w.location].join(' ').includes(q));
+            const isSheikh = activeBookTab === 'sheikh', mode = bkSort();
+            const newest = (a, b) => bkTime(b).localeCompare(bkTime(a));
+            items.sort((a, b) => (isSheikh ? Number(a.done) - Number(b.done) : 0) || newest(a, b));
+            if (!items.length) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-stone-500 font-bold">${q ? 'لا نتائج للبحث.' : isSheikh
+                    ? 'لا توجد تصحيحات بعد. اضغط ضغطاً مطولاً على كلمة واختر «إضافة إلى تصحيحات الشيخ»، ثم حدّد المقطع الذي فيه الخطأ وسجّل التصحيح بصوتك أو بصوت الشيخ.'
+                    : 'لا توجد كلمات بعد. اضغط بالزر الأيمن (أو ضغطاً مطولاً) على أي كلمة واختر «إضافة إلى تدريباتي».'}</div>`;
+                return;
+            }
+            let groups = [[null, items]];
+            if (mode === 'juz') {
+                const m = new Map();
+                items.forEach(w => { const j = bkJuz(w); if (!m.has(j)) m.set(j, []); m.get(j).push(w); });
+                groups = [...m.entries()];   // الترتيب حسب أحدث كلمة في كل جزء: الأحدث في أول الصفحة
+            }
+            container.innerHTML = groups.map(([j, arr]) => (j !== null ? `<div class="col-span-full bk-juz"><b>${j ? 'الجزء ' + j : 'بلا جزء'}</b><span>${arr.length} ${arr.length > 10 ? 'كلمة' : 'كلمات'}</span></div>` : '') + arr.map(w => bkCardHtml(w, isSheikh)).join('')).join('');
+            if (isSheikh) bkDecorateSheikh();
+        };
+        function bkEnsureSortUi() {
+            if ($('bkSortSel')) { $('bkSortSel').value = bkSort(); return; }
+            const s = $('booksSearch'); if (!s) return;
+            const sel = document.createElement('select'); sel.id = 'bkSortSel'; sel.className = 'border border-stone-300 rounded-lg p-2 text-xs font-bold outline-none';
+            sel.innerHTML = '<option value="juz">حسب الجزء (الأحدث أولاً)</option><option value="new">الأحدث أولاً</option>';
+            sel.value = bkSort(); sel.onchange = () => bkSetSort(sel.value);
+            s.parentNode.insertBefore(sel, s.nextSibling);
+        }
+        function bkCardHtml(w, isSheikh) {
+            const font = w.pageNumber ? ensureFontLoaded(w.pageNumber) : 'Amiri';
+            const loc = escapeHtml(w.location);
+            const glyph = w.pageNumber && w.text ? `<span class="quran-glyph text-5xl text-stone-900 leading-normal" style="font-family:'${font}','Amiri',serif;">${escapeHtml(w.text)}</span>` : '';
+            const added = String(w.addedAt || '').slice(0, 10);
+            return `
+                <div class="bg-white p-4 rounded-xl border ${isSheikh ? (w.done ? 'border-emerald-300 opacity-70' : 'border-teal-300') : 'border-stone-200'} shadow-sm flex flex-col gap-2 relative group" data-loc="${loc}">
+                    <button onclick="removeListItem('${loc}')" class="absolute top-2 left-2 text-red-400 hover:text-red-600 font-bold" title="حذف">✕</button>
+                    ${added ? `<span class="absolute top-2 right-3 text-[10px] text-stone-400 font-bold">${escapeHtml(added)}</span>` : ''}
+                    <div class="text-center pb-2 border-b border-stone-100">
+                        ${glyph}
+                        ${w.plainText ? `<div class="text-xl font-bold text-stone-700" style="font-family:'Amiri'">${escapeHtml(w.plainText)}</div>` : ''}
+                    </div>
+                    <div class="flex flex-col gap-1 text-sm">
+                        <div class="flex justify-between items-center bg-amber-50 p-2 rounded-lg border border-amber-200"><span class="text-amber-900 font-bold">النطق:</span><span class="font-bold text-stone-900 text-lg" style="font-family:'Amiri'">${bkPhonHtml(w)}</span></div>
+                        <div class="flex justify-between gap-2"><span class="text-stone-500 font-bold shrink-0">الحكم:</span><span class="font-bold text-emerald-700 text-left" style="font-family:'Scheherazade New'">${escapeHtml(w.ruleText)}</span></div>
+                        <div class="flex justify-between items-center pt-2 border-t border-stone-100">
+                            <button onclick="goToBookWord('${loc}')" class="text-xs text-indigo-700 font-bold hover:underline">📍 ${escapeHtml(verseLabel(`${w.surah}:${w.ayah}`))}</button>
+                            <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md">${w.pageNumber ? 'ج ' + suJuzOfPage(w.pageNumber) + ' · ' : ''}صفحة ${w.pageNumber || '؟'}</span>
+                        </div>
+                    </div>
+                    ${isSheikh ? `
+                    <div class="bg-teal-50 border border-teal-200 rounded-lg p-2 flex flex-col gap-1 bk-sh">
+                        <div class="flex justify-between items-center"><span class="text-xs font-bold text-teal-900">🧑‍🏫 توصية الشيخ ${w.noteDate ? `<span class="text-[10px] text-stone-500">(${escapeHtml(w.noteDate)})</span>` : ''}</span>
+                        <label class="text-xs font-bold text-emerald-700 flex items-center gap-1 cursor-pointer"><input type="checkbox" ${w.done ? 'checked' : ''} onchange="updateListItem('sheikh','${loc}',{done:this.checked}); renderBooks();" class="accent-emerald-600"> تم الضبط</label></div>
+                        <textarea rows="2" class="w-full border border-teal-200 rounded p-1.5 text-sm outline-none" placeholder="اكتب توصية الشيخ..." onchange="updateListItem('sheikh','${loc}',{note:this.value, noteDate:'${dateStamp().date}'})">${escapeHtml(w.note)}</textarea>
+                    </div>` : ''}
+                    <div class="flex flex-wrap items-center gap-1.5 justify-center bg-stone-50 p-2 rounded-lg border border-stone-100">
+                        <select id="rep_${loc.replace(/:/g, '_')}" class="border border-stone-300 rounded p-1 text-xs">
+                            ${[1, 3, 5, 10].map(n => `<option value="${n}" ${n === settings.wordRepeat ? 'selected' : ''}>${n}x</option>`).join('')}
+                        </select>
+                        <button onclick="playBookWord('${loc}')" class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold">▶️ استماع</button>
+                        <button onclick="stopAllAudio()" class="bg-red-100 hover:bg-red-200 text-red-700 px-2 py-1.5 rounded-lg text-xs font-bold" title="إيقاف">⏹️</button>
+                        <button onclick="bookWordAction('${loc}','rules')" class="bg-stone-200 hover:bg-stone-300 text-stone-800 px-2 py-1.5 rounded-lg text-xs font-bold" title="شرح الأحكام">📖</button>
+                        <button onclick="bookWordAction('${loc}','ai')" class="bg-violet-100 hover:bg-violet-200 text-violet-800 px-2 py-1.5 rounded-lg text-xs font-bold" title="اسأل الذكاء الاصطناعي">🤖</button>
+                        <button onclick="moveListItem('${loc}')" class="bg-stone-200 hover:bg-stone-300 text-stone-700 px-2 py-1.5 rounded-lg text-[11px] font-bold" title="نقل للقائمة الأخرى">⇄ ${isSheikh ? 'تدريباتي' : 'الشيخ'}</button>
+                    </div>
+                </div>`;
+        }
+        function bkPhonHtml(w) {
+            const syls = splitSyllables(w.phoneticText);
+            if (!syls.length) return escapeHtml(w.phoneticText || '-');
+            const sel = new Set(w.syls || []);
+            return syls.map((x, i) => `<span class="${sel.has(i) ? 'bk-bad' : ''}">${escapeHtml(x)}</span>`).join(' - ');
+        }
+        function bkDecorateSheikh() {
+            document.querySelectorAll('#booksContainer [data-loc] .bk-sh').forEach(box => {
+                const loc = box.closest('[data-loc]').dataset.loc, it = findListItem('sheikh', loc); if (!it) return;
+                const syls = splitSyllables(it.phoneticText), sel = it.syls || [], recs = it.recs || [];
+                const d = document.createElement('div'); d.className = 'flex flex-col gap-1';
+                d.innerHTML = `${sel.length ? `<div class="text-xs font-bold text-red-700">⚠️ موضع الخطأ: ${sel.map(i => `<span class="bk-bad">${escapeHtml(syls[i] || '')}</span>`).join(' ، ')}</div>` : ''}
+                    ${recs.map((r, i) => `<div class="flex items-center gap-1 text-xs"><button class="bg-white border border-teal-300 rounded-lg px-2 py-1 font-bold text-teal-800" onclick="shPlay('${r.k}')">▶ ${r.who === 'me' ? '🙋 خطئي' : '🧑‍🏫 تصحيح الشيخ'}</button><span class="text-stone-500">${Math.round(r.d || 0)} ث · ${escapeHtml(String(r.date || ''))}</span><button class="mr-auto text-red-400 font-bold" onclick="shDelRec('${escapeHtml(loc)}', ${i})" title="حذف التسجيل">🗑</button></div>`).join('')}
+                    <button class="text-xs font-bold text-teal-800 bg-white border border-teal-300 rounded-lg py-1.5" onclick="shOpenDlg(null, '${escapeHtml(loc)}')">✏️ موضع الخطأ والتسجيلات</button>`;
+                box.appendChild(d);
+            });
+        }
+
+        // نافذة إضافة تصحيح الشيخ: اختيار المقطع، والملاحظة، والتسجيل الصوتي
+        let shDlg = null, shRecSt = null, shAudio = null;
+        function shOpenDlg(word, loc) {
+            let it = loc ? findListItem('sheikh', loc) : null;
+            const w = it || word; if (!w) return;
+            shDlg = { word: w, loc: w.location, existing: !!it, syls: new Set(it && it.syls || []), recs: [], note: '' };
+            let m = $('shDlg');
+            if (!m) { m = document.createElement('div'); m.id = 'shDlg'; m.addEventListener('click', e => { if (e.target === m) shCloseDlg(); }); document.body.appendChild(m); }
+            shRender();
+            m.classList.add('on');
+        }
+        function shRender() {
+            const st = shDlg; if (!st) return;
+            const w = st.word, syls = splitSyllables(w.phoneticText), it = findListItem('sheikh', st.loc);
+            const old = (it && it.recs) || [];
+            $('shDlg').innerHTML = `<div class="sh-p">
+                <button class="sq-x" onclick="shCloseDlg()" aria-label="إغلاق">✕</button>
+                <div class="sq-h2">🧑‍🏫 تصحيح الشيخ</div>
+                <div class="sq-c" style="font-family:'Amiri',serif;font-size:30px;font-weight:700">${escapeHtml(w.plainText || w.text || '')}</div>
+                <div class="sq-sub sq-c">${escapeHtml(verseLabel(`${w.surah}:${w.ayah}`))} · الكلمة ${w.position}</div>
+                <div class="sq-h3">١. أين الخطأ؟ اختر المقطع (أو أكثر)</div>
+                ${syls.length ? `<div class="sq-chips">${syls.map((x, i) => `<button class="sq-chip ${st.syls.has(i) ? 'bad' : ''}" onclick="shToggleSyl(${i})">${escapeHtml(x)}</button>`).join('')}<button class="sq-chip ${st.syls.size ? '' : 'on'}" onclick="shDlg.syls.clear(); shRender()">الكلمة كلها</button></div>` : '<div class="sq-sub">لا يوجد تقسيم مقطعي لهذه الكلمة.</div>'}
+                <div class="sq-h3">٢. ملاحظة الشيخ</div>
+                <textarea id="shNote" rows="2" class="sh-ta" placeholder="مثلاً: أطل الغنة، انتبه للقلقلة، لا تفخّم الراء...">${escapeHtml(st.note || ($('ctxSheikhNote') && !st.existing ? $('ctxSheikhNote').value : ''))}</textarea>
+                <div class="sq-h3">٣. تسجيل صوتي (اختياري)</div>
+                <div class="sq-row2"><button class="sq-btn ${shRecSt && shRecSt.who === 'sheikh' ? 'rec' : 'out'}" onclick="shRecToggle('sheikh')">${shRecSt && shRecSt.who === 'sheikh' ? '■ أوقف' : '🎙 تصحيح الشيخ'}</button><button class="sq-btn ${shRecSt && shRecSt.who === 'me' ? 'rec' : 'out'}" onclick="shRecToggle('me')">${shRecSt && shRecSt.who === 'me' ? '■ أوقف' : '🎙 خطئي كما قرأته'}</button></div>
+                <div class="sq-note" id="shRecTx">${shRecSt ? '● يسجّل الآن…' : 'سجّل صوت الشيخ وهو يصحّح، أو قراءتك الخاطئة لتتذكرها. التسجيل يبقى على جهازك.'}</div>
+                ${[...old.map(r => ({ ...r, saved: true })), ...st.recs].map(r => `<div class="flex items-center gap-2 text-sm font-bold mb-1"><button class="sq-chip sm" onclick="shPlay('${r.k}')">▶ ${r.who === 'me' ? '🙋 خطئي' : '🧑‍🏫 تصحيح الشيخ'}</button><span class="sq-sub">${Math.round(r.d)} ث${r.saved ? '' : ' · جديد'}</span></div>`).join('')}
+                <button class="sq-btn pri" onclick="shSave()">✓ ${st.existing ? 'حفظ التعديل' : 'أضف إلى تصحيحات الشيخ'}</button>
+            </div>`;
+        }
+        function shToggleSyl(i) { const s = shDlg.syls; s.has(i) ? s.delete(i) : s.add(i); shDlg.note = ($('shNote') || {}).value || ''; shRender(); }
+        async function shRecToggle(who) {
+            if (shRecSt) { try { shRecSt.rec.stop(); } catch (e) {} return; }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return showToast('هذا المتصفح لا يدعم التسجيل', 'error');
+            let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return showToast('لم يُسمح باستخدام الميكروفون. فعّله من إعدادات المتصفح.', 'error'); }
+            try { stopAllAudio(); } catch (e) {}
+            shDlg.note = ($('shNote') || {}).value || '';
+            const rec = new MediaRecorder(stream), chunks = [], t0 = Date.now(), st = shDlg;
+            shRecSt = { rec, who };
+            rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+            rec.onstop = async () => {
+                stream.getTracks().forEach(t => t.stop()); shRecSt = null;
+                const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' }), d = (Date.now() - t0) / 1000;
+                if (d >= 0.5 && blob.size) {
+                    const k = `sh:${st.loc}:${Date.now()}`;
+                    try { await suRecPut({ k, blob, d, t: Date.now() }); st.recs.push({ k, who, d, date: dateStamp().date }); } catch (e) { showToast('تعذّر حفظ التسجيل', 'error'); }
+                } else showToast('التسجيل قصير جداً', 'info');
+                if (shDlg === st) { st.note = ($('shNote') || {}).value || st.note; shRender(); }
+            };
+            rec.start();
+            shRender();
+            setTimeout(() => { if (shRecSt && shRecSt.rec === rec) try { rec.stop(); } catch (e) {} }, 120000);
+        }
+        async function shPlay(k) {
+            const r = await suRecGet(k); if (!r) return showToast('التسجيل غير موجود على هذا الجهاز', 'error');
+            try { stopAllAudio(); } catch (e) {}
+            if (shAudio) { shAudio.pause(); URL.revokeObjectURL(shAudio.src); }
+            shAudio = new Audio(URL.createObjectURL(r.blob)); shAudio.play().catch(() => showToast('تعذّر تشغيل التسجيل', 'error'));
+        }
+        function shSave() {
+            const st = shDlg; if (!st) return;
+            if (shRecSt) try { shRecSt.rec.stop(); } catch (e) {}
+            const note = (($('shNote') || {}).value || '').trim();
+            const syls = [...st.syls].sort((a, b) => a - b), sylT = splitSyllables(st.word.phoneticText);
+            if (!st.existing) {
+                const full = note || (syls.length ? `الخطأ في: ${syls.map(i => sylT[i]).join('، ')}` : '');
+                addWordToList('sheikh', st.word, full);
+            }
+            const items = getList('sheikh'), it = items.find(w => w.location === st.loc);
+            if (it) {
+                it.syls = syls;
+                it.recs = [...(it.recs || []), ...st.recs];
+                if (st.existing && note !== (it.note || '')) { it.note = note; it.noteDate = dateStamp().date; }
+                if (st.recs.length || syls.length) it.done = false;
+                setList('sheikh', items);
+            }
+            shCloseDlg(true);
+            if (st.existing) showToast('حُفظ التصحيح 🧑‍🏫', 'success');
+            if (!$('booksModal').classList.contains('hidden')) renderBooks();
+        }
+        function shCloseDlg(saved) {
+            if (shRecSt) try { shRecSt.rec.stop(); } catch (e) {}
+            const st = shDlg; shDlg = null;
+            if (!saved && st) st.recs.forEach(r => suRecDel(r.k).catch(() => {}));
+            const m = $('shDlg'); if (m) m.classList.remove('on');
+        }
+        function shDelRec(loc, i) {
+            const items = getList('sheikh'), it = items.find(w => w.location === loc); if (!it || !it.recs) return;
+            const r = it.recs.splice(i, 1)[0]; if (r) suRecDel(r.k).catch(() => {});
+            setList('sheikh', items); renderBooks();
+        }
+        (function shInstall() {
+            const _ac = addContextWordToList;
+            addContextWordToList = function (listKey) {
+                if (listKey !== 'sheikh') return _ac.apply(this, arguments);
+                if (!contextMenuTargetWord) return;
+                const w = { ...contextMenuTargetWord };
+                const note = ($('ctxSheikhNote') || {}).value || '';
+                closeContextMenu();
+                shOpenDlg(w); if (shDlg) { shDlg.note = note; shRender(); }
+            };
+            const _tj = tjAction;
+            tjAction = function (a) {
+                if (a !== 'sheikh' || !tjWord) return _tj.apply(this, arguments);
+                const w = { ...tjWord };
+                shOpenDlg(w); if (shDlg) { shDlg.note = tjSel && tjSel !== 'review' ? `حكم: ${ruleName(tjSel)}` : ''; shRender(); }
+            };
+            const _rm = removeListItem;
+            removeListItem = function (location) {
+                if (activeBookTab === 'sheikh') { const it = findListItem('sheikh', location); (it && it.recs || []).forEach(r => suRecDel(r.k).catch(() => {})); }
+                return _rm.apply(this, arguments);
+            };
         })();
         window.addEventListener('beforeunload', () => {
             localStorage.setItem('quranLastPage', String(currentPageNumber));
