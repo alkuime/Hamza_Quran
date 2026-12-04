@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>رتّلها · مصحف التجويد التفاعلي v118</title>
+    <title>رتّلها · مصحف التجويد التفاعلي v119</title>
     <script>try{var t=localStorage.getItem('quranSuTheme');if(t&&t!=='green')document.documentElement.setAttribute('data-su-theme',t)}catch(e){}</script>
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="theme-color" content="#064e3b">
@@ -879,6 +879,28 @@
         .bk-juz b { font-size:16px; color:#065f46; } .bk-juz span { font-size:12px; color:#78716c; font-weight:700; }
         .bk-bad { color:#b91c1c; background:#fee2e2; border-radius:6px; padding:0 4px; }
         .sh-ta { width:100%; border:1px solid var(--su-line); border-radius:12px; padding:8px; font-size:14px; background:var(--su-card); color:var(--su-text); outline:none; }
+        /* v119: ترتيب المقاطع */
+        .sq-paths.three { grid-template-columns:1fr; }
+        @media (min-width:760px) { .sq-paths.three { grid-template-columns:repeat(3,1fr); } }
+        .sq-paths.three button { flex-direction:row; flex-wrap:wrap; align-items:center; column-gap:8px; }
+        .sq-paths.three button small { flex-basis:100%; }
+        .sq-what { background:var(--su-bg); border:1px solid var(--su-line); border-radius:14px; padding:8px 12px; font-size:13.5px; line-height:1.9; }
+        .sq-what summary { font-weight:800; cursor:pointer; color:var(--su-pri); }
+        .sq-what p { margin-top:4px; }
+        .sq-wds { display:flex; flex-wrap:wrap; gap:8px; }
+        .sq-wd { display:inline-flex; flex-direction:column; align-items:center; padding:6px 12px; border-radius:14px; background:var(--su-bg); border:1px solid var(--su-line); }
+        .sq-wd b { font-family:'Amiri',serif; font-size:24px; }
+        .sq-wd small { font-family:'Amiri',serif; font-size:14px; color:var(--su-muted); }
+        .sq-wd.ok { border-color:var(--su-pri); background:var(--su-pri-soft); }
+        .sq-lsb { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+        .sq-lst { font-weight:800; font-size:14px; font-family:'Amiri','Tajawal',serif; }
+        .sq-wlist { display:flex; flex-direction:column; gap:8px; }
+        .sq-wlist button { display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:16px; background:var(--su-card); border:1px solid var(--su-line); color:var(--su-text); text-align:right; }
+        .sq-wlist .w { font-family:'Amiri',serif; font-size:28px; font-weight:700; min-width:90px; }
+        .sq-wlist .sq-chips { flex:1; }
+        .sq-wlist .pl { font-size:20px; }
+        .sq-chip.new { background:#FEF3C7; border-color:#D97706; color:#78350F; }
+        html.dark .sq-chip.new { background:#78350F; color:#FEF3C7; }
     </style>
 </head>
 <body data-mode="mushaf" class="bg-stone-100 p-4 md:p-8 font-sans text-stone-800 transition-colors duration-300 relative">
@@ -1615,7 +1637,7 @@
             schema: 'quranSchemaVersion',
             mastery: 'quranMastery'
         };
-        const APP_VERSION = 118;
+        const APP_VERSION = 119;
 
         const DEFAULT_SETTINGS = {
             reciter: '6', speed: 1, multiDefault: false, multiReciters: ['6', '7'],
@@ -5033,6 +5055,7 @@
         function openPolicy() { openInfoModal('📜 السياسة العامة للواجهات', POLICY_HTML); }
 
         const CHANGELOG = [
+            ['v119', '2026-12-04', ['🔤 ترتيب أوضح للمقاطع بثلاثة طرق: «كلمات القرآن الأكثر تكراراً» (كل درس خمس كلمات مثل مِنْ وفِي ومَا والله ومقاطعها الجديدة، و100 كلمة تشكّل أكثر من ثلث كلمات القرآن)، و«حسب عدد الحروف» (حرف واحد، ثم حرفان، ثم ثلاثة، وكل درس لحرف واحد)، و«المقاطع الأكثر انتشاراً».', 'عناوين واضحة لكل درس، وشرح مختصر «ما المقطع؟»، وعدّاد لنسبة ما تقرؤه من كلمات القرآن.']],
             ['v118', '2026-12-04', ['🔤 مستوى جديد «المقاطع» بجانب النطق والتجويد: فهرس أبجدي لكل مقاطع المصحف (2,566 مقطعاً) مرتّب بالحرف ثم الحركة ثم ما بعده، وبطاقة لكل مقطع فيها شرحه ومخرج حرفه وصوته بصوت القارئ مقتطعاً من كلمات حقيقية.', '🧭 طريقان للتعلّم يختار بينهما المتعلم: «من الأسهل إلى الأصعب» و«الأكثر انتشاراً في القرآن»، بدروس من ثمانية مقاطع (تعرّف، ثم اسمع واختر، ثم اقرأ كلمات من المصحف مبنية من مقاطعك)، ومقاطع الوصل في المستوى الأخير، ومراجعة متباعدة، وعدّاد يبيّن كم يغطي ما تعلمته من القرآن.', '📚 الكراسات: الكلمات مجمّعة حسب الجزء والأحدث في أول الصفحة (أو الأحدث أولاً دون تجميع).', '🧑‍🏫 تصحيحات الشيخ: اختر المقطع الذي فيه الخطأ، وسجّل صوت الشيخ وهو يصحّح أو قراءتك الخاطئة، وتظهر التسجيلات في الكراسة.']],
             ['v117', '2026-12-02', ['👄 «كيف يُنطق» داخل تبويب «كيف أطبّقه» لكل حكم: رسم متحرك (جانبي أو ثلاثي الأبعاد) يبيّن حركة اللسان والشفتين واللهاة خطوة خطوة: الغنة من الأنف في الإخفاء والإدغام والإقلاب، والقلقلة، والتفخيم، واللام الشمسية، وامتداد الصوت في المدود بالحركات.', '🧭 «كيف أطبّقه» و«الرسم في المصحف» صارا في كل الدروس: حرف اللين، والمقاطع، والشدة، والإظهار المطلق، والترقيق، والوقف والوصل، والتقاء الساكنين، والحرف الزائد رسماً، وصفات الحروف.', '📚 في نافذة أحكام الكلمة: أزرار «الدرس كاملاً» و«كيف أطبّقه» و«الرسم في المصحف» و«اسأل الذكاء الاصطناعي» وشروح يوتيوب والإنترنت.']],
             ['v116', '2026-12-02', ['🧊 عرض ثلاثي الأبعاد للمخارج: رأس مقطوع نصفين فيه الحنك والأسنان والشفتان واللسان واللهاة والحلق والأنف، تديره بإصبعك، ومعه أزرار للمنظر المائل والجانبي والأمامي والعلوي.', '👅 يتحرك اللسان والشفتان واللهاة والفك لكل حرف، وتجري جزيئات الهواء من الحنجرة إلى الفم أو الأنف. وفي الضاد ترتفع حافتا اللسان إلى الأضراس، وتظهر النقطة على الجانبين.']],
@@ -9463,6 +9486,183 @@
                 return _rm.apply(this, arguments);
             };
         })();
+        // =====================================================================
+        // v119) ترتيب أوضح للمقاطع: طريق «الكلمات الأكثر تكراراً» وطريق «حسب عدد الحروف»
+        // =====================================================================
+        const _sqNorm118 = sqNorm;
+        sqNorm = function (x) {
+            x = String(x || '').replace(/[\uFB50-\uFEFF]/g, c => c.normalize('NFKC'))
+                .replace(/\u064B/g, '\u064Eنْ').replace(/\u064C/g, '\u064Fنْ').replace(/\u064D/g, '\u0650نْ');
+            x = _sqNorm118(x);
+            return x.replace(/^([\u0621-\u064A])(?=اا)/, '$1\u064E').replace(/^([\u0621-\u064A])(?=وو)/, '$1\u064F').replace(/^([\u0621-\u064A])(?=يي)/, '$1\u0650');
+        };
+        const _sqBuild118 = sqBuild;
+        sqBuild = function () {
+            return _sqBuild118.apply(this, arguments).then(r => { if (r && !r.cleaned) { r.cleaned = true; r.list = r.list.filter(x => x.v); r.byFreq = r.byFreq.filter(x => x.v); } return r; });
+        };
+        const SQ_WORDS_MAX = 300, SQ_WORDS_PER = 5;
+        let SQW = null;
+        function sqStripW(t) { return String(t || '').replace(/[ً-ٰٟۖ-ۭـ]/g, ''); }
+        function sqWordsIdx() {
+            if (SQW) return SQW;
+            const m = new Map();
+            SQ.words.forEach((w, wi) => {
+                const t = sqStripW(w[1]); let o = m.get(t);
+                if (!o) { o = { t, c: 0, v: new Map(), wi }; m.set(t, o); }
+                o.c++;
+                const ph = w[2], vv = o.v.get(ph); if (vv) vv.n++; else o.v.set(ph, { n: 1, wi });
+            });
+            const all = [...m.values()].sort((a, b) => b.c - a.c);
+            let total = 0; all.forEach(o => total += o.c);
+            all.slice(0, SQ_WORDS_MAX).forEach(o => {
+                // النطق المختار: الأكثر وروداً بلا مقاطع وصل، وإلا الأكثر وروداً
+                const vs = [...o.v.values()].sort((a, b) => b.n - a.n);
+                const wasl0 = /^[اٱ]/.test(SQ.words[vs[0].wi][1]);
+                const score = x => { const ks = SQ.words[x.wi][3]; let sc = ks.every(k => { const s = SQ.map.get(k); return s && !s.wasl && s.v; }) ? 2 : 0; if (wasl0 && /^ء/.test(ks[0] || '')) sc += 3; return sc; };
+                const best = vs.slice().sort((a, b) => score(b) - score(a) || b.n - a.n)[0];
+                o.wi = best.wi;
+                o.keys = SQ.words[o.wi][3];
+            });
+            SQW = { all, top: all.slice(0, SQ_WORDS_MAX), total };
+            return SQW;
+        }
+        function sqWordsDone() { try { return new Set(JSON.parse(localStorage.getItem('quranSylWords') || '[]')); } catch (e) { return new Set(); } }
+        function sqSaveWordsDone(s) { try { localStorage.setItem('quranSylWords', JSON.stringify([...s])); } catch (e) {} }
+        function sqWordCoverage() { const W = sqWordsIdx(), d = sqWordsDone(); let c = 0; W.top.forEach(o => { if (d.has(o.t)) c += o.c; }); return c / W.total; }
+
+        // المسارات الثلاثة
+        Object.keys(SQ_PATHS).forEach(k => delete SQ_PATHS[k]);
+        Object.assign(SQ_PATHS, {
+            words: { n: 'كلمات القرآن الأكثر تكراراً', i: '📖', d: 'كل درس خمس كلمات متكررة (مِنْ، فِي، مَا، الله…) ومقاطعها الجديدة. 100 كلمة فقط تشكّل أكثر من ثلث كلمات القرآن. (يُنصح به للبدء)' },
+            letters: { n: 'حسب عدد الحروف', i: '🔢', d: 'مقاطع الحرف الواحد (بَ بُ بِ)، ثم الحرفين (بَا، بَلْ)، ثم الثلاثة عند الوقف. كل درس لحرف واحد بالترتيب الأبجدي.' },
+            freq: { n: 'المقاطع الأكثر انتشاراً', i: '📈', d: 'المقاطع مرتبة بعدد تكرارها، فتغطي نصف نص القرآن بنحو 42 مقطعاً.' }
+        });
+        sqPath = function () { let v = 'words'; try { v = localStorage.getItem('quranSylPath') || 'words'; } catch (e) {} return SQ_PATHS[v] ? v : (v === 'easy' ? 'letters' : 'words'); };
+
+        const _sqLevels118 = sqLevels;
+        sqLevels = function (path) {
+            if (path === 'freq') { const lv = _sqLevels118('freq'); lv.forEach(l => l.lessons.forEach((ls, i) => ls.title = `الدرس ${i + 1}`)); return lv; }
+            let id = 0;
+            const mk = (lv, li) => { lv.lessons.forEach(ls => { ls.id = `${path}-${li}-${id++}`; ls.lv = li; }); return lv; };
+            if (path === 'letters') {
+                const L = SQ.list.filter(s => !s.wasl), W = SQ.list.filter(s => s.wasl).sort((a, b) => b.c - a.c);
+                const perLetter = (types, chunk, sfx) => {
+                    const out = [];
+                    SQ_LET.forEach(ch => {
+                        const it = L.filter(s => s.on === ch && types.includes(s.type)).sort((a, b) => (SQ_VOW[a.v] ? SQ_VOW[a.v][2] : 3) - (SQ_VOW[b.v] ? SQ_VOW[b.v][2] : 3) || b.c - a.c);
+                        if (chunk) it.sort((a, b) => b.c - a.c);
+                        const n = chunk || it.length || 1;
+                        for (let i = 0; i < it.length; i += n) out.push({ title: `${SQ_LNAME[ch]}${it.length > n ? ' ' + (i / n + 1) : ''}${sfx || ''}`, items: it.slice(i, i + n) });
+                    });
+                    return out;
+                };
+                const chunkAll = (items, n, t) => { const out = []; for (let i = 0; i < items.length; i += n) out.push({ title: `${t} ${out.length + 1}`, items: items.slice(i, i + n) }); return out; };
+                const lv = [
+                    { n: 'مقطع من حرف واحد: حرف وحركة', ex: 'بَ · بُ · بِ', lessons: perLetter(['CV']) },
+                    { n: 'مقطع من حرفين: حرف ومدّ', ex: 'بَا · بُو · بِي', lessons: perLetter(['CVV']) },
+                    { n: 'مقطع من حرفين: حرف وساكن', ex: 'بَلْ · مِنْ · قُلْ', lessons: perLetter(['CVC'], 8) },
+                    { n: 'مقطع من ثلاثة أحرف (عند الوقف)', ex: 'رِيمْ · عَبْدْ', lessons: chunkAll(L.filter(s => s.type === 'CVVC' || s.type === 'CVCC').sort((a, b) => b.c - a.c), 8, 'مقاطع الوقف') },
+                    { n: 'مقاطع الوصل بين كلمتين', ex: 'بِسْ مِلْ لَاا هِرْ', wasl: true, lessons: chunkAll(W, 8, 'الوصل') }
+                ];
+                return lv.map((l, li) => { l.items = l.lessons.flatMap(x => x.items); return mk(l, li); }).filter(l => l.items.length);
+            }
+            // طريق الكلمات
+            const Wd = sqWordsIdx(), seen = new Set(), bands = [[0, 25, 'أكثر 25 كلمة'], [25, 50, 'الكلمات 26–50'], [50, 100, 'الكلمات 51–100'], [100, 200, 'الكلمات 101–200'], [200, 300, 'الكلمات 201–300']];
+            return bands.map(([a, z, n], li) => {
+                const ws = Wd.top.slice(a, z), lessons = [];
+                for (let i = 0; i < ws.length; i += SQ_WORDS_PER) {
+                    const grp = ws.slice(i, i + SQ_WORDS_PER), items = [];
+                    grp.forEach(o => o.keys.forEach(k => { if (!seen.has(k) && SQ.map.has(k)) { seen.add(k); items.push(SQ.map.get(k)); } }));
+                    lessons.push({ title: grp.map(o => o.t).join('، '), words: grp, items });
+                }
+                const covW = ws.reduce((s, o) => s + o.c, 0);
+                return mk({ n, ex: `${(covW / Wd.total * 100).toFixed(1)}% من كلمات القرآن`, lessons, items: lessons.flatMap(x => x.items), words: ws }, li);
+            });
+        };
+        function sqLsDone(ls, p, wd) { return ls.words ? ls.words.every(o => wd.has(o.t)) : ls.items.every(s => sqBox(s.k, p) > 0); }
+
+        sqPathHtml = function (p, path) {
+            const lv = sqLevels(path), wd = sqWordsDone();
+            let next = null;
+            lv.some(l => l.lessons.some(ls => { if (!sqLsDone(ls, p, wd)) { next = ls; return true; } return false; }));
+            if (sqOpenLv === null) sqOpenLv = next ? next.lv : 0;
+            const what = `<details class="sq-what"><summary>❓ ما المقطع؟</summary><p>المقطع جزء من الكلمة يُنطق بدفعة صوت واحدة. «قُلْ» مقطع واحد، و«كِتَاب» ثلاثة مقاطع: كِ + تَا + بْ. إذا عرفت مقاطع الكلمة استطعت قراءتها، لأن كل كلمات القرآن مبنية من نحو 2,400 مقطع فقط.</p><p><b>من حرف واحد</b>: بَ · <b>من حرفين</b>: بَا، بَلْ · <b>من ثلاثة</b> (عند الوقف): رِيمْ</p></details>`;
+            const pick = `<div class="sq-card"><div class="sq-h2">اختر طريقك</div>${what}<div class="sq-paths three">${Object.entries(SQ_PATHS).map(([k, v]) => `<button class="${path === k ? 'on' : ''}" onclick="sqSetPath('${k}')"><span class="i">${v.i}</span><b>${v.n}</b><small>${v.d}</small></button>`).join('')}</div></div>`;
+            const chipsOf = ls => ls.items.map(s => `<button class="sq-chip sm ${sqStatusCls(s.k, p)}" onclick="sqOpenCard('${s.k}')">${escapeHtml(sqDisp(s.k))}</button>`).join('');
+            const wordsOf = ls => (ls.words || []).map(o => `<span class="sq-wd${wd.has(o.t) ? ' ok' : ''}"><b>${escapeHtml(SQ.words[o.wi][1])}</b><small>${escapeHtml(splitSyllables(SQ.words[o.wi][2]).join(' - '))}</small></span>`).join('');
+            let nx;
+            if (next) {
+                const words = next.words, sumC = words ? words.reduce((a, o) => a + o.c, 0) : next.items.reduce((a, s) => a + s.c, 0), tot = words ? sqWordsIdx().total : SQ.tokens;
+                nx = `<div class="sq-card sq-next"><div class="sq-h2">الدرس التالي: ${escapeHtml(lv[next.lv].n)}</div>
+                    ${words ? `<div class="sq-wds">${wordsOf(next)}</div><div class="sq-sub">${next.items.length ? `مقاطع جديدة في هذا الدرس: ${next.items.length}` : 'لا مقاطع جديدة: كلها مما تعلّمته، فقط اقرأ الكلمات.'}</div>` : `<div class="sq-h3">${escapeHtml(next.title || '')}</div>`}
+                    ${next.items.length ? `<div class="sq-chips">${chipsOf(next)}</div>` : ''}
+                    <div class="sq-sub">${words ? 'هذه الكلمات تتكرر' : 'هذه المقاطع تتكرر'} ${sumC.toLocaleString('ar')} مرة في القرآن (${(sumC / tot * 100).toFixed(1)}% من ${words ? 'كلماته' : 'نصه'}).</div>
+                    <button class="sq-btn pri" onclick="sqStartLesson('${next.id}')">▶ ابدأ الدرس</button></div>`;
+            } else nx = '<div class="sq-card sq-c">🎉 أتممت كل دروس هذا الطريق.</div>';
+            const lvHtml = lv.map((l, li) => {
+                const nDone = l.lessons.filter(ls => sqLsDone(ls, p, wd)).length, open = sqOpenLv === li;
+                return `<div class="sq-card sq-lv${open ? ' open' : ''}">
+                    <button class="sq-lvh" onclick="sqOpenLv=${open ? -1 : li}; renderSylSection()"><span class="n">${li + 1}</span><span class="t"><b>${escapeHtml(l.n)}</b><small>${l.ex ? escapeHtml(l.ex) + ' · ' : ''}${nDone} من ${l.lessons.length} درساً</small></span><span class="sq-mini"><i style="width:${(nDone / Math.max(1, l.lessons.length) * 100).toFixed(0)}%"></i></span></button>
+                    ${open ? `<div class="sq-lessons">${l.lessons.slice(0, 80).map((ls, i) => { const dn = sqLsDone(ls, p, wd); return `<div class="sq-ls${dn ? ' done' : ''}${next && next.id === ls.id ? ' cur' : ''}"><div class="sq-lsb"><div class="sq-lst">${i + 1}. ${escapeHtml(ls.title || '')}</div>${ls.words ? '' : `<div class="sq-chips">${chipsOf(ls)}</div>`}</div><button class="sq-go" onclick="sqStartLesson('${ls.id}')">${dn ? '↻' : '▶'}</button></div>`; }).join('')}${l.lessons.length > 80 ? `<div class="sq-sub">و${l.lessons.length - 80} درساً آخر. تصفّح كل المقاطع من «الفهرس الأبجدي».</div>` : ''}</div>` : ''}
+                </div>`;
+            }).join('');
+            return nx + pick + lvHtml;
+        };
+
+        // الدرس في طريق الكلمات: الكلمات ← المقاطع الجديدة ← اسمع واختر ← اقرأ الكلمات
+        sqStartLesson = async function (id) {
+            await sqBuild();
+            const ls = sqFindLesson(id); if (!ls) return;
+            sqLessonSt = { id, items: ls.items.map(s => s.k), words: ls.words ? ls.words.map(o => o.wi) : null, wordT: ls.words ? ls.words.map(o => o.t) : null, title: ls.title, step: ls.words ? 'words' : 'learn', i: 0, q: [], qi: 0, ok: {}, bad: {} };
+            if (!ls.words && !ls.items.length) return;
+            sqLessonRender();
+        };
+        const _sqLR118 = sqLessonRender;
+        sqLessonRender = function () {
+            const st = sqLessonSt; if (!st) return;
+            const steps = st.words ? [['words', '١ الكلمات'], ['learn', '٢ المقاطع'], ['quiz', '٣ اسمع واختر'], ['read', '٤ اقرأ']] : [['learn', '١ تعرّف'], ['quiz', '٢ اسمع واختر'], ['read', '٣ اقرأ كلمات']];
+            const prog = `<div class="sq-steps">${steps.map(([k, t]) => `<span class="${st.step === k ? 'on' : ''}">${t}</span>`).join('')}</div>`;
+            if (st.step === 'learn' && !st.items.length) { st.step = 'read'; }
+            if (st.step === 'words') {
+                sqModal(`${prog}<div class="sq-h2 sq-c">كلمات هذا الدرس</div><div class="sq-sub sq-c">استمع إلى كل كلمة، وانظر كيف تتكوّن من مقاطع. ${st.items.length ? `ستتعلم بعدها ${st.items.length} ${st.items.length > 2 && st.items.length < 11 ? 'مقاطع جديدة' : 'مقطعاً جديداً'}.` : 'كل مقاطعها تعرفها.'}</div>
+                    <div class="sq-wlist">${st.words.map(wi => `<button onclick="sqPlayWord(${wi})"><span class="w">${escapeHtml(SQ.words[wi][1])}</span><span class="sq-chips">${SQ.words[wi][3].map((k, j) => `<span class="sq-chip sm ${st.items.includes(k) ? 'new' : ''}">${escapeHtml(splitSyllables(SQ.words[wi][2])[j] || sqDisp(k))}</span>`).join('')}</span><span class="pl">🔊</span></button>`).join('')}</div>
+                    <div class="sq-note">المقاطع الملوّنة جديدة عليك.</div>
+                    <button class="sq-btn pri" onclick="sqLessonSt.step = sqLessonSt.items.length ? 'learn' : 'read'; sqLessonSt.i = 0; sqLessonRender()">${st.items.length ? 'تعلّم المقاطع الجديدة ←' : 'إلى القراءة ←'}</button>`);
+                return;
+            }
+            if (st.step === 'read' && st.words) {
+                sqModal(`${prog}<div class="sq-h2 sq-c">اقرأ كلمات الدرس</div><div class="sq-sub sq-c">اقرأ الكلمة بنفسك أولاً، ثم اضغطها لتسمعها وتظهر مقاطعها.</div>
+                    <div class="sq-readw">${sqShuffle(st.words).map(wi => `<button onclick="sqPlayWord(${wi}); this.classList.add('shown')"><span class="w">${escapeHtml(SQ.words[wi][1])}</span><span class="ph">${sqPhonHtml(wi)}</span></button>`).join('')}</div>
+                    <button class="sq-btn pri" onclick="sqLessonFinish()">✓ أنهيت الدرس</button>`);
+                return;
+            }
+            const r = _sqLR118.apply(this, arguments);
+            // استبدال شريط الخطوات بشريط الطريق الحالي
+            const bar = document.querySelector('#sqModalPanel .sq-steps'); if (bar && st.words) bar.outerHTML = prog;
+            return r;
+        };
+        const _sqLF118 = sqLessonFinish;
+        sqLessonFinish = function () {
+            const st = sqLessonSt;
+            if (st && st.wordT) { const d = sqWordsDone(); st.wordT.forEach(t => d.add(t)); sqSaveWordsDone(d); }
+            const r = _sqLF118.apply(this, arguments);
+            if (st && st.wordT) { const el = document.querySelector('#sqModalPanel .sq-c b'); const p = el && el.parentNode; if (p) p.insertAdjacentHTML('afterend', `<div class="sq-c">والكلمات التي تقرؤها تشكّل <b>${(sqWordCoverage() * 100).toFixed(1)}%</b> من كلمات القرآن.</div>`); }
+            return r;
+        };
+        const _sqNL118 = sqNextLesson;
+        sqNextLesson = function () {
+            const p = sqProg(), wd = sqWordsDone();
+            for (const l of sqLevels(sqPath())) for (const ls of l.lessons) if (!sqLsDone(ls, p, wd)) return sqStartLesson(ls.id);
+        };
+        const _rss118 = renderSylSection;
+        renderSylSection = async function () {
+            const r = await _rss118.apply(this, arguments);
+            if (SQ && sqView === 'path' && sqPath() === 'words') {
+                const t = document.querySelector('#sylSection .sq-covt');
+                if (t) t.insertAdjacentHTML('afterend', `<div class="sq-covt">وتقرأ ${sqWordsDone().size.toLocaleString('ar')} كلمة من الأكثر تكراراً، تشكّل <b>${(sqWordCoverage() * 100).toFixed(1)}%</b> من كلمات القرآن</div>`);
+            }
+            return r;
+        };
         window.addEventListener('beforeunload', () => {
             localStorage.setItem('quranLastPage', String(currentPageNumber));
             collectExportSettings(); saveSettingsNow();
