@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الختمة الموضوعية v001</title>
+<meta name="description" content="دراسة القرآن الكريم موضوعاً موضوعاً مع المختصر والميسر والسعدي، في وِرد يومي يعمل دون إنترنت">
+<meta name="theme-color" content="#0F3D3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1E6; --paper:#FFFDF8; --ink:#1F2A2A; --muted:#62706F; --line:#E5DCC8;
+  --brand:#0F3D3E; --brand2:#14595A; --gold:#B8893B; --gold-soft:#F3E7CC; --ok:#2F7D4F; --warn:#B45309;
+  --ayah:#1B2626; --tafsir-size:17px; --ayah-size:30px; --radius:16px;
+  --ui:'IBM Plex Sans Arabic', -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --naskh:'Amiri', 'Traditional Arabic', serif;
+}
+html.dark{
+  --bg:#0E1515; --paper:#162020; --ink:#E7E2D6; --muted:#9AA7A5; --line:#2A3838;
+  --brand:#7FC7C2; --brand2:#5DAFAA; --gold:#D9B26A; --gold-soft:#2C2818; --ayah:#F1ECDF;
+}
+html.sepia{ --bg:#EFE3C8; --paper:#F8EFD9; --line:#DCCBA4; }
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--ui); font-size:16px; line-height:1.7}
+button{font-family:inherit; font-size:inherit; color:inherit; cursor:pointer}
+a{color:var(--brand2)}
+header.top{position:sticky; top:0; z-index:20; background:var(--brand); color:#fff; padding:calc(env(safe-area-inset-top) + 10px) 16px 10px; display:flex; align-items:center; gap:10px; box-shadow:0 2px 10px rgba(0,0,0,.15)}
+html.dark header.top{background:#0B2627}
+header.top h1{font-size:18px; margin:0; flex:1; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+header.top .ib{background:rgba(255,255,255,.12); border:0; border-radius:12px; width:40px; height:40px; display:grid; place-items:center; color:#fff}
+header.top .ib svg{width:22px; height:22px}
+main{max-width:760px; margin:0 auto; padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+nav.bottom{position:fixed; bottom:0; left:0; right:0; z-index:20; background:var(--paper); border-top:1px solid var(--line); display:flex; justify-content:space-around; padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.bottom a{flex:1; text-decoration:none; color:var(--muted); display:flex; flex-direction:column; align-items:center; font-size:12px; font-weight:600; padding:4px 0; border-radius:12px}
+nav.bottom a svg{width:24px; height:24px; margin-bottom:2px}
+nav.bottom a.on{color:var(--brand); background:var(--gold-soft)}
+.card{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-bottom:14px; box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.h2{font-size:20px; font-weight:700; margin:6px 2px 12px}
+.h3{font-size:16px; font-weight:700; margin:0 0 6px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.row{display:flex; align-items:center; gap:10px}
+.grow{flex:1}
+.btn{border:0; background:var(--brand); color:#fff; border-radius:12px; padding:10px 16px; font-weight:700; min-height:44px}
+html.dark .btn{color:#0E1515}
+.btn.ghost{background:transparent; color:var(--brand); border:1.5px solid var(--brand)}
+.btn.gold{background:var(--gold); color:#fff}
+.btn.sm{min-height:36px; padding:6px 12px; font-size:14px}
+.chip{display:inline-flex; align-items:center; gap:6px; background:var(--gold-soft); color:var(--ink); border-radius:999px; padding:3px 10px; font-size:13px; font-weight:600; margin:2px}
+.chip.m{background:#E7F0EA} .chip.d{background:#E6ECF5}
+html.dark .chip.m{background:#1E3326} html.dark .chip.d{background:#1D2738}
+.bar{height:8px; background:var(--line); border-radius:99px; overflow:hidden}
+.bar>i{display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--brand2)); border-radius:99px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+.tile{display:block; text-decoration:none; color:inherit; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:12px}
+.tile b{display:block; font-size:16px}
+.tile span{font-size:13px; color:var(--muted)}
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#fff; border:0}
+html.dark .hero{background:linear-gradient(135deg,#123536,#0F2A2B)}
+.hero .muted{color:rgba(255,255,255,.8)}
+.hero .bar{background:rgba(255,255,255,.25)}
+/* بطاقة الآية */
+.ayah{padding:0; overflow:hidden; scroll-margin-top:76px}
+.ayah .ah{display:flex; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line); font-size:14px}
+.ayah .ah b{font-size:15px}
+.ayah .ah .done{color:var(--ok); font-weight:700}
+.ayah .txt{padding:16px 16px 8px; text-align:center; color:var(--ayah); font-size:var(--ayah-size); line-height:2; direction:rtl; word-spacing:2px}
+.ayah .txt.plain{font-family:'Amiri Quran', var(--naskh); font-size:calc(var(--ayah-size) * .85); line-height:2.2}
+.ayah .txt span.pg{font-feature-settings:normal}
+html.dark .ayah .txt:not(.plain){background:#F4EEDF; color:#1C1917; border-radius:14px; margin:12px 12px 6px}
+.tabs{display:flex; gap:4px; padding:0 10px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none}
+.tabs button{border:0; background:transparent; padding:10px 10px; font-weight:700; font-size:14px; color:var(--muted); border-bottom:3px solid transparent; white-space:nowrap}
+.tabs button.on{color:var(--brand); border-bottom-color:var(--gold)}
+.taf{padding:12px 16px; font-family:var(--naskh); font-size:var(--tafsir-size); line-height:2; white-space:pre-line}
+.taf .note{font-family:var(--ui); font-size:13px; color:var(--warn); display:block; margin-bottom:6px}
+.taf .src{display:block; font-family:var(--ui); font-size:12px; color:var(--muted); margin-top:8px}
+.acts{display:flex; flex-wrap:wrap; gap:6px; padding:8px 12px 12px; border-top:1px dashed var(--line)}
+.acts button{border:1px solid var(--line); background:var(--bg); border-radius:10px; padding:6px 10px; font-size:13px; font-weight:600; min-height:36px; display:inline-flex; align-items:center; gap:5px}
+.acts button svg{width:16px; height:16px}
+.acts button.on{background:var(--gold-soft); border-color:var(--gold)}
+.mynote{margin:0 14px 12px; padding:10px 12px; background:var(--gold-soft); border-radius:12px; font-size:14px; white-space:pre-line}
+/* النوافذ */
+.modal{position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.45); display:flex; align-items:flex-end; justify-content:center}
+.sheet{background:var(--paper); width:100%; max-width:760px; max-height:88vh; overflow:auto; border-radius:20px 20px 0 0; padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}}
+.sheet .grab{width:44px; height:5px; background:var(--line); border-radius:9px; margin:0 auto 10px}
+.ctx p{font-family:'Amiri Quran', var(--naskh); font-size:22px; line-height:2.1; margin:8px 0; padding:8px 10px; border-radius:12px}
+.ctx p.cur{background:var(--gold-soft); outline:2px solid var(--gold)}
+.ctx small{display:block; font-family:var(--naskh); font-size:15px; color:var(--muted); line-height:1.9}
+textarea,input[type=search],input[type=text],select{width:100%; font-family:inherit; font-size:16px; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); border-radius:12px; padding:10px 12px}
+textarea{min-height:90px; resize:vertical}
+label.f{display:block; font-weight:700; font-size:14px; margin:12px 0 6px}
+.seg{display:flex; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:3px; gap:3px}
+.seg button{flex:1; border:0; background:transparent; border-radius:9px; padding:7px 4px; font-size:13px; font-weight:700; color:var(--muted)}
+.seg button.on{background:var(--paper); color:var(--brand); box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.list a.it{display:flex; gap:10px; align-items:center; padding:12px 4px; border-bottom:1px solid var(--line); text-decoration:none; color:inherit}
+.list a.it:last-child{border-bottom:0}
+.daynum{width:38px; height:38px; flex:none; border-radius:50%; display:grid; place-items:center; font-weight:700; background:var(--bg); border:1.5px solid var(--line)}
+.daynum.ok{background:var(--ok); color:#fff; border-color:var(--ok)}
+.daynum.cur{border-color:var(--gold); background:var(--gold-soft)}
+.res{padding:10px 4px; border-bottom:1px solid var(--line); text-decoration:none; color:inherit; display:block}
+.res .t{font-family:'Amiri Quran', var(--naskh); font-size:19px; line-height:2}
+mark{background:var(--gold-soft); color:inherit; border-radius:4px; padding:0 2px}
+.dist{display:flex; height:14px; border-radius:7px; overflow:hidden; margin:6px 0}
+.dist i{display:block}
+.toast{position:fixed; bottom:calc(84px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:#1F2A2A; color:#fff; padding:10px 16px; border-radius:12px; z-index:60; font-size:14px; max-width:90vw}
+.empty{text-align:center; padding:28px 10px; color:var(--muted)}
+.playing{outline:3px solid var(--gold); outline-offset:-3px}
+.footer-note{font-size:12px; color:var(--muted); text-align:center; margin-top:18px}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="ib" id="backBtn" aria-label="رجوع" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <h1 id="title">الختمة الموضوعية</h1>
+  <button class="ib" id="playAllBtn" aria-label="تشغيل الآيات" style="display:none"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+  <a class="ib" href="#/settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+</header>
+<main id="app"><div class="empty">جارٍ التحميل…</div></main>
+<nav class="bottom">
+  <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>وِردي</a>
+  <a href="#/topics" data-nav="topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>المواضيع</a>
+  <a href="#/search" data-nav="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>بحث</a>
+  <a href="#/notes" data-nav="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>دفتري</a>
+</nav>
+<div id="fonts"></div>
+<audio id="player" preload="none"></audio>
+<script>
+'use strict';
+// =====================================================================
+// الختمة الموضوعية — v001
+// تطبيق شقيق لـ«رتّلها»: يستعمل خطوط صفحات المصحف من ../woff2
+// البيانات في data/ تُبنى بسكربت build.py (انظر README)
+// =====================================================================
+const APP_VERSION = 'v001';
+const CHANGELOG = [
+  ['v001', '5 ديسمبر 2026', 'النسخة الأولى: أربعة مسارات، و25 موضوعاً، والمختصر والميسر والسعدي والغريب، والسياق، والتلاوة، والدفتر، والبحث، والعمل دون إنترنت.']
+];
+const RECITERS = [
+  ['Alafasy_128kbps', 'مشاري العفاسي', 'Alafasy'],
+  ['Husary_128kbps', 'محمود خليل الحصري', 'Husary'],
+  ['Minshawy_Murattal_128kbps', 'محمد صديق المنشاوي', 'Minshawi/Murattal'],
+  ['Abdul_Basit_Murattal_192kbps', 'عبد الباسط عبد الصمد', 'AbdulBaset/Murattal']
+];
+const TAFSIR_TABS = [['mk', 'المختصر'], ['my', 'الميسر'], ['sa', 'السعدي'], ['gh', 'الغريب']];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+// ---------- الحالة المحفوظة على الجهاز ----------
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const S = {
+  settings: Object.assign({ tafsir: 'mk', mushaf: true, ayahSize: 30, tafsirSize: 17, theme: 'light', reciter: 0 }, LS.get('khatmaSettings', {})),
+  tracks: LS.get('khatmaTracks', {}),     // {id: {start:'YYYY-MM-DD', done:[dayIndex]}}
+  read: LS.get('khatmaRead', {}),         // {'s:a': timestamp}
+  notes: LS.get('khatmaNotes', {}),       // {'s:a': {text, todo, ts}}
+  log: LS.get('khatmaLog', {})            // {'YYYY-MM-DD': n}
+};
+const save = k => LS.set({ settings: 'khatmaSettings', tracks: 'khatmaTracks', read: 'khatmaRead', notes: 'khatmaNotes', log: 'khatmaLog' }[k], S[k]);
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+function applySettings() {
+  const st = S.settings, r = document.documentElement;
+  r.classList.toggle('dark', st.theme === 'dark');
+  r.classList.toggle('sepia', st.theme === 'sepia');
+  r.style.setProperty('--ayah-size', st.ayahSize + 'px');
+  r.style.setProperty('--tafsir-size', st.tafsirSize + 'px');
+  document.querySelector('meta[name=theme-color]').content = st.theme === 'dark' ? '#0B2627' : '#0F3D3E';
+}
+
+// ---------- البيانات ----------
+let META = null, TOPICS = null, SEARCH = null;
+const surahCache = new Map();
+async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.json(); }
+async function loadBase() {
+  [META, TOPICS] = await Promise.all([getJSON('data/meta.json'), getJSON('data/topics.json')]);
+  META.byN = {}; META.surahs.forEach(s => META.byN[s.n] = s);
+}
+function surah(n) {
+  if (!surahCache.has(n)) surahCache.set(n, getJSON(`data/s/${n}.json`).catch(e => { surahCache.delete(n); throw e; }));
+  return surahCache.get(n);
+}
+async function ayah(s, a) { const d = await surah(s); return d.a[a - 1]; }
+const parseRef = r => r.split(':').map(Number);
+const refKey = (s, a) => `${s}:${a}`;
+
+function topicRefs(tid, order = 'plan') {
+  const refs = TOPICS.topics[tid].refs.map(parseRef);
+  if (order === 'mushaf') refs.sort((x, y) => x[0] - y[0] || x[1] - y[1]);
+  if (order === 'nuzul') refs.sort((x, y) => META.byN[x[0]].nuzul - META.byN[y[0]].nuzul || x[1] - y[1]);
+  return refs;
+}
+// خطة المسار: آيات المواضيع بلا تكرار، موزّعة بالتساوي على الأيام
+function trackPlan(tr) {
+  const seen = new Set(), items = [];
+  tr.topics.forEach(tid => TOPICS.topics[tid].refs.forEach(r => { if (!seen.has(r)) { seen.add(r); items.push({ ref: parseRef(r), topic: tid }); } }));
+  const days = [];
+  for (let i = 0; i < tr.days; i++) days.push(items.slice(Math.floor(i * items.length / tr.days), Math.floor((i + 1) * items.length / tr.days)));
+  return { items, days };
+}
+const trackById = id => TOPICS.tracks.find(t => t.id === id);
+
+// ---------- خط المصحف ----------
+const loadedFonts = new Set();
+function pageFont(p) {
+  const name = `kp${p}`;
+  if (!loadedFonts.has(p)) {
+    const st = document.createElement('style');
+    st.textContent = `@font-face{font-family:'${name}';src:url('../woff2/p${p}.woff2') format('woff2');font-display:block}`;
+    $('fonts').appendChild(st); loadedFonts.add(p);
+  }
+  return name;
+}
+function ayahTextHTML(d) {
+  if (!S.settings.mushaf) return `<div class="txt plain">${esc(d.t)}</div>`;
+  return `<div class="txt">${d.g.map(([p, g]) => `<span class="pg" style="font-family:'${pageFont(p)}'">${esc(g)}</span>`).join(' ')}</div>`;
+}
+
+// ---------- بطاقة الآية ----------
+function tafsirHTML(d, key, s, a, prevText) {
+  const ed = META.editions.find(e => e.key === key);
+  let body = d[key], note = '';
+  if (key === 'sa' && !body && d.saRef) { note = `تفسير هذه الآية مع الآية ${AR(d.saRef)} قبلها`; body = prevText; }
+  if (!body) body = key === 'gh' ? 'لا توجد في هذه الآية كلمات غريبة عند المؤلف.' : 'لا يوجد نص لهذه الآية.';
+  return `${note ? `<span class="note">${note}</span>` : ''}${esc(body)}<span class="src">${esc(ed.name)} — ${esc(ed.author)}</span>`;
+}
+async function renderTafsir(card) {
+  const s = +card.dataset.s, a = +card.dataset.a, key = card.dataset.tab;
+  const d = await ayah(s, a);
+  let prev = '';
+  if (key === 'sa' && !d.sa && d.saRef) prev = (await ayah(s, d.saRef)).sa || '';
+  card.querySelector('.taf').innerHTML = tafsirHTML(d, key, s, a, prev);
+  card.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.k === key));
+}
+const ICON = {
+  ctx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>'
+};
+async function ayahCard(s, a, extra = '') {
+  const d = await ayah(s, a), su = META.byN[s], k = refKey(s, a), n = S.notes[k];
+  const read = !!S.read[k];
+  return `<article class="card ayah" data-s="${s}" data-a="${a}" data-tab="${S.settings.tafsir}">
+    <div class="ah"><b>${esc(su.name)}</b><span class="muted">آية ${AR(a)}</span>
+      <span class="chip ${su.type}">${su.type === 'm' ? 'مكية' : 'مدنية'}</span>${extra}<span class="grow"></span>
+      ${read ? `<span class="done">${ICON.check.replace('<svg', '<svg width="16" height="16" style="vertical-align:-3px"')} قرأتها</span>` : ''}</div>
+    ${ayahTextHTML(d)}
+    <div class="tabs">${TAFSIR_TABS.map(([kk, nm]) => `<button data-k="${kk}" class="${kk === S.settings.tafsir ? 'on' : ''}">${nm}</button>`).join('')}</div>
+    <div class="taf"></div>
+    ${n && (n.text || n.todo) ? `<div class="mynote">${n.text ? '<b>تأملي:</b> ' + esc(n.text) : ''}${n.text && n.todo ? '\n' : ''}${n.todo ? '<b>واجبي العملي:</b> ' + esc(n.todo) : ''}</div>` : ''}
+    <div class="acts">
+      <button data-act="ctx">${ICON.ctx}السياق</button>
+      <button data-act="play">${ICON.play}استمع</button>
+      <button data-act="note">${ICON.note}تأمّل</button>
+      <button data-act="share">${ICON.share}شارك</button>
+      <button data-act="read" class="${read ? 'on' : ''}">${ICON.check}${read ? 'قرأتها' : 'قرأتها؟'}</button>
+    </div></article>`;
+}
+async function mountCards(container) {
+  for (const c of container.querySelectorAll('article.ayah')) await renderTafsir(c);
+}
+document.addEventListener('click', async e => {
+  const tb = e.target.closest('.ayah .tabs button');
+  if (tb) { const card = tb.closest('.ayah'); card.dataset.tab = tb.dataset.k; renderTafsir(card); return; }
+  const ab = e.target.closest('.ayah .acts button');
+  if (!ab) return;
+  const card = ab.closest('.ayah'), s = +card.dataset.s, a = +card.dataset.a, act = ab.dataset.act;
+  if (act === 'ctx') showContext(s, a);
+  if (act === 'play') playList([[s, a]], [card]);
+  if (act === 'note') editNote(s, a);
+  if (act === 'share') shareAyah(s, a);
+  if (act === 'read') { toggleRead(s, a); route(); }
+});
+function toggleRead(s, a, force) {
+  const k = refKey(s, a);
+  if (force === true || (force === undefined && !S.read[k])) { S.read[k] = Date.now(); S.log[today()] = (S.log[today()] || 0) + 1; }
+  else delete S.read[k];
+  save('read'); save('log');
+}
+
+// ---------- النوافذ ----------
+function openSheet(html) {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="sheet" role="dialog"><div class="grab"></div>${html}</div>`;
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) m.remove(); });
+  document.body.appendChild(m); return m;
+}
+async function showContext(s, a) {
+  const su = META.byN[s], d = await surah(s);
+  const from = Math.max(1, a - 2), to = Math.min(su.ayahs, a + 2);
+  let h = `<div class="row"><div class="h3 grow">السياق في ${esc(su.name)} (${AR(from)}–${AR(to)})</div><button class="btn sm ghost" data-close>إغلاق</button></div><div class="ctx">`;
+  for (let i = from; i <= to; i++) h += `<p class="${i === a ? 'cur' : ''}">${esc(d.a[i - 1].t)} ﴿${AR(i)}﴾<small>${esc(d.a[i - 1].mk || '')}</small></p>`;
+  h += `</div><a class="btn ghost sm" href="#/surah/${s}/${a}" data-close style="display:inline-block;text-decoration:none;line-height:24px">افتح السورة كاملة</a>`;
+  const m = openSheet(h); m.querySelector('.cur').scrollIntoView({ block: 'center' });
+}
+function editNote(s, a) {
+  const k = refKey(s, a), n = S.notes[k] || {};
+  const m = openSheet(`<div class="h3">${esc(META.byN[s].name)} — آية ${AR(a)}</div>
+    <label class="f">تأمّل شخصي</label><textarea id="nText" placeholder="ما الذي لامس قلبك في هذه الآية؟">${esc(n.text || '')}</textarea>
+    <label class="f">واجب عملي واحد أنويه اليوم</label><input type="text" id="nTodo" value="${esc(n.todo || '')}" placeholder="مثال: أتصل بوالدتي وأسأل عنها">
+    <div class="row" style="margin-top:14px"><button class="btn grow" id="nSave">حفظ</button>${n.ts ? '<button class="btn ghost" id="nDel">حذف</button>' : ''}<button class="btn ghost" data-close>إلغاء</button></div>`);
+  m.querySelector('#nSave').onclick = () => {
+    const text = m.querySelector('#nText').value.trim(), todo = m.querySelector('#nTodo').value.trim();
+    if (text || todo) S.notes[k] = { text, todo, ts: Date.now() }; else delete S.notes[k];
+    save('notes'); m.remove(); toast('حُفظ في دفترك'); route();
+  };
+  const del = m.querySelector('#nDel'); if (del) del.onclick = () => { delete S.notes[k]; save('notes'); m.remove(); route(); };
+}
+async function shareAyah(s, a) {
+  const d = await ayah(s, a), su = META.byN[s];
+  const text = `﴿${d.t}﴾ [${su.plain}: ${a}]\n\nالمعنى (المختصر في التفسير):\n${d.mk || ''}\n\n— من تطبيق «الختمة الموضوعية»`;
+  try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(text); toast('نُسخت الآية وتفسيرها'); } catch (e) { openSheet(`<textarea style="min-height:220px">${esc(text)}</textarea>`); }
+}
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+
+// ---------- التلاوة ----------
+let queue = [], qCards = [], qi = 0;
+function audioUrl(s, a, alt) {
+  const r = RECITERS[S.settings.reciter] || RECITERS[0], f = String(s).padStart(3, '0') + String(a).padStart(3, '0') + '.mp3';
+  return alt ? `https://verses.quran.com/${r[2]}/mp3/${f}` : `https://everyayah.com/data/${r[0]}/${f}`;
+}
+function playList(list, cards) { queue = list; qCards = cards || []; qi = 0; playCurrent(); }
+function playCurrent(alt) {
+  const p = $('player');
+  document.querySelectorAll('.playing').forEach(x => x.classList.remove('playing'));
+  if (qi >= queue.length) { queue = []; return; }
+  const [s, a] = queue[qi], c = qCards[qi];
+  if (c) { c.classList.add('playing'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  p.dataset.alt = alt ? '1' : '';
+  p.src = audioUrl(s, a, alt); p.play().catch(() => {});
+}
+$('player').addEventListener('ended', () => { qi++; playCurrent(); });
+$('player').addEventListener('error', () => { if (!$('player').dataset.alt) playCurrent(true); else { toast('تعذّر تشغيل التلاوة — تحقق من الاتصال'); qi++; playCurrent(); } });
+function stopAudio() { const p = $('player'); p.pause(); queue = []; document.querySelectorAll('.playing').forEach(x => x.classList.remove('playing')); }
+
+// ---------- الواجهات ----------
+const app = $('app');
+function setHead(title, back, playable) {
+  $('title').textContent = title; document.title = `${title} · الختمة الموضوعية ${APP_VERSION}`;
+  $('backBtn').style.display = back ? '' : 'none';
+  $('playAllBtn').style.display = playable ? '' : 'none';
+}
+$('backBtn').onclick = () => history.length > 1 ? history.back() : (location.hash = '#/');
+$('playAllBtn').onclick = () => {
+  if (queue.length) { stopAudio(); return; }
+  const cards = [...app.querySelectorAll('article.ayah')];
+  playList(cards.map(c => [+c.dataset.s, +c.dataset.a]), cards);
+};
+
+function trackState(tr) { return S.tracks[tr.id]; }
+function currentDay(tr) { const st = trackState(tr); if (!st) return 0; for (let i = 0; i < tr.days; i++) if (!st.done.includes(i)) return i; return tr.days; }
+function streak() { let n = 0; const d = new Date(); for (;;) { const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; if (S.log[k]) { n++; d.setDate(d.getDate() - 1); } else if (n === 0 && k === today()) { d.setDate(d.getDate() - 1); } else break; } return n; }
+
+async function viewHome() {
+  setHead('الختمة الموضوعية', false);
+  const active = TOPICS.tracks.filter(t => trackState(t));
+  const readCount = Object.keys(S.read).length;
+  let h = `<div class="card hero"><div class="h3" style="font-size:19px">السلام عليكم</div>
+    <div class="muted">اقرأ القرآن موضوعاً موضوعاً: آيات الموضوع الواحد من كل السور، ومعها تفسيرها.</div>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="chip">قرأت ${AR(readCount)} آية</span><span class="chip">المواظبة ${AR(streak())} يوم</span><span class="chip">${AR(Object.keys(S.notes).length)} تأمّل</span></div></div>`;
+  if (active.length) {
+    h += `<div class="h2">وِرد اليوم</div>`;
+    for (const tr of active) {
+      const st = trackState(tr), cd = currentDay(tr), plan = trackPlan(tr), pct = Math.round(st.done.length / tr.days * 100);
+      const done = cd >= tr.days;
+      h += `<div class="card"><div class="row"><div class="grow"><div class="h3">${esc(tr.name)}</div>
+        <div class="small muted">${done ? 'أتممت المسار، تقبّل الله منك' : `اليوم ${AR(cd + 1)} من ${AR(tr.days)} · ${AR(plan.days[cd].length)} آيات · ${esc([...new Set(plan.days[cd].map(x => TOPICS.topics[x.topic].name))].join('، '))}`}</div></div>
+        <b>${AR(pct)}٪</b></div><div class="bar" style="margin:10px 0"><i style="width:${pct}%"></i></div>
+        <div class="row">${done ? `<a class="btn ghost sm" href="#/track/${tr.id}">عرض المسار</a>` : `<a class="btn grow" href="#/day/${tr.id}/${cd}" style="text-align:center;text-decoration:none;line-height:24px">ابدأ وِرد اليوم</a><a class="btn ghost sm" href="#/track/${tr.id}" style="text-decoration:none;line-height:22px">الخطة</a>`}</div></div>`;
+    }
+  }
+  h += `<div class="h2">${active.length ? 'مسارات أخرى' : 'اختر مساراً تبدأ به'}</div>`;
+  for (const tr of TOPICS.tracks.filter(t => !trackState(t))) {
+    const plan = trackPlan(tr);
+    h += `<a class="card" href="#/track/${tr.id}" style="display:block;text-decoration:none;color:inherit"><div class="row"><div class="grow"><div class="h3">${esc(tr.name)}</div>
+      <div class="small muted">${esc(tr.desc)}</div></div><span class="chip">${AR(tr.days)} يوماً</span></div>
+      <div class="small muted" style="margin-top:6px">${AR(plan.items.length)} آية في ${AR(tr.topics.length)} مواضيع</div></a>`;
+  }
+  h += `<div class="footer-note">المسارات الحالية اختيار أولي للآيات، ويُستحسن مراجعتها مع مختص في الدراسات القرآنية.</div>`;
+  app.innerHTML = h;
+}
+
+async function viewTrack(id) {
+  const tr = trackById(id); if (!tr) return notFound();
+  setHead(tr.name, true);
+  const st = trackState(tr), plan = trackPlan(tr), cd = currentDay(tr);
+  let h = `<div class="card"><div class="small muted">${esc(tr.desc)}</div>
+    <div class="row" style="margin-top:8px;flex-wrap:wrap">${tr.topics.map(t => `<a class="chip" href="#/topic/${t}" style="text-decoration:none">${esc(TOPICS.topics[t].name)}</a>`).join('')}</div>
+    <div style="margin-top:12px">${st ? `<div class="bar"><i style="width:${Math.round(st.done.length / tr.days * 100)}%"></i></div><div class="row" style="margin-top:10px"><span class="small muted grow">بدأت ${esc(st.start)} · أتممت ${AR(st.done.length)} من ${AR(tr.days)} يوماً</span><button class="btn ghost sm" id="stopTr">إيقاف المسار</button></div>`
+      : `<button class="btn" id="startTr" style="width:100%">ابدأ هذا المسار (${AR(tr.days)} يوماً)</button>`}</div></div><div class="card list">`;
+  plan.days.forEach((d, i) => {
+    const ok = st && st.done.includes(i), cur = st && i === cd;
+    const ts = [...new Set(d.map(x => TOPICS.topics[x.topic].name))].join('، ');
+    h += `<a class="it" href="#/day/${tr.id}/${i}"><span class="daynum ${ok ? 'ok' : cur ? 'cur' : ''}">${ok ? '✓' : AR(i + 1)}</span><span class="grow"><b>اليوم ${AR(i + 1)}</b><br><span class="small muted">${esc(ts)} · ${AR(d.length)} آيات</span></span></a>`;
+  });
+  app.innerHTML = h + '</div>';
+  const b = $('startTr'); if (b) b.onclick = () => { S.tracks[id] = { start: today(), done: [] }; save('tracks'); toast('بدأ المسار، وفّقك الله'); route(); };
+  const sb = $('stopTr'); if (sb) sb.onclick = () => { if (confirm('إيقاف المسار وحذف تقدّمه؟')) { delete S.tracks[id]; save('tracks'); route(); } };
+}
+
+async function viewDay(id, i) {
+  const tr = trackById(id); if (!tr) return notFound();
+  i = +i; const plan = trackPlan(tr), day = plan.days[i]; if (!day) return notFound();
+  setHead(`${tr.name} · اليوم ${AR(i + 1)}`, true, true);
+  const st = trackState(tr);
+  let h = '', lastTopic = null;
+  for (const it of day) {
+    if (it.topic !== lastTopic) {
+      const tp = TOPICS.topics[it.topic];
+      h += `<div class="card" style="background:var(--gold-soft);border-color:var(--gold)"><div class="h3">مفاتيح الموضوع: ${esc(tp.name)}</div><div class="small">${esc(tp.keys)}</div></div>`;
+      lastTopic = it.topic;
+    }
+    h += await ayahCard(it.ref[0], it.ref[1]);
+  }
+  const done = st && st.done.includes(i);
+  h += `<div class="row" style="margin-top:6px">${done ? `<span class="chip" style="padding:10px 14px">أتممت هذا اليوم ✓</span>` : `<button class="btn gold grow" id="finishDay">أتممت وِرد اليوم</button>`}
+    ${i + 1 < tr.days ? `<a class="btn ghost" href="#/day/${id}/${i + 1}" style="text-decoration:none;line-height:24px">اليوم التالي</a>` : ''}</div>`;
+  app.innerHTML = h; await mountCards(app);
+  const fb = $('finishDay');
+  if (fb) fb.onclick = () => {
+    if (!S.tracks[id]) S.tracks[id] = { start: today(), done: [] };
+    if (!S.tracks[id].done.includes(i)) S.tracks[id].done.push(i);
+    day.forEach(x => toggleRead(x.ref[0], x.ref[1], true));
+    save('tracks'); toast('بارك الله فيك، تمّ وِرد اليوم');
+    location.hash = `#/track/${id}`;
+  };
+}
+
+function viewTopics() {
+  setHead('المواضيع', false);
+  let h = '';
+  for (const d of TOPICS.domains) {
+    h += `<div class="h2">${esc(d.name)}</div><div class="grid" style="margin-bottom:12px">`;
+    for (const t of d.topics) {
+      const tp = TOPICS.topics[t], n = tp.refs.length, r = tp.refs.filter(x => S.read[x]).length;
+      h += `<a class="tile" href="#/topic/${t}"><b>${esc(tp.name)}</b><span>${AR(n)} آية${r ? ` · قرأت ${AR(r)}` : ''}</span><div class="bar" style="margin-top:8px;height:5px"><i style="width:${Math.round(r / n * 100)}%"></i></div></a>`;
+    }
+    h += '</div>';
+  }
+  app.innerHTML = h;
+}
+
+let topicOrder = 'plan';
+async function viewTopic(tid) {
+  const tp = TOPICS.topics[tid]; if (!tp) return notFound();
+  setHead(tp.name, true, true);
+  const refs = topicRefs(tid, topicOrder);
+  const mk = refs.filter(([s]) => META.byN[s].type === 'm').length, md = refs.length - mk;
+  const bySurah = {}; refs.forEach(([s]) => bySurah[s] = (bySurah[s] || 0) + 1);
+  let h = `<div class="card" style="background:var(--gold-soft);border-color:var(--gold)">
+    <div class="h3">مفاتيح الموضوع</div><div>${esc(tp.keys)}</div>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap"><span class="chip">${AR(refs.length)} آية</span><span class="chip">في ${AR(Object.keys(bySurah).length)} سورة</span><span class="chip m">مكية ${AR(mk)}</span><span class="chip d">مدنية ${AR(md)}</span></div>
+    <div class="dist" title="المكي والمدني"><i style="width:${mk / refs.length * 100}%;background:var(--ok)"></i><i style="width:${md / refs.length * 100}%;background:#4A6FA5"></i></div>
+    <div class="small muted">${Object.entries(bySurah).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${esc(META.byN[s].plain)} ${AR(n)}`).join(' · ')}</div></div>
+    <div class="seg" style="margin-bottom:12px">${[['plan', 'تدرّج الفكرة'], ['mushaf', 'ترتيب المصحف'], ['nuzul', 'ترتيب النزول']].map(([k, n]) => `<button data-o="${k}" class="${k === topicOrder ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+  for (const [s, a] of refs) h += await ayahCard(s, a);
+  if (topicOrder === 'nuzul') h += `<div class="footer-note">ترتيب النزول هنا بحسب ترتيب نزول السور (الترتيب المشهور)، لا الآيات.</div>`;
+  app.innerHTML = h; await mountCards(app);
+  app.querySelectorAll('.seg button').forEach(b => b.onclick = () => { topicOrder = b.dataset.o; viewTopic(tid); });
+}
+
+async function viewSurah(s, a) {
+  s = +s; a = +(a || 1); const su = META.byN[s]; if (!su) return notFound();
+  setHead(`سورة ${su.plain}`, true, true);
+  const d = await surah(s);
+  const from = Math.max(1, a - 3), to = Math.min(su.ayahs, from + 9);
+  let h = '';
+  if (from === 1 && d.intro) h += `<div class="card" style="background:var(--gold-soft);border-color:var(--gold)"><div class="h3">مقدمة السورة</div><div class="small" style="white-space:pre-line">${esc(d.intro)}</div><div class="small muted" style="margin-top:6px">من نسخة التفسير الميسر</div></div>`;
+  for (let i = from; i <= to; i++) h += await ayahCard(s, i);
+  h += `<div class="row">${from > 1 ? `<a class="btn ghost grow" href="#/surah/${s}/${Math.max(1, from - 10) + 3}" style="text-align:center;text-decoration:none;line-height:24px">الآيات السابقة</a>` : ''}${to < su.ayahs ? `<a class="btn grow" href="#/surah/${s}/${to + 4}" style="text-align:center;text-decoration:none;line-height:24px">الآيات التالية</a>` : ''}</div>`;
+  app.innerHTML = h; await mountCards(app);
+  const cur = app.querySelector(`article[data-a="${a}"]`); if (cur && a > 1) { cur.classList.add('playing'); setTimeout(() => cur.classList.remove('playing'), 1600); cur.scrollIntoView({ block: 'start' }); }
+}
+
+const norm = t => t.replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+let lastQuery = '';
+async function viewSearch() {
+  setHead('بحث', false);
+  app.innerHTML = `<input type="search" id="q" placeholder="اكتب كلمة: الصبر، الوالدين، رزق…" value="${esc(lastQuery)}" autocomplete="off">
+    <div class="small muted" style="margin:6px 2px 10px">يبحث في المواضيع وفي نص الآيات بلا تشكيل.</div><div id="results"></div>`;
+  const q = $('q');
+  const run = async () => {
+    lastQuery = q.value.trim(); const out = $('results');
+    if (lastQuery.length < 2) { out.innerHTML = ''; return; }
+    const nq = norm(lastQuery);
+    const tps = Object.entries(TOPICS.topics).filter(([, t]) => norm(t.name).includes(nq) || norm(t.keys).includes(nq));
+    let h = tps.length ? `<div class="card">${tps.map(([id, t]) => `<a class="chip" href="#/topic/${id}" style="text-decoration:none;font-size:15px">${esc(t.name)}</a>`).join('')}</div>` : '';
+    if (!SEARCH) { out.innerHTML = h + '<div class="empty">جارٍ تحميل فهرس الآيات…</div>'; SEARCH = await getJSON('data/search.json'); }
+    const hits = SEARCH.filter(x => x[2].includes(nq));
+    h += `<div class="small muted" style="margin:4px 2px">${AR(hits.length)} آية${hits.length > 150 ? ' (تظهر أول ١٥٠)' : ''}</div><div class="card" style="padding:4px 12px">`;
+    for (const [s, a, t] of hits.slice(0, 150)) {
+      const i = t.indexOf(nq);
+      h += `<a class="res" href="#/surah/${s}/${a}"><div class="small muted">${esc(META.byN[s].plain)} · ${AR(a)}</div><div class="t">${esc(t.slice(0, i))}<mark>${esc(t.slice(i, i + nq.length))}</mark>${esc(t.slice(i + nq.length))}</div></a>`;
+    }
+    out.innerHTML = h + '</div>';
+  };
+  let tm; q.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 250); };
+  if (lastQuery) run(); else q.focus();
+}
+
+async function viewNotes() {
+  setHead('دفتري', false);
+  const ks = Object.keys(S.notes).sort((x, y) => S.notes[y].ts - S.notes[x].ts);
+  if (!ks.length) { app.innerHTML = `<div class="empty"><div class="h3">دفترك فارغ</div>اضغط «تأمّل» تحت أي آية لتكتب ما لامسك منها، وواجباً عملياً تنويه.</div>`; return; }
+  let h = `<div class="small muted" style="margin:0 2px 10px">${AR(ks.length)} تأمّل، الأحدث أولاً. يبقى الدفتر على جهازك فقط.</div>`;
+  for (const k of ks) {
+    const [s, a] = parseRef(k), d = await ayah(s, a), n = S.notes[k];
+    h += `<a class="card" href="#/surah/${s}/${a}" style="display:block;text-decoration:none;color:inherit"><div class="small muted">${esc(META.byN[s].plain)} · ${AR(a)} · ${new Date(n.ts).toLocaleDateString('ar')}</div>
+      <div style="font-family:'Amiri Quran',var(--naskh);font-size:19px;line-height:2">${esc(d.t)}</div>
+      ${n.text ? `<div class="mynote" style="margin:8px 0 0"><b>تأملي:</b> ${esc(n.text)}</div>` : ''}${n.todo ? `<div class="mynote" style="margin:8px 0 0"><b>واجبي العملي:</b> ${esc(n.todo)}</div>` : ''}</a>`;
+  }
+  h += `<button class="btn ghost" id="exp" style="width:100%">تصدير الدفتر نصاً</button>`;
+  app.innerHTML = h;
+  $('exp').onclick = async () => {
+    let t = 'دفتر الختمة الموضوعية\n\n';
+    for (const k of ks) { const [s, a] = parseRef(k), d = await ayah(s, a), n = S.notes[k]; t += `﴿${d.t}﴾ [${META.byN[s].plain}: ${a}]\n${n.text ? 'تأملي: ' + n.text + '\n' : ''}${n.todo ? 'واجبي العملي: ' + n.todo + '\n' : ''}\n`; }
+    try { if (navigator.share) return await navigator.share({ text: t }); await navigator.clipboard.writeText(t); toast('نُسخ الدفتر'); } catch (e) {}
+  };
+}
+
+function viewSettings() {
+  setHead('الإعدادات', true);
+  const st = S.settings, seg = (key, opts) => `<div class="seg" data-key="${key}">${opts.map(([v, n]) => `<button data-v="${v}" class="${String(st[key]) === String(v) ? 'on' : ''}">${n}</button>`).join('')}</div>`;
+  app.innerHTML = `<div class="card">
+    <label class="f">التفسير الذي يظهر أولاً</label>${seg('tafsir', TAFSIR_TABS)}
+    <label class="f">شكل نص الآية</label>${seg('mushaf', [[true, 'خط المصحف (ملوّن بالتجويد)'], [false, 'نص إملائي']])}
+    <label class="f">المظهر</label>${seg('theme', [['light', 'فاتح'], ['sepia', 'ورقي'], ['dark', 'ليلي']])}
+    <label class="f">حجم الآية: <span id="as">${AR(st.ayahSize)}</span></label><input type="range" min="20" max="44" value="${st.ayahSize}" id="ayahSize" style="width:100%">
+    <label class="f">حجم التفسير: <span id="ts">${AR(st.tafsirSize)}</span></label><input type="range" min="14" max="26" value="${st.tafsirSize}" id="tafsirSize" style="width:100%">
+    <label class="f">القارئ</label><select id="reciter">${RECITERS.map((r, i) => `<option value="${i}" ${i === +st.reciter ? 'selected' : ''}>${r[1]}</option>`).join('')}</select></div>
+    <div class="card"><div class="h3">العمل دون إنترنت</div><div class="small muted">يُخزَّن ما تفتحه تلقائياً. لتنزيل كل التفاسير وخطوط آيات المسارات مرة واحدة (نحو ٢٠ ميغابايت):</div>
+    <button class="btn" id="dl" style="width:100%;margin-top:10px">تنزيل كل البيانات</button><div class="bar" style="margin-top:10px"><i id="dlBar" style="width:0"></i></div><div class="small muted" id="dlTxt"></div></div>
+    <div class="card"><div class="h3">المصادر</div><div class="small">
+      ${META.editions.map(e => `• ${esc(e.name)} — ${esc(e.author)}`).join('<br>')}<br>
+      • النص وخط المصحف: من بيانات تطبيق <a href="../">«رتّلها»</a> (مصحف المدينة، رواية حفص)<br>
+      • ملفات التفاسير: مستودع <a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">spa5k/tafsir_api</a> عن مكتبة QUL (ترتيل)<br>
+      • التلاوة: everyayah.com و quran.com<br>
+      • اختيار آيات المواضيع ومفاتيحها: اجتهاد أولي يحتاج مراجعة مختص.</div></div>
+    <div class="card"><div class="h3">سجل التغييرات</div><div class="small">${CHANGELOG.map(c => `<b>${c[0]}</b> · ${c[1]}<br>${esc(c[2])}`).join('<br><br>')}</div>
+    <div class="row" style="margin-top:12px"><a class="btn ghost sm" href="../" style="text-decoration:none;line-height:22px">افتح «رتّلها»</a><span class="grow"></span><button class="btn ghost sm" id="reset">مسح بياناتي</button></div></div>
+    <div class="footer-note">الختمة الموضوعية ${APP_VERSION} — بياناتك محفوظة على جهازك فقط.</div>`;
+  app.querySelectorAll('.seg').forEach(sg => sg.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    let v = b.dataset.v; if (v === 'true') v = true; if (v === 'false') v = false;
+    st[sg.dataset.key] = v; save('settings'); applySettings(); viewSettings();
+  });
+  $('ayahSize').oninput = e => { st.ayahSize = +e.target.value; $('as').textContent = AR(st.ayahSize); save('settings'); applySettings(); };
+  $('tafsirSize').oninput = e => { st.tafsirSize = +e.target.value; $('ts').textContent = AR(st.tafsirSize); save('settings'); applySettings(); };
+  $('reciter').onchange = e => { st.reciter = +e.target.value; save('settings'); };
+  $('reset').onclick = () => { if (confirm('حذف التقدّم والدفتر والإعدادات من هذا الجهاز؟')) { ['khatmaSettings', 'khatmaTracks', 'khatmaRead', 'khatmaNotes', 'khatmaLog'].forEach(k => localStorage.removeItem(k)); location.reload(); } };
+  $('dl').onclick = downloadAll;
+}
+async function downloadAll() {
+  const urls = ['data/search.json'];
+  for (let n = 1; n <= 114; n++) urls.push(`data/s/${n}.json`);
+  const pages = new Set();
+  for (const tp of Object.values(TOPICS.topics)) for (const r of tp.refs) { const [s, a] = parseRef(r); (await ayah(s, a)).g.forEach(([p]) => pages.add(p)); }
+  pages.forEach(p => urls.push(`../woff2/p${p}.woff2`));
+  let done = 0, fail = 0;
+  const step = async u => { try { const r = await fetch(u); if (!r.ok) fail++; } catch (e) { fail++; } done++; $('dlBar').style.width = (done / urls.length * 100) + '%'; $('dlTxt').textContent = `${AR(done)} من ${AR(urls.length)}`; };
+  const work = [...urls]; await Promise.all(Array.from({ length: 6 }, async () => { while (work.length) await step(work.shift()); }));
+  $('dlTxt').textContent = fail ? `اكتمل مع ${AR(fail)} ملفات لم تُنزَّل، أعد المحاولة لاحقاً` : 'اكتمل التنزيل، التطبيق جاهز دون إنترنت';
+}
+function notFound() { setHead('غير موجود', true); app.innerHTML = '<div class="empty">الصفحة غير موجودة. <a href="#/">العودة</a></div>'; }
+
+// ---------- التوجيه ----------
+async function route() {
+  const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
+  const [v, x, y] = parts;
+  if (queue.length && !['day', 'topic', 'surah'].includes(v)) stopAudio();
+  document.querySelectorAll('nav.bottom a').forEach(a => a.classList.toggle('on', a.dataset.nav === ({ '': 'home', track: 'home', day: 'home', topics: 'topics', topic: 'topics', search: 'search', surah: 'search', notes: 'notes' }[v || ''])));
+  const y0 = window.scrollY, same = route.last === location.hash; route.last = location.hash;
+  try {
+    if (!v) await viewHome();
+    else if (v === 'track') await viewTrack(x);
+    else if (v === 'day') await viewDay(x, y);
+    else if (v === 'topics') viewTopics();
+    else if (v === 'topic') await viewTopic(x);
+    else if (v === 'surah') await viewSurah(x, y);
+    else if (v === 'search') await viewSearch();
+    else if (v === 'notes') await viewNotes();
+    else if (v === 'settings') viewSettings();
+    else notFound();
+  } catch (e) { console.error(e); app.innerHTML = `<div class="empty">تعذّر تحميل البيانات. تحقق من الاتصال ثم أعد المحاولة.<br><button class="btn sm" onclick="route()" style="margin-top:10px">إعادة المحاولة</button></div>`; }
+  if (same) window.scrollTo(0, y0); else if (!(v === 'surah' && +y > 1)) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+(async () => {
+  applySettings();
+  try { await loadBase(); } catch (e) { app.innerHTML = '<div class="empty">تعذّر تحميل البيانات الأساسية. افتح التطبيق مرة مع الإنترنت.</div>'; return; }
+  route();
+})();
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {}));
+window.addEventListener('beforeunload', () => {});
+</script>
+</body>
+</html>

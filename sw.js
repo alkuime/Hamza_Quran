@@ -63,6 +63,11 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return;
 
+  // تطبيقات في مجلدات فرعية (مثل khatma/) لها عامل خدمة خاص بها: لا نخزّن صفحاتها مكان index.html
+  const scopePath = new URL(self.registration.scope).pathname;
+  const sub = url.pathname.slice(scopePath.length);
+  if (/^khatma(\/|$)/.test(sub)) return;
+
   // صفحة التطبيق: الشبكة أولاً (لتصل التحديثات) ثم المخزن
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
