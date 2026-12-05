@@ -1,0 +1,23 @@
+{
+  "name": "الختمة الموضوعية",
+  "short_name": "الختمة",
+  "description": "دراسة القرآن الكريم موضوعاً موضوعاً مع المختصر والميسر والسعدي — يعمل دون إنترنت",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F3D3E",
+  "theme_color": "#0F3D3E",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "وِرد اليوم", "url": "./index.html#/" },
+    { "name": "المواضيع", "url": "./index.html#/topics" },
+    { "name": "دفتري", "url": "./index.html#/notes" }
+  ]
+}
